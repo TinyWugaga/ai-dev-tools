@@ -20,7 +20,11 @@
 ## 後果
 
 - 漏同步可以用 id 比對檢查：某 intent 適用於某 surface，但該 surface 的檔案裡找不到這個 id，就是漏項。目前靠人工比對，自動檢查留到測試階段。
-- 平台檔多了行尾 HTML 註解。這些註解在 Claude Code 與 Codex 中是否計入 token，目前查不到依據（未驗證）。Claude.ai 端用 `scripts/deploy.sh --claude-ai` 去掉註解後才貼上。
+- 平台檔多了行尾 HTML 註解，兩個 agentic 平台都會把它載入 context（2026-12-02 查證）：
+  - Claude Code 只去掉 block-level 的 HTML 註解（https://code.claude.com/docs/en/memory）。行尾註解會被載入，本 repo 的 `CLAUDE.md` 在 session 中原樣出現可以佐證。
+  - Codex 讀取 `~/.codex/AGENTS.md` 後只做 `trim()` 就注入，沒有去掉註解的邏輯（openai/codex `codex-rs/codex-home/src/instructions/mod.rs`，commit `1df7f6d42b`）。
+  - 註解約佔全域檔大小的 14–19%（各約 1.4 KB）。
+  因此全域檔在部署時去掉註解（見 ADR 0002），repo 內只保留給人看的版本。repo 自用的 `CLAUDE.md`、`AGENTS.md` 直接被讀取，無法在部署時處理；它們各只有 7 條註解，維持現狀。
 - 新增規則的成本變高：要先在 `intents.yaml` 定 id，再逐平台手寫。
 
 ## 否決的方案

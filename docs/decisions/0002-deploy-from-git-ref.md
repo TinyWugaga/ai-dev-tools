@@ -20,10 +20,13 @@
 ## 決策
 
 - 部署內容取自 git ref（預設 `main`，可用 `DEPLOY_REF` 覆寫），用 `git show <ref>:<path>` 寫入 home 端，不讀 working tree。
+- 寫入前去掉行尾的 `<!-- intent-id -->` 註解：Claude Code 與 Codex 都會把行尾註解載入 context（ADR 0001）。
 - 由 `scripts/deploy.sh` 執行，使用者自行執行：
   - 不帶參數：先驗證 ref 與檔案存在；與 ref 版本不同的檔案先改名為 `*.bak-<timestamp>-<pid>`，再寫入 ref 版本，最後執行檢查。
-  - `--check`：逐一比對 home 端與 ref 版本，回報 `ok`／`DRIFT`／`MISSING`，有異常時 exit 1。
-  - `--pull <surface-id>`：把 home 端檔案複製回 repo working tree，用 diff 檢查後走 PR。該檔有未 commit 的修改時拒絕執行。
+  - `--check`：逐一比對 home 端與 ref 版本（去掉註解後），回報 `ok`／`DRIFT`／`MISSING`，有異常時 exit 1。
+  - `--pull <surface-id>`：把 home 端檔案拉回 repo working tree，用 diff 檢查後走 PR。
+    - 依 ref 版本建立「去掉註解的行 → 原始行」對照，沒改過的行自動補回 intent id；被改過或新增的行沒有 id，數量會印出來，由使用者補 id 並同步 `intents.yaml`。
+    - 該檔有未 commit 的修改，或目前 branch 的該檔與 ref 版本不同時，拒絕執行。
   - `--claude-ai`：輸出 ref 版本去掉 intent 註解的 `surfaces/claude-ai/preferences.md`，由使用者手動貼到 Claude.ai。
 
 ## 後果
