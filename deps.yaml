@@ -1,0 +1,23 @@
+# 規則依賴的 skill（決策 #3）。skill 原始碼在獨立的 skill 專案，本 repo 只記契約。
+# 規則以裸名稱引用；引用的 skill 未安裝時應報錯（檢查待第二階段實作）。
+# 安裝位置：~/.agents/skills/<name>，Claude Code 端由 ~/.claude/skills/<name> symlink 指向該處；
+# Codex 直接讀 ~/.agents/skills（https://learn.chatgpt.com/docs/build-skills，2026-12-02）。
+
+- name: judgment
+  used_by: [claude-code-global, codex-global, claude-ai]
+  intents: [trigger.judgment, retry.stop-after-two]
+  source: skill 專案（repo 待建立）
+  min_version: unknown
+
+- name: dispatch
+  used_by: [claude-code-global]
+  intents: [trigger.dispatch]
+  source: skill 專案（repo 待建立）
+  min_version: unknown
+  notes: 讀取 ~/.claude/rules/dispatch-models.md（由 init-mode 產出，本 repo 不追蹤，決策 #4）。
+
+- name: init-mode
+  used_by: []
+  status: planned
+  source: skill 專案（參照 cursor/plugins pstack/skills/setup-pstack 開發）
+  notes: 完成前由 tiny-mode 暫代；完成後移除 tiny-mode。

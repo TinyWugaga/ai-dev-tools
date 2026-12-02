@@ -1,0 +1,68 @@
+# surface 清單。平台事實附來源與查閱日期；查不到標 unknown。
+# channel：symlink（scripts/link.sh 建立）| manual（手動貼上）| in-repo（repo 內實體檔）
+
+- id: claude-ai
+  kind: chat
+  scope: global
+  channel: manual
+  file: surfaces/claude-ai/preferences.md
+  target: claude.ai Settings → Profile → personal preferences
+  limit:
+    value: unknown
+    source: 未找到官方數字
+    checked: 2026-12-02
+
+- id: claude-code-global
+  kind: agentic
+  scope: global
+  channel: symlink
+  file: surfaces/claude-code/CLAUDE.md
+  target: ~/.claude/CLAUDE.md
+  limit:
+    value: 200
+    unit: lines
+    enforce: warn
+    source: https://code.claude.com/docs/en/memory（"target under 200 lines per CLAUDE.md file"，建議值非硬上限）
+    checked: 2026-12-02
+
+- id: claude-code-repo
+  kind: agentic
+  scope: repo
+  channel: in-repo
+  file: CLAUDE.md
+  limit:
+    value: 200
+    unit: lines
+    enforce: warn
+    source: https://code.claude.com/docs/en/memory
+    checked: 2026-12-02
+
+- id: codex-global
+  kind: agentic
+  scope: global
+  channel: symlink
+  file: surfaces/codex/AGENTS.md
+  target: ~/.codex/AGENTS.md
+  shared_with: [chatgpt]
+  limit:
+    value: 32768
+    unit: bytes
+    note: project_doc_max_bytes 預設值，global 與 repo AGENTS.md 合計
+    source: https://learn.chatgpt.com/codex/agent-configuration/agents-md
+    checked: 2026-12-02
+  notes: >-
+    ChatGPT 與此檔雙向同步（使用者實測 2026-10-09，無官方來源）。
+    spike S1：同步是否會把 symlink 換成一般檔案，部署當天驗證。
+    Codex 從 ~/.agents/skills 載入 skills，可用名稱或依 description 觸發
+    （https://learn.chatgpt.com/docs/build-skills，2026-12-02）。
+
+- id: codex-repo
+  kind: agentic
+  scope: repo
+  channel: in-repo
+  file: AGENTS.md
+  limit:
+    value: 32768
+    unit: bytes
+    source: https://learn.chatgpt.com/codex/agent-configuration/agents-md
+    checked: 2026-12-02
