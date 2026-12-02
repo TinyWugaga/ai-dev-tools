@@ -2,6 +2,7 @@
 
 > 來源：白板「AI 平台使用規範」的「規範目標」區段與留言訪談，2026-12-02。
 > 本文件是 pre-ADR 決策集；標 **需 ADR** 的項目在開工後各自展開成正式 ADR。
+> 已展開：#1 → [ADR 0001](0001-intents-as-source-of-truth.md)、#2 → [ADR 0002](0002-symlink-deployment.md)、#3 → [ADR 0003](0003-skills-in-separate-project.md)。
 
 ## 範圍與非目標
 
