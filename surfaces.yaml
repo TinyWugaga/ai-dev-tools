@@ -1,5 +1,5 @@
 # surface 清單。平台事實附來源與查閱日期；查不到標 unknown。
-# channel：symlink（scripts/link.sh 建立）| manual（手動貼上）| in-repo（repo 內實體檔）
+# channel：copy（scripts/deploy.sh 從 git ref 複製）| manual（手動貼上）| in-repo（repo 內實體檔）
 
 - id: claude-ai
   kind: chat
@@ -15,7 +15,7 @@
 - id: claude-code-global
   kind: agentic
   scope: global
-  channel: symlink
+  channel: copy
   file: surfaces/claude-code/CLAUDE.md
   target: ~/.claude/CLAUDE.md
   limit:
@@ -40,7 +40,7 @@
 - id: codex-global
   kind: agentic
   scope: global
-  channel: symlink
+  channel: copy
   file: surfaces/codex/AGENTS.md
   target: ~/.codex/AGENTS.md
   shared_with: [chatgpt]
@@ -52,7 +52,7 @@
     checked: 2026-12-02
   notes: >-
     ChatGPT 與此檔雙向同步（使用者實測 2026-10-09，無官方來源）。
-    spike S1：同步是否會把 symlink 換成一般檔案，部署當天驗證。
+    ChatGPT 端的修改會在 scripts/deploy.sh --check 顯示為 DRIFT，用 --pull codex-global 拉回 repo（ADR 0002）。
     Codex 從 ~/.agents/skills 載入 skills，可用名稱或依 description 觸發
     （https://learn.chatgpt.com/docs/build-skills，2026-12-02）。
 

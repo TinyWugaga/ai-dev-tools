@@ -4,7 +4,7 @@
 
 所有 surface 共用同一份 intent 清單，但各自維護一份措辭；每條規則在行尾以 `<!-- intent-id -->` 標註對應的 intent。rationale 延後到測試階段補上。
 
-部署：執行 `scripts/link.sh` 建立 symlink（會先備份既有檔案），`scripts/link.sh --check` 檢查狀態；Claude.ai 用 `scripts/link.sh --claude-ai` 取得去掉註解的版本後手動貼上。
+部署：merge 到 `main` 並更新本地 `main` 後，執行 `scripts/deploy.sh`，把 `main` 上的版本複製到 home 端（會先備份有差異的既有檔案）。`scripts/deploy.sh --check` 檢查 drift；ChatGPT 端改過 Codex 規範時，用 `scripts/deploy.sh --pull codex-global` 拉回 repo 走 PR。Claude.ai 用 `scripts/deploy.sh --claude-ai` 取得去掉註解的版本後手動貼上。決策見 ADR 0002。
 
 ## 結構
 

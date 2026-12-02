@@ -2,7 +2,7 @@
 
 > 每個 session 都會載入。這裡放「每一輪都適用的規則」與路由表；
 > 細則放在被引用的 skill 裡，需要時才載入。改本檔前先讀 `~/.claude/harness/maintenance.md`。 <!-- meta.maintenance-guide -->
-> 本檔由 ai-dev-tools repo 管理（symlink），行尾註解是對應的 intent id。
+> 本檔由 ai-dev-tools repo 管理（scripts/deploy.sh 部署），直接修改會被視為 drift；行尾註解是對應的 intent id。
 
 ## 語言與語氣
 

@@ -2,7 +2,7 @@
 
 > 來源：白板「AI 平台使用規範」的「規範目標」區段與留言訪談，2026-12-02。
 > 本文件是 pre-ADR 決策集；標 **需 ADR** 的項目在開工後各自展開成正式 ADR。
-> 已展開：#1 → [ADR 0001](0001-intents-as-source-of-truth.md)、#2 → [ADR 0002](0002-symlink-deployment.md)、#3 → [ADR 0003](0003-skills-in-separate-project.md)。
+> 已展開：#1 → [ADR 0001](0001-intents-as-source-of-truth.md)、#2 → [ADR 0002](0002-deploy-from-git-ref.md)、#3 → [ADR 0003](0003-skills-in-separate-project.md)。
 
 ## 範圍與非目標
 
@@ -33,7 +33,7 @@
 | # | 決策點 | 狀態 | 結論 |
 |---|--------|------|------|
 | 1 | intents 與平台檔的關係 | ✅ 已決議 | intents.yaml 為來源；各平台手寫措辭，每條規則標 intent id |
-| 2 | 部署方式 | ✅ 已決議 | symlink；Codex 端附 spike S1 |
+| 2 | 部署方式 | 🔁 已改決 | 從 git ref 複製部署（原結論 symlink，見 ADR 0002） |
 | 3 | skills 歸屬 | ✅ 已決議 | 自寫 skills 移到獨立專案；本 repo 以 `deps.yaml` 定契約 |
 | 4 | dispatch-models 擁有者與位置 | ✅ 已決議 | skill 專案擁有；放 `~/.claude/rules/dispatch-models.md`，≤ 約 50 行 |
 | 5 | token-preflight | ✅ 已決議 | 移除，改為全域規則「大型任務先給分階段計畫」 |
@@ -96,7 +96,7 @@
 
 | # | 問題 | 最小驗證動作 | 時間盒 | 結果對應 |
 |---|------|--------------|--------|----------|
-| S1 | ChatGPT 同步會不會把 `~/.codex/AGENTS.md` 的 symlink 換成一般檔案 | 建立 symlink → 在 ChatGPT 改一次 instructions → `ls -la ~/.codex/AGENTS.md` | 15 分鐘，部署當天 | 仍是 symlink → 維持 #2；變成一般檔案 → Codex 端改用 copy script |
+| S1 | ChatGPT 同步會不會把 `~/.codex/AGENTS.md` 的 symlink 換成一般檔案 | 建立 symlink → 在 ChatGPT 改一次 instructions → `ls -la ~/.codex/AGENTS.md` | 15 分鐘，部署當天 | 仍是 symlink → 維持 #2；變成一般檔案 → Codex 端改用 copy script（已取消：ADR 0002 改為複製部署） |
 | S2 | Codex 有沒有對等的 skill 與 rules 載入機制 | 查 Codex 官方文件，附查閱日期 | 15 分鐘，撰寫 Codex 規範前 | 有 → Codex 規則可以路由到 skill；沒有 → Codex 規則只能內嵌摘要 |
 
 ## 已知但不阻塞

@@ -20,7 +20,7 @@
 ## 後果
 
 - 漏同步可以用 id 比對檢查：某 intent 適用於某 surface，但該 surface 的檔案裡找不到這個 id，就是漏項。目前靠人工比對，自動檢查留到測試階段。
-- 平台檔多了行尾 HTML 註解。這些註解在 Claude Code 與 Codex 中是否計入 token，目前查不到依據（未驗證）。Claude.ai 端用 `scripts/link.sh --claude-ai` 去掉註解後才貼上。
+- 平台檔多了行尾 HTML 註解。這些註解在 Claude Code 與 Codex 中是否計入 token，目前查不到依據（未驗證）。Claude.ai 端用 `scripts/deploy.sh --claude-ai` 去掉註解後才貼上。
 - 新增規則的成本變高：要先在 `intents.yaml` 定 id，再逐平台手寫。
 
 ## 否決的方案

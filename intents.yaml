@@ -251,7 +251,7 @@
   scopes: [repo]
 
 - id: repo.no-home-writes
-  goal: 不直接寫入 ~/.claude、~/.codex、~/.agents；home 端只透過 scripts/link.sh 由使用者自行執行。
+  goal: 不直接寫入 ~/.claude、~/.codex、~/.agents；home 端只透過 scripts/deploy.sh 由使用者自行執行。
   kinds: [agentic]
   scopes: [repo]
 
