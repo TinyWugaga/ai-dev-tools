@@ -1,11 +1,11 @@
 # ADR 0003：skill 在獨立專案開發，本 repo 以 deps.yaml 定契約
 
 - 狀態：已採用（2026-12-02）
-- 來源：[決策帳本 #3](ai-platform-rules-grill.md#3-skills-歸屬--需-adr)；相關決策 #4（dispatch-models）、#6（dispatch 職責）
+- 來源：[決策帳本 #3](ai-platform-rules-grill.md#3-skills-歸屬--需-adr)；相關決策 #4（ai-dev-models）、#6（dispatch 職責）
 
 ## 背景
 
-規範會把細則交給 skill：例如「宣告完成前套用 `judgment`」、「派 subagent 前套用 `dispatch`」。這些自寫 skill（judgment、dispatch、grill-me、init-mode）有自己的 eval 與發布節奏，也會被其他專案使用。
+規範會把細則交給 skill：例如「宣告完成前套用 `judgment`」、「派 subagent 前套用 `dispatch`」。這些自寫 skill（judgment、dispatch、grill-me、setup-ai-dev）有自己的 eval 與發布節奏，也會被其他專案使用。
 
 ## 決策
 
@@ -14,7 +14,7 @@
 - `deps.yaml` 記錄規則依賴的 skill：名稱、`used_by`（哪些 surface）、`intents`（哪些規則引用它）、`source`、`min_version`。只列規則實際引用的 skill；grill-me 由使用者手動呼叫，規則沒有引用，所以不列。
 - skill 缺席時規則不失效：平台檔寫明替代做法（intent `trigger.skill-absent-fallback`）。
 - 安裝位置以 `~/.agents/skills/<name>` 為準，Claude Code 端由 `~/.claude/skills/<name>` symlink 過去。
-- `dispatch-models` 由 skill 專案擁有，放在 `~/.claude/rules/dispatch-models.md`，本 repo 不追蹤（決策 #4）。
+- `ai-dev-models` 由 skill 專案擁有，放在 `~/.claude/rules/ai-dev-models.md`，本 repo 不追蹤（決策 #4）。
 
 ## 後果
 

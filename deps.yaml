@@ -14,9 +14,9 @@
   intents: [trigger.dispatch]
   source: skill 專案（repo 待建立）
   min_version: unknown
-  notes: 讀取 ~/.claude/rules/dispatch-models.md（由 init-mode 產出，本 repo 不追蹤，決策 #4）。
+  notes: 讀取 ~/.claude/rules/ai-dev-models.md（由 setup-ai-dev 產出，本 repo 不追蹤，決策 #4）。
 
-- name: init-mode
+- name: setup-ai-dev
   used_by: []
   status: planned
   source: skill 專案（參照 cursor/plugins pstack/skills/setup-pstack 開發）

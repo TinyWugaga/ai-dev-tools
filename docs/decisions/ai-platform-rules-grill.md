@@ -12,9 +12,9 @@
 
 **非目標**
 - 不納入 Cursor 或其他平台。
-- 不在本 repo 開發 skills（judgment、dispatch、grill-me、init-mode 另有專案）。
+- 不在本 repo 開發 skills（judgment、dispatch、grill-me、setup-ai-dev 另有專案）。
 - 第一階段不建測試、canary 與驗收標準；不重建舊版 lint / deploy scripts。
-- 不追蹤 `dispatch-models`。
+- 不追蹤 `ai-dev-models`。
 
 ## 硬約束
 
@@ -35,7 +35,7 @@
 | 1 | intents 與平台檔的關係 | ✅ 已決議 | intents.yaml 為來源；各平台手寫措辭，每條規則標 intent id |
 | 2 | 部署方式 | 🔁 已改決 | 從 git ref 複製部署（原結論 symlink，見 ADR 0002） |
 | 3 | skills 歸屬 | ✅ 已決議 | 自寫 skills 移到獨立專案；本 repo 以 `deps.yaml` 定契約 |
-| 4 | dispatch-models 擁有者與位置 | ✅ 已決議 | skill 專案擁有；放 `~/.claude/rules/dispatch-models.md`，≤ 約 50 行 |
+| 4 | ai-dev-models 擁有者與位置 | ✅ 已決議 | skill 專案擁有；放 `~/.claude/rules/ai-dev-models.md`，≤ 約 50 行 |
 | 5 | token-preflight | ✅ 已決議 | 移除，改為全域規則「大型任務先給分階段計畫」 |
 | 6 | dispatch 職責邊界 | ✅ 已決議 | 只處理已安排任務的分配與派工模板，不切分階段與任務內容 |
 | 7 | Codex 的 skill / rules 載入機制 | 🔬 待 spike | 見 S2 |
@@ -62,14 +62,16 @@
 
 ### #3 skills 歸屬 — **需 ADR**
 
-- **結論**：judgment、dispatch、grill-me、init-mode 由獨立的 skill 專案開發與發布。本 repo 的規則只用裸名稱引用 skill，並維護 `deps.yaml`（skill 名稱、安裝路徑、最低版本或 commit），加一條「引用的 skill 未安裝就報錯」的檢查。
+- **結論**：judgment、dispatch、grill-me、setup-ai-dev 由獨立的 skill 專案開發與發布。本 repo 的規則只用裸名稱引用 skill，並維護 `deps.yaml`（skill 名稱、安裝路徑、最低版本或 commit），加一條「引用的 skill 未安裝就報錯」的檢查。
 - **理由**：skill 有自己的 eval 與發布節奏，也可以被其他專案重用；本 repo 只管規則。
 - **否決**：搬進本 repo 的 `skills/`。這樣做版本一致，但會把 skill 開發綁進規範 repo。
 - **推翻條件**：skill 改名或改觸發條件，連續造成路由失效，而 `deps.yaml` 的檢查沒有擋住。
 
-### #4 dispatch-models
+### #4 ai-dev-models
 
-- **結論**：擁有者是 skill 專案（init-mode 產出、dispatch 讀取、格式在 skill 專案定義）。檔案放在 `~/.claude/rules/dispatch-models.md`，上限約 50 行。本 repo 不追蹤。
+> 2026-12-02 改名：`dispatch-models` → `ai-dev-models`、`init-mode` → `setup-ai-dev`。內容不變。
+
+- **結論**：擁有者是 skill 專案（setup-ai-dev 產出、dispatch 讀取、格式在 skill 專案定義）。檔案放在 `~/.claude/rules/ai-dev-models.md`，上限約 50 行。本 repo 不追蹤。
 - **理由**：它的性質是常駐規則，主對話不經過 dispatch 時也能參考。官方文件說 `~/.claude/rules/` 套用到所有專案，沒有 `paths` 的規則會在啟動時載入（code.claude.com/docs/en/memory，2026-12-02 查閱）；表格夠小時成本可以忽略。
 - **否決**：放在 skill 自己的資料位置。這樣只在觸發時載入，但主對話直接選模型時就沒有依據。
 - **推翻條件**：超過約 50 行，或 Codex 也需要讀取（見 S2）。
@@ -90,7 +92,7 @@
 
 - 檔名、目錄命名、intent id 命名規則、README 內容。
 - rationale 的格式，延後到測試階段才補。
-- tiny-mode 保留到 init-mode 能產出 dispatch-models 為止，之後移除。
+- tiny-mode 保留到 setup-ai-dev 能產出 ai-dev-models 為止，之後移除。
 
 ## 待 spike
 
