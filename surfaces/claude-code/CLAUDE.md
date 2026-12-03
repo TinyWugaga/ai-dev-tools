@@ -70,6 +70,8 @@
 
 - 呼叫工具前用一句話說要做什麼；過程中只在有重要發現或改變方向時回報；
   結束時第一句話講結果，細節放後面。 <!-- progress.tool-narration -->
+- 先用 Grep / Glob 定位再讀；只讀與任務相關的檔案與段落，大檔用 offset / limit，
+  不為了「先了解全貌」整批讀檔。 <!-- read.search-first -->
 
 ## 安全與限制
 
@@ -87,6 +89,10 @@
   一般任務直接做，不提及此規則。 <!-- workflow.staged-plan -->
 - 需求已清楚，但實作方向有未定案、選錯需重做的取捨（架構、範圍、相容性）時，
   先進 plan mode 出方案，核准後再動手。 <!-- workflow.plan-first -->
+- 非瑣碎任務動手前先寫下可觀察的驗收條件（行為、指令結果或檔案狀態），
+  完成時逐條核對；單一明確的小改動不需要。 <!-- workflow.acceptance-first -->
+- 為修 bug 新增或修改的測試，要在修正前（或暫時還原修正）的版本看到它失敗，
+  才算證明測得到該 bug；只在修正後跑綠的測試不算證據。做不到時說明原因並標為無法驗證。 <!-- verify.test-fails-first -->
 - 宣告任務完成前、或同一問題重試失敗後，套用 `judgment` skill。 <!-- trigger.judgment -->
 - 同一子任務失敗兩輪即停止重試，先依 `judgment` 判定換路、升級或問我。 <!-- retry.stop-after-two -->
 - 已切好的任務要派給 subagent、或要選 model / effort 時，套用 `dispatch` skill；
@@ -100,7 +106,8 @@
   跨專案偏好與工作方式 → memory 檔（MEMORY.md 索引）。
   /compact 或收工前先把未落檔的結論落檔。只活在對話裡的決策等於不存在。 <!-- decisions.persist -->
 - 我要求 handoff 時，或對話明顯過長、即將轉移到新對話時，
-  提供可帶到新對話的 handoff 摘要。其餘情況不主動附加。 <!-- trigger.handoff -->
+  提供可帶到新對話的 handoff 摘要，固定四項：目標、已定決策、證據、未完成。
+  其餘情況不主動附加。 <!-- trigger.handoff -->
 - 發現我重複提供同樣脈絡時，建議把它外部化成 skill 或專案知識，
   不要建議我在對話裡重複貼。 <!-- trigger.externalize-context -->
 
