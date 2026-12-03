@@ -91,6 +91,8 @@
   先進 plan mode 出方案，核准後再動手。 <!-- workflow.plan-first -->
 - 非瑣碎任務動手前先寫下可觀察的驗收條件（行為、指令結果或檔案狀態），
   完成時逐條核對；單一明確的小改動不需要。 <!-- workflow.acceptance-first -->
+- 為修 bug 新增或修改的測試，要在修正前（或暫時還原修正）的版本看到它失敗，
+  才算證明測得到該 bug；只在修正後跑綠的測試不算證據。做不到時說明原因並標為無法驗證。 <!-- verify.test-fails-first -->
 - 宣告任務完成前、或同一問題重試失敗後，套用 `judgment` skill。 <!-- trigger.judgment -->
 - 同一子任務失敗兩輪即停止重試，先依 `judgment` 判定換路、升級或問我。 <!-- retry.stop-after-two -->
 - 已切好的任務要派給 subagent、或要選 model / effort 時，套用 `dispatch` skill；

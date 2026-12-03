@@ -28,5 +28,5 @@
 
 使用者採用以下分流：
 - 平台檔：#2 擴充 `trigger.handoff`（三平台）、#4 新增 `read.search-first`（agentic）、#7 新增 `workflow.acceptance-first`（agentic）、#5 把 50 行落檔門檻同步到 Codex 與 Claude.ai（不另設總結字數上限）。
-- judgment skill：#8 測試先看到失敗，在 tiny-agents-skills `develop` 修改。
+- #8 測試先看到失敗：原定放 judgment，但 judgment `SKILL.md` 是 Batch 23b 綁定的受測版本（bundle `93956caa…`，暫停中），改動會改變 identity。先以 `verify.test-fails-first` 寫進 Claude Code 與 Codex 平台檔；Batch 23b 收尾後再評估移入 judgment。
 - 不改：#3、#9 已由 judgment 的 bounded-review 與 Fresh-context 驗收涵蓋，不在平台檔重複。
