@@ -41,7 +41,7 @@
   scopes: [global]
 
 - id: output.long-to-file
-  goal: 長內容寫入檔案，對話中只留摘要與路徑。
+  goal: 長內容寫入檔案，對話中只留摘要與路徑；超過約 50 行的產出視為長內容。
   kinds: [chat, agentic]
   scopes: [global]
 
@@ -181,7 +181,7 @@
   scopes: [global]
 
 - id: trigger.handoff
-  goal: 使用者要求時，或對話即將轉移時，提供可帶到新對話的 handoff 摘要；其餘情況不主動附加。
+  goal: 使用者要求時，或對話即將轉移時，提供可帶到新對話的 handoff 摘要，固定包含目標、已定決策、證據、未完成四項；其餘情況不主動附加。
   kinds: [chat, agentic]
   scopes: [global]
 
@@ -206,6 +206,16 @@
 
 - id: trigger.skill-absent-fallback
   goal: 被引用的 skill 不可用時，規則本身仍要做到，並回報 skill 缺席；不得假裝已使用或已派工。
+  kinds: [agentic]
+  scopes: [global]
+
+- id: read.search-first
+  goal: 讀取前先搜尋定位，只讀與任務相關的檔案與段落；不為了「先了解全貌」整批讀取。
+  kinds: [agentic]
+  scopes: [global]
+
+- id: workflow.acceptance-first
+  goal: 非瑣碎任務動手前先寫下可觀察的驗收條件，完成時依此核對；單一明確的小改動不需要。
   kinds: [agentic]
   scopes: [global]
 
