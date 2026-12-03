@@ -38,7 +38,7 @@
 | 4 | ai-dev-models 擁有者與位置 | ✅ 已決議 | skill 專案擁有；放 `~/.claude/rules/ai-dev-models.md`，≤ 約 50 行 |
 | 5 | token-preflight | ✅ 已決議 | 移除，改為全域規則「大型任務先給分階段計畫」 |
 | 6 | dispatch 職責邊界 | ✅ 已決議 | 只處理已安排任務的分配與派工模板，不切分階段與任務內容 |
-| 7 | Codex 的 skill / rules 載入機制 | 🔬 待 spike | 見 S2 |
+| 7 | Codex 的 skill / rules 載入機制 | ✅ 已決議 | Codex 從 `~/.agents/skills` 載入 skill，Codex 規則可路由到 skill（S2） |
 
 ## 決策展開
 
@@ -100,6 +100,9 @@
 |---|------|--------------|--------|----------|
 | S1 | ChatGPT 同步會不會把 `~/.codex/AGENTS.md` 的 symlink 換成一般檔案 | 建立 symlink → 在 ChatGPT 改一次 instructions → `ls -la ~/.codex/AGENTS.md` | 15 分鐘，部署當天 | 仍是 symlink → 維持 #2；變成一般檔案 → Codex 端改用 copy script（已取消：ADR 0002 改為複製部署） |
 | S2 | Codex 有沒有對等的 skill 與 rules 載入機制 | 查 Codex 官方文件，附查閱日期 | 15 分鐘，撰寫 Codex 規範前 | 有 → Codex 規則可以路由到 skill；沒有 → Codex 規則只能內嵌摘要 |
+
+**S2 結果（✅ 已解決，2026-12-02）**：有。Codex 從 `~/.agents/skills` 載入 skill，可用名稱或依 description 觸發（https://learn.chatgpt.com/docs/build-skills，查閱 2026-12-02；已記入 `surfaces.yaml` 的 `codex-global`）。Codex 規則因此以裸名稱路由到 skill。紀錄見 [docs/spikes/2026-12-02-s2-codex-skill-loading.md](../spikes/2026-12-02-s2-codex-skill-loading.md)。
+未查證：Codex 有無對應 `~/.claude/rules/` 的按需規則檔。決策 #4 的 `ai-dev-models` 目前只給 Claude Code 端的 dispatch 讀，不阻塞；Codex 需要讀取時依 #4 的推翻條件重開。
 
 ## 已知但不阻塞
 

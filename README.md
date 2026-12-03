@@ -13,8 +13,9 @@
 | `intents.yaml`             | 平台中立的意圖清單，不部署                                        |
 | `surfaces.yaml`            | surface 清單：部署方式、model、長度上限（附來源）                 |
 | `surfaces/`                | global surface 的部署檔                                           |
+| `scripts/deploy.sh`        | 部署、drift 檢查與拉回（ADR 0002）                                |
 | `CLAUDE.md`、`AGENTS.md`   | 本 repo 自用的部署檔（surface：`claude-code-repo`、`codex-repo`） |
-| `rationale/<surface>.yaml` | 每條規則的逐字原文、狀態、觀察紀錄與 evidence                     |
+| `rationale/`（尚未建立）   | 每條規則的觀察紀錄與 evidence；格式延後到測試階段決定             |
 | `deps.yaml`                | 規則依賴的 skill 與安裝路徑                                       |
 | `docs/decisions`           | 設計決策                                                          |
 | `docs/spikes/`             | 查核與實驗紀錄                                                    |
