@@ -18,6 +18,7 @@
 
 - name: setup-ai-dev
   used_by: []
-  status: planned
-  source: skill 專案（參照 cursor/plugins pstack/skills/setup-pstack 開發）
-  notes: 完成前由 tiny-mode 暫代；完成後移除 tiny-mode。
+  status: in-review
+  source: TinyWugaga/tiny-agents-skills skills/harness/setup-ai-dev（develop；參照 cursor/plugins pstack/skills/setup-pstack）
+  min_version: unknown
+  notes: 產出 ~/.claude/rules/ai-dev-models.md；只能以 /setup-ai-dev 手動觸發。tiny-mode 是否移除待使用者另行裁決（內容為工作慣例，與模型配置無關）。
