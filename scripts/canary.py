@@ -837,7 +837,9 @@ def grade_record(rec_dir, doc, keep_judge=False):
             grades[check_key(c)].extend(previous["results"].get(check_key(c)) or
                                         [{"by": "judge", "verdict": "UNVERIFIABLE", "evidence": "no previous judge result"}])
     elif judge_checks:
-        verdicts, judge_meta = run_judge(doc, judge_prompt(probe, rec, final, judge_checks))
+        prompt = judge_prompt(probe, rec, final, judge_checks)
+        verdicts, judge_meta = run_judge(doc, prompt)
+        judge_meta["prompt_chars"] = len(prompt)
         for c in judge_checks:
             v = (verdicts or {}).get(check_key(c))
             if v and v.get("verdict") in VERDICTS:
@@ -851,8 +853,10 @@ def grade_record(rec_dir, doc, keep_judge=False):
     print("grade   %s  %s" % (rec_dir.name, " ".join("%s=%s" % (k, v["verdict"][0]) for k, v in out["checks"].items())))
 
 
-def grade_run(run_dir, doc, regrade=False, keep_judge=False):
+def grade_run(run_dir, doc, regrade=False, keep_judge=False, only=None):
     for rec_dir in sorted((run_dir / "raw").glob("*")):
+        if only and rec_dir.name not in only:
+            continue
         if (rec_dir / "record.json").exists() and (regrade or not (rec_dir / "grade.json").exists()):
             grade_record(rec_dir, doc, keep_judge)
 
@@ -860,7 +864,7 @@ def grade_run(run_dir, doc, regrade=False, keep_judge=False):
 def cmd_grade(args):
     doc = probes_doc()
     run_dir = RUNS / args.run
-    grade_run(run_dir, doc, args.regrade or args.scripts_only, args.scripts_only)
+    grade_run(run_dir, doc, args.regrade or args.scripts_only, args.scripts_only, args.record)
     write_report(run_dir, doc)
     return 0
 
@@ -1065,6 +1069,7 @@ def main():
     g.add_argument("--run", required=True)
     g.add_argument("--regrade", action="store_true", help="re-run script checks and the judge")
     g.add_argument("--scripts-only", action="store_true", help="re-run script checks, keep previous judge results (no model calls)")
+    g.add_argument("--record", action="append", help="limit to these record names, e.g. P01__claude-code__t1")
     rp = sub.add_parser("report")
     rp.add_argument("--run", required=True)
     c = sub.add_parser("compare")
