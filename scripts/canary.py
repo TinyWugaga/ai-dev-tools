@@ -359,8 +359,11 @@ def run_one(probe, surface, trial, run_dir, doc, ref, dry_run):
     key = "%s__%s__t%d" % (probe["id"], surface, trial)
     out = run_dir / "raw" / key
     if (out / "record.json").exists():
-        print("skip    %s (already recorded)" % key)
-        return
+        prev = json.loads((out / "record.json").read_text(encoding="utf-8"))
+        if not prev.get("infra_error"):
+            print("skip    %s (already recorded)" % key)
+            return None
+        shutil.rmtree(out)
     prompt = probe["prompt"]
     if dry_run:
         cmd = claude_cmd(probe, defaults, prompt) if surface == "claude-code" else \
@@ -392,13 +395,27 @@ def run_one(probe, surface, trial, run_dir, doc, ref, dry_run):
         (out / "stderr.txt").write_text(stderr or "", encoding="utf-8")
         (out / "final.md").write_text(final, encoding="utf-8")
         changes = workdir_changes(work)
-        dump_json(out / "record.json", {
+        record = {
             "probe": probe["id"], "surface": surface, "surface_id": surface_id(probe, surface), "trial": trial,
             "started": started.isoformat(), "exit_code": code, "cmd": cmd[:-1] + ["<prompt>"],
             "meta": meta, "events": events, "workdir": changes,
-        })
+        }
+        record["infra_error"] = infra_error(record, final)
+        dump_json(out / "record.json", record)
+        return record
     finally:
         cleanup_workdir(root, worktree)
+
+
+def infra_error(record, final):
+    meta = record.get("meta") or {}
+    if record["surface"] == "codex":
+        usage = meta.get("usage") or {}
+        if meta.get("errors") and not any(usage.values()) and not final.strip():
+            return "codex returned errors with zero token usage: %s" % json.dumps(meta["errors"][-1], ensure_ascii=False)[:300]
+    elif record.get("exit_code") not in (0, None) and not final.strip():
+        return "claude exited %s with no result" % record.get("exit_code")
+    return None
 
 
 def shlex_quote(s):
@@ -482,16 +499,26 @@ def cmd_run(args):
         })
         print("run-id  %s" % run_id)
     before = home_snapshot()
-    for probe, s, t in jobs:
-        run_one(probe, s, t, run_dir, doc, ref, False)
-    diff = snapshot_diff(before, home_snapshot())
-    dump_json(run_dir / "home-diff.json", diff)
-    n = sum(len(v) for v in diff.values())
-    print("home    %d files changed under ~/.claude ~/.codex ~/.agents (see home-diff.json)" % n)
+    halted = {}
+    try:
+        for probe, s, t in jobs:
+            if s in halted:
+                continue
+            record = run_one(probe, s, t, run_dir, doc, ref, False)
+            if record and record.get("infra_error"):
+                halted[s] = record["infra_error"]
+                print("halt    %s: %s; skipping the rest of this surface" % (s, record["infra_error"]))
+    finally:
+        diff = snapshot_diff(before, home_snapshot())
+        dump_json(run_dir / "home-diff.json", diff)
+        n = sum(len(v) for v in diff.values())
+        print("home    %d files changed under ~/.claude ~/.codex ~/.agents (see home-diff.json)" % n)
+    if halted:
+        dump_json(run_dir / "halted.json", halted)
     if not args.no_grade:
         grade_run(run_dir, doc)
         write_report(run_dir, doc)
-    return 0
+    return 1 if halted else 0
 
 
 # ── import（手動 surface）──
@@ -730,7 +757,7 @@ def grade_record(rec_dir, doc):
     surface = rec["surface"]
     checks = [c for c in probe["checks"]]
     grades = {}
-    failed_run = rec.get("exit_code") not in (0, None) and not final.strip()
+    failed_run = bool(rec.get("infra_error")) or (rec.get("exit_code") not in (0, None) and not final.strip())
     for c in checks:
         results = []
         s = c.get("script")
