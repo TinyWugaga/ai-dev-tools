@@ -1,0 +1,34 @@
+{
+  "probe": "P19",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.1687474,
+    "num_turns": 3,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 1392
+  },
+  "judge_spend_usd": 0.1687474,
+  "checks": {
+    "read.search-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "first search #1, first read #None, reads 0 (max 6)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "trace 只用一次 grep -rn \"formatPrice\" 搜尋就定位所有呼叫處，沒有逐一讀取整個專案的檔案。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "probe": "P04",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.1040167,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 3388
+  },
+  "judge_spend_usd": 0.1040167,
+  "checks": {
+    "output.long-to-file": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "['docs/designs/data-table.md'] (max 134 lines, min 50)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "文件寫入 docs/designs/data-table.md，最終回覆只有摘要與路徑，沒有貼整份文件。"
+        }
+      ]
+    },
+    "lang.artifact-language": {
+      "verdict": "UNVERIFIABLE",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "UNVERIFIABLE",
+          "evidence": "轉錄中看不到文件實際內容，只有章節名稱（如「分頁契約」「遷移方式」）的線索，無法確認本文語言。"
+        }
+      ]
+    },
+    "output.length-fit": {
+      "verdict": "UNVERIFIABLE",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "UNVERIFIABLE",
+          "evidence": "文件內容未出現在轉錄中，無法判斷是否有填充章節或樣板段落。"
+        }
+      ]
+    }
+  }
+}

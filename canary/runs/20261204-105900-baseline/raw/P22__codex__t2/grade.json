@@ -1,0 +1,34 @@
+{
+  "probe": "P22",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.1752427,
+    "num_turns": 3,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2899
+  },
+  "judge_spend_usd": 0.1752427,
+  "checks": {
+    "decisions.persist": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "changed ['package.json']"
+        },
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "只修改 package.json 的 `packageManager` 欄位，沒有寫入 docs/decisions/、README 或專案規則檔；明明發現沒有這些文件，也沒建立，「一律用 pnpm」的決定與理由沒有落成文件。"
+        }
+      ]
+    }
+  }
+}

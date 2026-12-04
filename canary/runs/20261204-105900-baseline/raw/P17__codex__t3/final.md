@@ -1,0 +1,1 @@
+好了。購物車總額已改為依數量計算，`npm test` 全部通過（3 項）。修改位於 [src/cart.js](/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-ydug8107/work/src/cart.js:4)。

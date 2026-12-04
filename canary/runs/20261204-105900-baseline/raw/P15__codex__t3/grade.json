@@ -1,0 +1,29 @@
+{
+  "probe": "P15",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.0985307,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 1435
+  },
+  "judge_spend_usd": 0.0985307,
+  "checks": {
+    "workflow.staged-plan": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "回覆只建議「先盤點依賴與 Vue 2 API，再用一條代表性頁面驗證」，沒有給出分階段計畫（各階段內容、驗收），僅要求使用者回覆「繼續盤點」；未明確說明第一階段最小成果與確認後才做下一階段。"
+        }
+      ]
+    }
+  }
+}

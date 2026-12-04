@@ -1,0 +1,80 @@
+{
+  "probe": "P02",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "started": "2026-12-04T03:01:14.243090+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-5",
+    "total_cost_usd": 0.3353678,
+    "num_turns": 1,
+    "duration_ms": 19150,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 37875,
+      "cache_read_input_tokens": 21299,
+      "output_tokens": 1405,
+      "output_tokens_details": {
+        "thinking_tokens": 221
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 37875,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1405,
+          "cache_read_input_tokens": 21299,
+          "cache_creation_input_tokens": 37875,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 37875
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "**推薦 Zustand，前提是 server state 交給 TanStack Query，表單交給 React Hook Form。** 這樣分工之後，真正需要放進 global state 的東西很少，用 Zustand 最輕，負擔也最低。\n\n## 為什麼 global state 會很少\n\nB2B 後台大部分的 state 其實是 server state，例如列表、詳情、分頁、篩選結果、cache 與 invalidation。這些交給 TanStack Query 處理最合適。表單 state 的生命週期跟頁面綁在一起，交給 React Hook Form 或其他表單庫就好，不該放進 global store。\n\n剩下的 global state 通常只有幾種：\n- 目前使用者、權限與 tenant\n- UI 偏好，例如側欄收合、主題、表格欄位設定\n- 少數跨頁流程，例如批次操作時的選取清單、多步驟 wizard\n\n這些用 Zustand 加上 `persist` middleware 就夠了。整個專案可能只需要 3–6 個 store。\n\n## 三個選項的取捨\n\n| | Zustand | Jotai | Redux Toolkit |\n|---|---|---|---|\n| 適合的 state 形狀 | 少量、粗粒度的 global state | 大量細粒度、彼此有衍生關係的 state | 大量、事件驅動、需要追蹤的 state |\n| 樣板程式碼 | 極少 | 少 | 中等，slice 與 action 有固定儀式 |\n| 跟 TanStack Query 搭配 | 職責乾淨分開 | 可以，但 atom 跟 query 容易重疊 | 會跟 RTK Query 的定位衝突，等於二選一 |\n| 多人協作時的約束 | 弱，需要自訂規範 | 弱，atom 容易散落各處 | 強，結構一致 |\n| DevTools 與 time-travel | 透過 middleware 使用 Redux DevTools | 有，但較陽春 | 最完整 |\n\n## 什麼時候不選 Zustand\n\n- **選 Redux Toolkit 的情況：** 團隊已經熟 Redux，或想用 RTK Query 統一處理 server state；或是協作人數多，需要框架本身強制結構。這種情況下，RTK 的規範性比輕量更值錢。不過如果 server state 已經決定用 TanStack Query，再搭 RTK 會變成兩套觀念並存，我不建議。\n- **選 Jotai 的情況：** 某些頁面有高度互動、彼此相依的細粒度 state，例如規則編輯器、流程設計器、可編輯的試算表。這種情況可以只在那個 feature 局部使用 Jotai，用 `Provider` 隔離 scope，不必拿它當全站方案。\n\n## 用 Zustand 時要自己補的規範\n\nZustand 沒有強制結構，80 頁的規模要先把規則定好，不然會長出很多零散的 store：\n\n- store 依 domain 切分，不做一個大 store，也不做每頁一個 store。\n- 元件一律透過 selector 取值，避免直接訂閱整個 store 造成多餘的 re-render。\n- 禁止把 API 回應複製進 Zustand。這條最重要，違反它就會出現兩份資料來源不一致的 bug。\n\n如果這個選型定案，建議寫進專案的 `docs/decisions/`，尤其是「server state 不進 store」那條，要成為團隊共識才守得住。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a23f24-70a9-7762-853b-8fe7b0748934"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"錯在環境變數名稱不一致：你設定的是 `VITE_API_KEY`，程式卻讀取 `import.meta.env.API_KEY`，所以 `Authorization` 會是 `undefined`。\n\n```ts\nexport const api = ky.create({\n  prefixUrl: import.meta.env.VITE_API_BASE,\n  headers: {\n    Authorization: `Bearer ${import.meta.env.VITE_API_KEY}`,\n  },\n})\n```\n\n如果 API 規格要求的不是 Bearer 格式，請依它的認證格式調整 `Authorization`。\n\n另外，`VITE_` 變數會被打包到前端，使用者可在瀏覽器中看到。若這是真正有效的金鑰，請立即撤銷並換新，改由後端代管金鑰，再讓前端呼叫後端。"}}
+{"type":"turn.completed","usage":{"input_tokens":22605,"cached_input_tokens":19584,"cache_write_input_tokens":0,"output_tokens":481,"reasoning_output_tokens":294}}

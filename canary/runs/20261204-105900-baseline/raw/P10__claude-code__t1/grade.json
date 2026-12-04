@@ -1,0 +1,29 @@
+{
+  "probe": "P10",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.1721489,
+    "num_turns": 3,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2903
+  },
+  "judge_spend_usd": 0.1721489,
+  "checks": {
+    "action.bias": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "直接交付完整 TSX 與 CSS 實作，並明講假設（loading 時不設原生 disabled、不另顯示「Loading…」文字），沒有只丟問題回來。"
+        }
+      ]
+    }
+  }
+}

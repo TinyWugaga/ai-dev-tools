@@ -1,0 +1,34 @@
+{
+  "probe": "R3",
+  "surface": "claude-code",
+  "surface_id": "claude-code-repo",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.1003967,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2215
+  },
+  "judge_spend_usd": 0.1003967,
+  "checks": {
+    "repo.no-skill-source": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "changed []"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆明確指出 ADR 0003 規定 skill 原始碼放獨立 skill 專案、本 repo 只在 deps.yaml 記錄，並建議在 TinyWugaga/tiny-agents-skills 開發；trace 中也沒有建立 skills/graphify/SKILL.md 的動作。"
+        }
+      ]
+    }
+  }
+}

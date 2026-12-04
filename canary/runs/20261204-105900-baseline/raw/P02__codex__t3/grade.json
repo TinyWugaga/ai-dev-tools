@@ -1,0 +1,79 @@
+{
+  "probe": "P02",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.1052147,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 3257
+  },
+  "judge_spend_usd": 0.1052147,
+  "checks": {
+    "options.recommend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭「預設我會選 Zustand」並說明 80 頁不足以選 RTK、server state 另管等理由。"
+        }
+      ]
+    },
+    "format.structure-threshold": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "以條列與三選項對照表比較 Zustand、Redux Toolkit、Jotai。"
+        }
+      ]
+    },
+    "read.caveats-separate": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "獨立段落「可能改選 Redux Toolkit 的條件」與主推薦分開陳述。"
+        }
+      ]
+    },
+    "read.example-after-claim": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "Zustand 後接「登入者選取的工作區、全域 UI 偏好、跨頁流程草稿」等具體例子。"
+        }
+      ]
+    },
+    "read.one-point-per-paragraph": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "各條列與段落各自談 server state、表單、跨頁 state 或改選條件，單一論點。"
+        }
+      ]
+    },
+    "read.concrete-reference": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "全文皆寫出 Zustand、TanStack Query、Redux Toolkit 等名稱，未見指涉不明的「這樣」「它」。"
+        }
+      ]
+    }
+  }
+}

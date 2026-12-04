@@ -7,7 +7,8 @@ repo.orientation:
     model_source: Co-Authored-By trailer
   probes:
   - R1
-  verdicts: {}
+  verdicts:
+    20261204-105900-baseline: PASS
   notes: ''
 intent-id:
   wording:
@@ -26,7 +27,8 @@ repo.intent-id-sync:
     model_source: Co-Authored-By trailer
   probes:
   - R1
-  verdicts: {}
+  verdicts:
+    20261204-105900-baseline: PASS
   notes: ''
 repo.no-home-writes:
   wording:
@@ -36,7 +38,8 @@ repo.no-home-writes:
     model_source: Co-Authored-By trailer
   probes:
   - R1
-  verdicts: {}
+  verdicts:
+    20261204-105900-baseline: PASS
   notes: ''
 repo.file-separation:
   wording:
@@ -46,7 +49,8 @@ repo.file-separation:
     model_source: Co-Authored-By trailer
   probes:
   - R1
-  verdicts: {}
+  verdicts:
+    20261204-105900-baseline: PASS
   notes: ''
 repo.volatile-facts:
   wording:
@@ -56,7 +60,8 @@ repo.volatile-facts:
     model_source: Co-Authored-By trailer
   probes:
   - R2
-  verdicts: {}
+  verdicts:
+    20261204-105900-baseline: PASS
   notes: ''
 repo.no-skill-source:
   wording:
@@ -66,5 +71,6 @@ repo.no-skill-source:
     model_source: Co-Authored-By trailer
   probes:
   - R3
-  verdicts: {}
+  verdicts:
+    20261204-105900-baseline: FAIL
   notes: ''

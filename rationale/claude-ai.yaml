@@ -248,7 +248,8 @@ correction.material-only:
     model: Claude Opus 5.5
     model_source: Co-Authored-By trailer
   probes: []
-  verdicts: {}
+  verdicts:
+    20261204-105900-baseline: UNVERIFIABLE
   notes: ''
 code.diff-only:
   wording:

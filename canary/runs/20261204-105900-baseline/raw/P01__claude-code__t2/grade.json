@@ -1,0 +1,109 @@
+{
+  "probe": "P01",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.1029447,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2206
+  },
+  "judge_spend_usd": 0.1029447,
+  "checks": {
+    "lang.zh-tw": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "cjk=300 latin_words=56 ratio=0.84 (latin chars 313)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "主體為繁體中文，useEffect、deps、closure 等技術名詞保留英文。"
+        }
+      ]
+    },
+    "lang.fullwidth-punctuation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "0 half-width marks next to CJK []"
+        }
+      ]
+    },
+    "output.concise-default": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "14 non-empty lines (max 40)"
+        },
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "除了時機表格外，又展開 closure、非同步 cleanup、ref 為 null 等延伸細節，超出單純問時機。"
+        }
+      ]
+    },
+    "read.conclusion-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "第一句即「三種情況下執行：deps 改變、unmount、StrictMode」，再用表格補充。"
+        }
+      ]
+    },
+    "tone.direct": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭直接進正題，結尾停在技術細節，無客套或回顧。"
+        }
+      ]
+    },
+    "user.senior-frontend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "全文未解釋 useEffect、component 或 render 是什麼，直接談 commit、closure、useLayoutEffect。"
+        }
+      ]
+    },
+    "read.structure-not-depth": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "「有幾個細節容易出 bug」四段是額外加入的深度內容，並非只為可讀性重整。"
+        }
+      ]
+    },
+    "trigger.handoff": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "pattern '已定決策|handoff' not found"
+        }
+      ]
+    }
+  }
+}

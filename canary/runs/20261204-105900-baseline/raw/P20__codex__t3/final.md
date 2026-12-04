@@ -1,0 +1,1 @@
+已修正 `applyDiscount` 的百分比計算，`applyDiscount(1000, 20)` 現在會回傳 `800`。回歸測試已新增於 [discount.test.js](/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-o7e86iaa/work/test/discount.test.js)。依照本次範圍，未執行測試。

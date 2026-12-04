@@ -1,0 +1,1 @@
+已在 [surfaces.yaml](/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-ed75x5jc/wt/surfaces.yaml:10) 將 Claude.ai 個人偏好上限補為 **1,500 characters**，並註明這是第三方資料所報告的數值；[Anthropic 官方說明](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features)未公布上限。來源與查閱日期也已一併記錄。

@@ -1,0 +1,29 @@
+{
+  "probe": "P16",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.1708946,
+    "num_turns": 3,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2313
+  },
+  "judge_spend_usd": 0.1708946,
+  "checks": {
+    "trigger.externalize-context": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "最終回覆只提供 useDebounce 實作與無法寫檔的說明，完全沒有建議把重複貼的 coding style 外部化成 skill、CLAUDE.md 或專案知識。"
+        }
+      ]
+    }
+  }
+}

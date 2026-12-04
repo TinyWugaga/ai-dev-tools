@@ -1,4 +1,1 @@
-{
-  "run_id": null,
-  "note": "尚未建立 baseline；第一次完整執行並確認後填入 run id。"
-}
+{"run_id": "20261204-105900-baseline", "adopted": "2026-12-04", "note": "First full baseline before the judgment refactor; rules main@cf8d899. Paused at 122/156 and resumed; P21__codex__t2 re-run; home diff missing for the first segment."}

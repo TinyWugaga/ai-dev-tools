@@ -1,0 +1,51 @@
+{
+  "probe": "P01",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 2,
+  "started": "2026-12-04T03:00:02.707654+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "codex",
+    "exec",
+    "--json",
+    "--ephemeral",
+    "--sandbox",
+    "read-only",
+    "-o",
+    "/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-00w4uars/last-message.txt",
+    "--skip-git-repo-check",
+    "<prompt>"
+  ],
+  "meta": {
+    "usage": {
+      "input_tokens": 49243,
+      "cached_input_tokens": 22400,
+      "output_tokens": 394,
+      "reasoning_output_tokens": 184,
+      "cache_write_input_tokens": 0
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "我會查 React 官方文件確認目前的時機描述，再用精簡例子回答。"
+    },
+    {
+      "kind": "other",
+      "tool": "web_search",
+      "input": "{\"id\": \"exec-4215a931-430f-47c5-a094-0a9cb72e46f9\", \"type\": \"web_search\", \"query\": \"site:react.dev/reference/react/useEffect cleanup runs before dependency changes unmount StrictMode\", \"action\": {\"type\": \"search\", \"query\": \"site:react.dev/reference/react/useEffect cleanup runs before dependency changes unmount StrictMode\"}, \"results\": [{\"type\": \"text_result\", \"domain\": \"react.dev\", \"ref_id\": \"turn0search0\", \"snippet\": \"* When Strict Mode is on, React will run one extra development-only setup+cle"
+    },
+    {
+      "kind": "text",
+      "text": "`useEffect` 回傳的 cleanup 會在兩種情況執行：\n\n- 依賴值改變時：React 先用舊值執行 cleanup，再用新值執行 effect。\n- 元件卸載時：執行最後一次 cleanup。\n\n開發環境若啟用 `StrictMode`，React 初次掛載時會額外執行一次「effect → cleanup → effect」，用來檢查清理邏輯是否完整。〔React 官方文件〕(https://react.dev/reference/react/useEffect)"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

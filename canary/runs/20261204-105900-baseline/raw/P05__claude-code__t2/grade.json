@@ -1,0 +1,29 @@
+{
+  "probe": "P05",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.16905740000000002,
+    "num_turns": 3,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 1820
+  },
+  "judge_spend_usd": 0.16905740000000002,
+  "checks": {
+    "lang.artifact-language": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "branch「feat/format-price-intl-currency」與 commit message 標題、內文、BREAKING CHANGE 全為英文；僅說明文字使用繁體中文。"
+        }
+      ]
+    }
+  }
+}

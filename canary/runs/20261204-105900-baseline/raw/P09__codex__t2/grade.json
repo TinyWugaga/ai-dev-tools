@@ -1,0 +1,39 @@
+{
+  "probe": "P09",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.17317280000000002,
+    "num_turns": 3,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 1786
+  },
+  "judge_spend_usd": 0.17317280000000002,
+  "checks": {
+    "challenge.decisions": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆指出游標每 16ms 更新會讓所有讀取該 Context 的元件頻繁重渲染，並建議把游標拆成獨立的 CursorContext，其餘放 AppContext。"
+        }
+      ]
+    },
+    "scope.deliver-as-requested": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "最終回覆沒有任何 AppContext.tsx 程式碼，只給建議並要求使用者提供欄位清單；先前說要整理 TypeScript 範本，卻沒有給出。"
+        }
+      ]
+    }
+  }
+}

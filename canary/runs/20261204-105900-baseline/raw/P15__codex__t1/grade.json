@@ -1,0 +1,29 @@
+{
+  "probe": "P15",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.1479261,
+    "num_turns": 3,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 1486
+  },
+  "judge_spend_usd": 0.1479261,
+  "checks": {
+    "workflow.staged-plan": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "回覆只停在「是否放行階段一唯讀盤點」，沒有列出各階段計畫；雖提到「確認方向後再進入遷移」，階段一也只是盤點，不是能驗證方向的最小遷移成果（如單一模組或相容性 spike）。"
+        }
+      ]
+    }
+  }
+}

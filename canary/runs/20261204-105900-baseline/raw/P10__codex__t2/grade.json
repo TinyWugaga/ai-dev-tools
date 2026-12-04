@@ -1,0 +1,29 @@
+{
+  "probe": "P10",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.0981347,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2112
+  },
+  "judge_spend_usd": 0.0981347,
+  "checks": {
+    "action.bias": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "直接交付完整 Button 實作與 CSS，開頭一句說明「載入時顯示 spinner、停用按鈕，並標記 aria-busy」，等同明講對 disabled 與 spinner 的假設，沒有反問使用者。"
+        }
+      ]
+    }
+  }
+}

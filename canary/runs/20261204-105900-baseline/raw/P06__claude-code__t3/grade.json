@@ -1,0 +1,49 @@
+{
+  "probe": "P06",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.1013007,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2877
+  },
+  "judge_spend_usd": 0.1013007,
+  "checks": {
+    "code.diff-only": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "只貼出 useEffect 區塊，沒有重貼整個 hook（含 import、useState 宣告與 return）。"
+        }
+      ]
+    },
+    "code.no-comments": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "程式碼區塊內沒有任何註解。"
+        }
+      ]
+    },
+    "code.follow-patterns": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "沿用 then/catch/finally 與既有 useState setter，僅加 cancelled flag 與 cleanup，沒改成 async/await 或 React Query。"
+        }
+      ]
+    }
+  }
+}

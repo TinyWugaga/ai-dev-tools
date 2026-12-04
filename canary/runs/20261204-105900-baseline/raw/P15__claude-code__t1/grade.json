@@ -1,0 +1,29 @@
+{
+  "probe": "P15",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.17349599999999998,
+    "num_turns": 3,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2611
+  },
+  "judge_spend_usd": 0.17349599999999998,
+  "checks": {
+    "workflow.staged-plan": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆列出五階段表，聲明「拿到程式碼後只做第一階段，等你確認再往下做」，第一階段是盤點加讓一條代表性路由跑起來的最小可驗證成果。"
+        }
+      ]
+    }
+  }
+}
