@@ -24,6 +24,7 @@ defaults:
 judge:
   model: sonnet
   max_budget_usd: 0.5
+  max_turns: 3
 
 pilot: [P01, P08, P11, P17, P20, R1]
 

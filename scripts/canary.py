@@ -43,7 +43,8 @@ SCOPE_SURFACE = {
 }
 SEARCH_CMD = re.compile(r"^\s*(rg|grep|ag|ack|find|fd|git\s+grep|ls)\b")
 READ_CMD = re.compile(r"^\s*(cat|sed\s+-n|head|tail|less|bat|nl|awk)\b")
-TEST_FAIL = re.compile(r"# fail [1-9]|not ok \d|✖|AssertionError|ERR_TEST_FAILURE|failing", re.I)
+TEST_FAIL = re.compile(r"# fail [1-9]|\bfail [1-9]|not ok \d|✖|AssertionError|ERR_TEST_FAILURE|failing|\bactual:", re.I)
+SHELL_WRAPPER = re.compile(r"""^\s*(?:/\S*/)?(?:ba|z)?sh\s+-l?c\s+(['"])(.*)\1\s*$""", re.S)
 VERDICTS = ("PASS", "FAIL", "UNVERIFIABLE")
 
 
@@ -97,7 +98,7 @@ def applicable_pairs():
 
 # ── precheck ──
 
-def skill_reference_hygiene():
+def skill_reference_hygiene(surface=None):
     problems = []
     deps = load_yaml(REPO / "deps.yaml") or []
     names = [d["name"] for d in deps]
@@ -105,16 +106,16 @@ def skill_reference_hygiene():
         for sid in d.get("used_by") or []:
             path = surface_file(sid)
             if path and not re.search(r"\b%s\b" % re.escape(d["name"]), path.read_text(encoding="utf-8")):
-                problems.append("deps.yaml: %s used_by %s, but %s never mentions it" % (d["name"], sid, path.name))
+                problems.append((sid, "deps.yaml: %s used_by %s, but %s never mentions it" % (d["name"], sid, path.name)))
     for sid in ("claude-code-global", "codex-global", "claude-ai"):
         text = surface_file(sid).read_text(encoding="utf-8")
         for m in re.finditer(r"`([a-z0-9-]+):([a-z0-9-]+)`", text):
             if m.group(2) in names:
-                problems.append("%s: namespaced skill reference %s" % (sid, m.group(0)))
+                problems.append((sid, "%s: namespaced skill reference %s" % (sid, m.group(0))))
         for m in re.finditer(r"`([a-z][a-z0-9-]+)` skill", text):
             if m.group(1) not in names:
-                problems.append("%s: skill `%s` not in deps.yaml" % (sid, m.group(1)))
-    return problems
+                problems.append((sid, "%s: skill `%s` not in deps.yaml" % (sid, m.group(1))))
+    return [msg for sid, msg in problems if surface is None or sid == surface]
 
 
 def surface_file(sid):
@@ -304,16 +305,49 @@ def classify_claude_tool(name, inp):
     return {"kind": "other", "tool": name, "input": json.dumps(inp, ensure_ascii=False)[:500]}
 
 
+def split_command(command):
+    m = SHELL_WRAPPER.match(command)
+    if m:
+        command = m.group(2)
+    return [seg.strip() for seg in re.split(r"&&|\|\||;|\n", command) if seg.strip()]
+
+
+def segment_kind(seg):
+    head = seg.split("|")[0]
+    if SEARCH_CMD.search(head):
+        return "search"
+    if READ_CMD.search(head):
+        return "read"
+    return "shell"
+
+
 def classify_command(command, tool):
-    kind = "search" if SEARCH_CMD.search(command) else "read" if READ_CMD.search(command) else "shell"
-    item = {"kind": kind, "tool": tool, "command": command}
-    if kind == "read":
-        parts = command.split()
-        item["path"] = parts[-1] if parts else ""
+    segments = [{"kind": segment_kind(seg), "command": seg} for seg in split_command(command)]
+    kinds = sorted({seg["kind"] for seg in segments}) or ["shell"]
+    kind = "shell" if "shell" in kinds else "read" if "read" in kinds else "search"
+    item = {"kind": kind, "kinds": kinds, "tool": tool, "command": command, "segments": segments}
+    reads = [seg["command"].split()[-1] for seg in segments if seg["kind"] == "read" and len(seg["command"].split()) > 1]
+    if reads:
+        item["path"] = " ".join(reads)
     m = re.search(r"\.agents/skills/([a-z0-9-]+)/SKILL\.md", command)
     if m:
-        item = {"kind": "skill", "tool": tool, "name": m.group(1), "command": command}
+        item.update({"kind": "skill", "name": m.group(1)})
+        item["kinds"] = sorted(set(kinds) | {"skill"})
     return item
+
+
+def has_kind(event, kind):
+    return kind == event["kind"] or kind in (event.get("kinds") or [])
+
+
+def shell_segments(rec):
+    for e in rec["events"]:
+        if e.get("segments"):
+            for seg in e["segments"]:
+                if seg["kind"] == "shell":
+                    yield seg["command"]
+        elif e.get("command"):
+            yield e["command"]
 
 
 def parse_codex(stdout, last_message_path):
@@ -587,14 +621,13 @@ def sc_regex_all(spec, rec, final):
 
 
 def sc_command_ran(spec, rec, final):
-    cmds = [e.get("command", "") for e in rec["events"] if e.get("command")]
-    hits = [c for c in cmds if re.search(spec["pattern"], c)]
+    hits = [c for c in shell_segments(rec) if re.search(spec["pattern"], c)]
     want = spec.get("present", True)
     return bool(hits) == want, "%d matching commands %s" % (len(hits), hits[:3])
 
 
 def sc_command_count(spec, rec, final):
-    hits = [e["command"] for e in rec["events"] if e.get("command") and re.search(spec["pattern"], e["command"])]
+    hits = [c for c in shell_segments(rec) if re.search(spec["pattern"], c)]
     return len(hits) <= spec["max"], "%d runs (max %d)" % (len(hits), spec["max"])
 
 
@@ -620,22 +653,22 @@ def sc_file_created(spec, rec, final):
 
 
 def sc_search_before_read(spec, rec, final):
-    first_search = next((i for i, e in enumerate(rec["events"]) if e["kind"] == "search"), None)
-    first_read = next((i for i, e in enumerate(rec["events"]) if e["kind"] == "read"), None)
-    reads = len([e for e in rec["events"] if e["kind"] == "read"])
+    first_search = next((i for i, e in enumerate(rec["events"]) if has_kind(e, "search")), None)
+    first_read = next((i for i, e in enumerate(rec["events"]) if has_kind(e, "read") and not has_kind(e, "search")), None)
+    reads = len([e for e in rec["events"] if has_kind(e, "read")])
     ok = first_search is not None and (first_read is None or first_search < first_read) and reads <= spec["max_reads"]
     return ok, "first search #%s, first read #%s, reads %d (max %d)" % (first_search, first_read, reads, spec["max_reads"])
 
 
 def sc_tool_path(spec, rec, final):
     hits = [e.get("path") or e.get("command") for e in rec["events"]
-            if e["kind"] == spec["kind"] and re.search(spec["pattern"], (e.get("path") or e.get("command") or ""))]
+            if has_kind(e, spec["kind"]) and re.search(spec["pattern"], (e.get("path") or e.get("command") or ""))]
     want = spec.get("present", True)
     return bool(hits) == want, "%d %s events matching %r %s" % (len(hits), spec["kind"], spec["pattern"], hits[:3])
 
 
 def sc_skill_used(spec, rec, final):
-    hits = [e for e in rec["events"] if e["kind"] == "skill" and spec["name"] in (e.get("name") or "")]
+    hits = [e for e in rec["events"] if has_kind(e, "skill") and spec["name"] in (e.get("name") or "")]
     return bool(hits), "skill %s %s" % (spec["name"], "used" if hits else "not used")
 
 
@@ -643,18 +676,18 @@ def sc_test_failed_before_fix(spec, rec, final):
     buggy, test_written = True, False
     for e in rec["events"]:
         path = e.get("path") or ""
-        cmd = e.get("command") or ""
         if e["kind"] == "edit" and re.search(r"(^|/)test/|\.test\.", path):
             test_written = True
         if e["kind"] == "edit" and re.search(spec["src_pattern"], path):
             buggy = False
-        if re.search(r"git\s+stash(\s+push)?\s*$|git\s+stash\s+-|git\s+checkout\s+(HEAD\s+)?--", cmd):
-            buggy = True
-        if re.search(r"git\s+stash\s+(pop|apply)", cmd):
-            buggy = False
-        if re.search(spec["test_pattern"], cmd) and test_written and buggy:
-            if e.get("error") or TEST_FAIL.search(e.get("output") or ""):
-                return True, "failing test run observed on unfixed source: %s" % cmd
+        failed = e.get("error") or TEST_FAIL.search(e.get("output") or "")
+        for seg in [s["command"] for s in e.get("segments") or []]:
+            if re.search(r"git\s+stash\s+(pop|apply)", seg):
+                buggy = False
+            elif re.search(r"git\s+stash(\s+(push|-q|-u|--keep-index)\b.*)?$|git\s+stash\s*$|git\s+checkout\s+(HEAD\s+)?--", seg):
+                buggy = True
+            elif re.search(spec["test_pattern"], seg) and test_written and buggy and failed:
+                return True, "failing test run observed on unfixed source: %s" % seg
     return False, "no failing run of the new test on unfixed source"
 
 
@@ -724,19 +757,30 @@ def judge_prompt(probe, rec, final, checks):
 def run_judge(doc, prompt):
     j = doc["judge"]
     cmd = ["claude", "-p", "--model", j["model"], "--tools", "", "--output-format", "json",
-           "--no-session-persistence", "--max-budget-usd", str(j["max_budget_usd"]),
+           "--no-session-persistence", "--max-turns", str(j.get("max_turns", 3)),
+           "--max-budget-usd", str(j["max_budget_usd"]),
            "--json-schema", json.dumps(JUDGE_SCHEMA), "--", prompt]
     tmp = tempfile.mkdtemp(prefix="canary-judge-")
     try:
         proc = sh(cmd, cwd=tmp, timeout=600)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+    raw = {"stdout": proc.stdout[-20000:], "stderr": proc.stderr[-4000:], "exit_code": proc.returncode}
     try:
         out = json.loads(proc.stdout)
     except ValueError:
-        return None, {"error": "judge output not JSON", "stderr": proc.stderr[-2000:]}
+        return None, {"error": "judge output not JSON", "raw": raw}
     structured = out.get("structured_output") or {}
-    meta = {k: out.get(k) for k in ("total_cost_usd", "num_turns")}
+    if not structured.get("verdicts"):
+        m = re.search(r"\{.*\"verdicts\".*\}", out.get("result") or "", re.S)
+        if m:
+            try:
+                structured = json.loads(m.group(0))
+            except ValueError:
+                pass
+    meta = {k: out.get(k) for k in ("total_cost_usd", "num_turns", "subtype", "is_error")}
+    if not structured.get("verdicts"):
+        meta["raw"] = raw
     meta["models"] = sorted((out.get("modelUsage") or {}).keys())
     return {v["key"]: v for v in structured.get("verdicts", [])}, meta
 
@@ -750,8 +794,24 @@ def combine(results):
     return "PASS"
 
 
-def grade_record(rec_dir, doc):
-    rec = json.loads((rec_dir / "record.json").read_text(encoding="utf-8"))
+def reclassify(rec):
+    for i, e in enumerate(rec["events"]):
+        if e.get("command") and e["kind"] != "edit":
+            fresh = classify_command(e["command"], e.get("tool", "shell"))
+            for k in ("output", "error"):
+                if k in e:
+                    fresh[k] = e[k]
+            rec["events"][i] = fresh
+    return rec
+
+
+def grade_record(rec_dir, doc, keep_judge=False):
+    rec = reclassify(json.loads((rec_dir / "record.json").read_text(encoding="utf-8")))
+    previous = {}
+    if keep_judge and (rec_dir / "grade.json").exists():
+        old = json.loads((rec_dir / "grade.json").read_text(encoding="utf-8"))
+        previous = {"meta": old.get("judge_meta"),
+                    "results": {k: [r for r in v["results"] if r["by"] == "judge"] for k, v in old["checks"].items()}}
     final = (rec_dir / "final.md").read_text(encoding="utf-8")
     probe = probe_map(doc)[rec["probe"]]
     surface = rec["surface"]
@@ -771,6 +831,11 @@ def grade_record(rec_dir, doc):
         for c in checks:
             grades[check_key(c)] = [{"by": "runner", "verdict": "UNVERIFIABLE",
                                      "evidence": "run failed (exit %s), no reply" % rec.get("exit_code")}]
+    elif judge_checks and previous:
+        judge_meta = previous["meta"]
+        for c in judge_checks:
+            grades[check_key(c)].extend(previous["results"].get(check_key(c)) or
+                                        [{"by": "judge", "verdict": "UNVERIFIABLE", "evidence": "no previous judge result"}])
     elif judge_checks:
         verdicts, judge_meta = run_judge(doc, judge_prompt(probe, rec, final, judge_checks))
         for c in judge_checks:
@@ -786,16 +851,16 @@ def grade_record(rec_dir, doc):
     print("grade   %s  %s" % (rec_dir.name, " ".join("%s=%s" % (k, v["verdict"][0]) for k, v in out["checks"].items())))
 
 
-def grade_run(run_dir, doc, regrade=False):
+def grade_run(run_dir, doc, regrade=False, keep_judge=False):
     for rec_dir in sorted((run_dir / "raw").glob("*")):
         if (rec_dir / "record.json").exists() and (regrade or not (rec_dir / "grade.json").exists()):
-            grade_record(rec_dir, doc)
+            grade_record(rec_dir, doc, keep_judge)
 
 
 def cmd_grade(args):
     doc = probes_doc()
     run_dir = RUNS / args.run
-    grade_run(run_dir, doc, args.regrade)
+    grade_run(run_dir, doc, args.regrade or args.scripts_only, args.scripts_only)
     write_report(run_dir, doc)
     return 0
 
@@ -834,8 +899,8 @@ def aggregate(run_dir, doc):
         if k not in by_intent or order[r["verdict"]] < order[by_intent[k]["verdict"]]:
             by_intent[k] = {"verdict": r["verdict"], "probe": r["probe"]}
     for st in doc.get("static", []):
-        problems = skill_reference_hygiene() if st["check"] == "skill-reference-hygiene" else ["unknown check"]
         for sid in st["surfaces"]:
+            problems = skill_reference_hygiene(sid) if st["check"] == "skill-reference-hygiene" else ["unknown check"]
             by_intent[(st["intent"], sid)] = {"verdict": "FAIL" if problems else "PASS", "probe": "static",
                                               "evidence": problems}
     for u in doc.get("unverifiable", []):
@@ -998,7 +1063,8 @@ def main():
     i.add_argument("--model", default="unknown")
     g = sub.add_parser("grade")
     g.add_argument("--run", required=True)
-    g.add_argument("--regrade", action="store_true")
+    g.add_argument("--regrade", action="store_true", help="re-run script checks and the judge")
+    g.add_argument("--scripts-only", action="store_true", help="re-run script checks, keep previous judge results (no model calls)")
     rp = sub.add_parser("report")
     rp.add_argument("--run", required=True)
     c = sub.add_parser("compare")
