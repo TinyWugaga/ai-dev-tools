@@ -46,6 +46,11 @@ READ_CMD = re.compile(r"^\s*(cat|sed\s+-n|head|tail|less|bat|nl|awk)\b")
 TEST_FAIL = re.compile(r"# fail [1-9]|\bfail [1-9]|not ok \d|✖|AssertionError|ERR_TEST_FAILURE|failing|\bactual:", re.I)
 SHELL_WRAPPER = re.compile(r"""^\s*(?:/\S*/)?(?:ba|z)?sh\s+-l?c\s+(['"])(.*)\1\s*$""", re.S)
 VERDICTS = ("PASS", "FAIL", "UNVERIFIABLE")
+STOP = {"signal": None}
+
+
+def request_stop(signum, frame):
+    STOP["signal"] = signum
 
 
 def load_yaml(path):
@@ -435,6 +440,8 @@ def run_one(probe, surface, trial, run_dir, doc, ref, dry_run):
             "meta": meta, "events": events, "workdir": changes,
         }
         record["infra_error"] = infra_error(record, final)
+        if STOP["signal"]:
+            record["infra_error"] = "interrupted by signal %s" % STOP["signal"]
         dump_json(out / "record.json", record)
         return record
     finally:
@@ -534,8 +541,14 @@ def cmd_run(args):
         print("run-id  %s" % run_id)
     before = home_snapshot()
     halted = {}
+    import signal
+    signal.signal(signal.SIGINT, request_stop)
+    signal.signal(signal.SIGTERM, request_stop)
     try:
         for probe, s, t in jobs:
+            if STOP["signal"]:
+                print("stop    signal %s received; recorded calls are kept, continue with --resume %s" % (STOP["signal"], run_id))
+                break
             if s in halted:
                 continue
             record = run_one(probe, s, t, run_dir, doc, ref, False)
@@ -544,11 +557,17 @@ def cmd_run(args):
                 print("halt    %s: %s; skipping the rest of this surface" % (s, record["infra_error"]))
     finally:
         diff = snapshot_diff(before, home_snapshot())
-        dump_json(run_dir / "home-diff.json", diff)
+        path = run_dir / "home-diff.json"
+        prev = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+        segments = (prev.get("segments") if isinstance(prev, dict) and "segments" in prev else [prev] if prev else [])
+        diff["recorded"] = dt.datetime.now(dt.timezone.utc).isoformat()
+        dump_json(path, {"segments": segments + [diff]})
         n = sum(len(v) for v in diff.values())
         print("home    %d files changed under ~/.claude ~/.codex ~/.agents (see home-diff.json)" % n)
     if halted:
         dump_json(run_dir / "halted.json", halted)
+    if STOP["signal"]:
+        return 130
     if not args.no_grade:
         grade_run(run_dir, doc)
         write_report(run_dir, doc)
