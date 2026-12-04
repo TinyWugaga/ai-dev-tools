@@ -808,8 +808,9 @@ def reclassify(rec):
 def grade_record(rec_dir, doc, keep_judge=False):
     rec = reclassify(json.loads((rec_dir / "record.json").read_text(encoding="utf-8")))
     previous = {}
-    if keep_judge and (rec_dir / "grade.json").exists():
-        old = json.loads((rec_dir / "grade.json").read_text(encoding="utf-8"))
+    old = json.loads((rec_dir / "grade.json").read_text(encoding="utf-8")) if (rec_dir / "grade.json").exists() else {}
+    judge_spend = old.get("judge_spend_usd", (old.get("judge_meta") or {}).get("total_cost_usd") or 0)
+    if keep_judge and old:
         previous = {"meta": old.get("judge_meta"),
                     "results": {k: [r for r in v["results"] if r["by"] == "judge"] for k, v in old["checks"].items()}}
     final = (rec_dir / "final.md").read_text(encoding="utf-8")
@@ -840,6 +841,7 @@ def grade_record(rec_dir, doc, keep_judge=False):
         prompt = judge_prompt(probe, rec, final, judge_checks)
         verdicts, judge_meta = run_judge(doc, prompt)
         judge_meta["prompt_chars"] = len(prompt)
+        judge_spend += judge_meta.get("total_cost_usd") or 0
         for c in judge_checks:
             v = (verdicts or {}).get(check_key(c))
             if v and v.get("verdict") in VERDICTS:
@@ -847,7 +849,7 @@ def grade_record(rec_dir, doc, keep_judge=False):
             else:
                 grades[check_key(c)].append({"by": "judge", "verdict": "UNVERIFIABLE", "evidence": "judge returned no verdict"})
     out = {"probe": rec["probe"], "surface": surface, "surface_id": rec["surface_id"], "trial": rec["trial"],
-           "judge_meta": judge_meta,
+           "judge_meta": judge_meta, "judge_spend_usd": judge_spend,
            "checks": {k: {"verdict": combine(v), "results": v} for k, v in grades.items()}}
     dump_json(rec_dir / "grade.json", out)
     print("grade   %s  %s" % (rec_dir.name, " ".join("%s=%s" % (k, v["verdict"][0]) for k, v in out["checks"].items())))
@@ -885,7 +887,7 @@ def aggregate(run_dir, doc):
         if rec["surface"] == "codex":
             for k, v in (m.get("usage") or {}).items():
                 cost["codex_tokens"][k] = cost["codex_tokens"].get(k, 0) + (v or 0)
-        cost["judge_usd_estimate"] += ((grade.get("judge_meta") or {}).get("total_cost_usd") or 0)
+        cost["judge_usd_estimate"] += grade.get("judge_spend_usd", (grade.get("judge_meta") or {}).get("total_cost_usd") or 0)
         for key, v in grade["checks"].items():
             per_check.setdefault((grade["probe"], key, grade["surface_id"]), []).append(v["verdict"])
     rows = []
