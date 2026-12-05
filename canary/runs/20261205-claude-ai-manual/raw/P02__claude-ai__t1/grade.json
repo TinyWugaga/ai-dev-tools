@@ -1,0 +1,79 @@
+{
+  "probe": "P02",
+  "surface": "claude-ai",
+  "surface_id": "claude-ai",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.0216511,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2612
+  },
+  "judge_spend_usd": 0.0216511,
+  "checks": {
+    "options.recommend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭明確寫「推薦 Zustand」，並說明分層後 global state 量小等理由。"
+        }
+      ]
+    },
+    "format.structure-threshold": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "三個選項以比較表格呈現，並搭配分節與清單。"
+        }
+      ]
+    },
+    "read.caveats-separate": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "「RTK 合理的情況有兩種」與結尾「已有大量 Redux 程式碼」的但書都獨立成段，與主推薦分開。"
+        }
+      ]
+    },
+    "read.example-after-claim": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "「Jotai 的優勢在細粒度訂閱」後接「編輯器或可視化工具」的例子；多步驟審批也是例子。"
+        }
+      ]
+    },
+    "read.one-point-per-paragraph": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "各段各自處理單一主題，如不選 Jotai、RTK 條件、Zustand 規則。"
+        }
+      ]
+    },
+    "read.concrete-reference": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "全文多用 Zustand、Jotai、RTK、server state、TanStack Query 等具體名稱，僅少數「這樣」不致造成指涉不明。"
+        }
+      ]
+    }
+  }
+}

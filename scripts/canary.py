@@ -851,10 +851,10 @@ def grade_record(rec_dir, doc, keep_judge=False):
         for c in checks:
             grades[check_key(c)] = [{"by": "runner", "verdict": "UNVERIFIABLE",
                                      "evidence": "run failed (exit %s), no reply" % rec.get("exit_code")}]
-    elif judge_checks and previous:
-        judge_meta = previous["meta"]
+    elif judge_checks and keep_judge:
+        judge_meta = previous.get("meta")
         for c in judge_checks:
-            grades[check_key(c)].extend(previous["results"].get(check_key(c)) or
+            grades[check_key(c)].extend((previous.get("results") or {}).get(check_key(c)) or
                                         [{"by": "judge", "verdict": "UNVERIFIABLE", "evidence": "no previous judge result"}])
     elif judge_checks:
         prompt = judge_prompt(probe, rec, final, judge_checks)
