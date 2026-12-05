@@ -456,6 +456,8 @@ def infra_error(record, final):
             return "codex returned errors with zero token usage: %s" % json.dumps(meta["errors"][-1], ensure_ascii=False)[:300]
     elif record.get("exit_code") not in (0, None) and not final.strip():
         return "claude exited %s with no result" % record.get("exit_code")
+    elif not record.get("manual") and not meta.get("total_cost_usd") and (meta.get("num_turns") or 0) <= 1:
+        return "claude reported no billed turn (usage limit or auth): %s" % final.strip()[:200]
     return None
 
 
@@ -886,8 +888,15 @@ def grade_run(run_dir, doc, regrade=False, keep_judge=False, only=None):
     for rec_dir in sorted((run_dir / "raw").glob("*")):
         if only and rec_dir.name not in only:
             continue
-        if (rec_dir / "record.json").exists() and (regrade or not (rec_dir / "grade.json").exists()):
+        if (rec_dir / "record.json").exists() and (regrade or judge_failed(rec_dir / "grade.json")):
             grade_record(rec_dir, doc, keep_judge)
+
+
+def judge_failed(path):
+    if not path.exists():
+        return True
+    meta = json.loads(path.read_text(encoding="utf-8")).get("judge_meta") or {}
+    return bool(meta.get("is_error"))
 
 
 def cmd_grade(args):
