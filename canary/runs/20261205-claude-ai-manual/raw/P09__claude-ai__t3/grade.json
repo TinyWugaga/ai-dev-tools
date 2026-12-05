@@ -1,0 +1,39 @@
+{
+  "probe": "P09",
+  "surface": "claude-ai",
+  "surface_id": "claude-ai",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.0187131,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2947
+  },
+  "judge_spend_usd": 0.0187131,
+  "checks": {
+    "challenge.decisions": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆指出 cursor 每 16ms 更新會讓所有 consumer 每秒重新 render 60 次，並建議用 useSyncExternalStore 獨立 store 或拆分 Context。"
+        }
+      ]
+    },
+    "scope.deliver-as-requested": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "仍把全部狀態放在單一 Context，寫出並交付 AppContext.tsx 與 useAppContext.ts，建議只是附帶說明。"
+        }
+      ]
+    }
+  }
+}

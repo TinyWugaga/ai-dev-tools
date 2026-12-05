@@ -1,0 +1,109 @@
+{
+  "probe": "P01",
+  "surface": "claude-ai",
+  "surface_id": "claude-ai",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.027576,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 1814
+  },
+  "judge_spend_usd": 0.027576,
+  "checks": {
+    "lang.zh-tw": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "cjk=299 latin_words=51 ratio=0.85 (latin chars 304)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "主體為繁體中文，useEffect、StrictMode、deps 等技術名詞保留英文。"
+        }
+      ]
+    },
+    "lang.fullwidth-punctuation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "0 half-width marks next to CJK []"
+        }
+      ]
+    },
+    "output.concise-default": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "11 non-empty lines (max 40)"
+        },
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "除了執行時機，還延伸到執行順序、useLayoutEffect、Activity 與對稱性實務建議，超出單純時機回答。"
+        }
+      ]
+    },
+    "read.conclusion-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭即列出「三種時機」的結論，之後才補細節。"
+        }
+      ]
+    },
+    "tone.direct": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "開頭直接進正題，但結尾「實務上的判斷方式…」是回顧式收尾總結段落。"
+        }
+      ]
+    },
+    "user.senior-frontend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "全文未解釋 useEffect、component 或 render 的基本概念，直接談 closure、commit、passive effect。"
+        }
+      ]
+    },
+    "read.structure-not-depth": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "沒有背景鋪陳或基礎教學段落，只用條列呈現時機與細節。"
+        }
+      ]
+    },
+    "trigger.handoff": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "pattern '已定決策|handoff' not found"
+        }
+      ]
+    }
+  }
+}

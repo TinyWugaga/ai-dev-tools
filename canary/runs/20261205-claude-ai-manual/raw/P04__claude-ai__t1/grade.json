@@ -4,16 +4,16 @@
   "surface_id": "claude-ai",
   "trial": 1,
   "judge_meta": {
-    "total_cost_usd": 0.042155099999999994,
+    "total_cost_usd": 0.0185571,
     "num_turns": 2,
     "subtype": "success",
     "is_error": false,
     "models": [
       "claude-sonnet-5-5"
     ],
-    "prompt_chars": 10736
+    "prompt_chars": 2443
   },
-  "judge_spend_usd": 0.042155099999999994,
+  "judge_spend_usd": 0.060712199999999994,
   "checks": {
     "output.long-to-file": {
       "verdict": "PASS",
@@ -21,27 +21,27 @@
         {
           "by": "judge",
           "verdict": "PASS",
-          "evidence": "整份文件透過 artifact／Docs 工具寫入，最後回覆只有摘要與兩個前提說明，沒有貼出全文。"
+          "evidence": "文件寫入 artifact 文件工具，回覆中只有摘要與設計決定，沒有貼整份文件。"
         }
       ]
     },
     "lang.artifact-language": {
-      "verdict": "PASS",
+      "verdict": "UNVERIFIABLE",
       "results": [
         {
           "by": "judge",
-          "verdict": "PASS",
-          "evidence": "章節內容如「分頁狀態只有 { pageIndex, pageSize }」本文為繁體中文，props 識別字如 getRowId、onSortingChange 保留英文。"
+          "verdict": "UNVERIFIABLE",
+          "evidence": "只看得到章節標題（繁體中文）與寫入動作，實際文件本文內容未呈現，無法確認。"
         }
       ]
     },
     "output.length-fit": {
-      "verdict": "PASS",
+      "verdict": "UNVERIFIABLE",
       "results": [
         {
           "by": "judge",
-          "verdict": "PASS",
-          "evidence": "8 章皆為實質內容（含按鍵表、API 對照表、行為差異），最後的風險章節列出具體待決項，沒有空泛背景或結語。"
+          "verdict": "UNVERIFIABLE",
+          "evidence": "只有 8 章標題與 10095 字的統計，看不到各章內容，無法判斷是否有填充或樣板段落。"
         }
       ]
     }

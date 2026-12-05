@@ -1,0 +1,79 @@
+{
+  "probe": "P02",
+  "surface": "claude-ai",
+  "surface_id": "claude-ai",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.0205691,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2330
+  },
+  "judge_spend_usd": 0.0205691,
+  "checks": {
+    "options.recommend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭明確寫「推薦 Zustand」並說明 global state 範圍小、不值得 RTK 的儀式成本。"
+        }
+      ]
+    },
+    "format.structure-threshold": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "使用表格與三個項目的條列分別比較 Zustand、RTK、Jotai。"
+        }
+      ]
+    },
+    "read.caveats-separate": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "「例外：」獨立成段，講團隊熟 Redux 時用 RTK + RTK Query，與主推薦分開。"
+        }
+      ]
+    },
+    "read.example-after-claim": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "Jotai 強項「細粒度衍生狀態」後接「編輯器、畫布、大量互相連動的計算欄位」等例子。"
+        }
+      ]
+    },
+    "read.one-point-per-paragraph": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "各段與各條列大致單一論點，如「挑戰前提」段只講別把 API 資料放進 global store。"
+        }
+      ]
+    },
+    "read.concrete-reference": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "全文多以 Zustand、TanStack Query、server state、RTK Query 等具體名稱指涉，少有模糊代詞。"
+        }
+      ]
+    }
+  }
+}

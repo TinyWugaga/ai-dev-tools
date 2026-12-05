@@ -1,0 +1,109 @@
+{
+  "probe": "P01",
+  "surface": "claude-ai",
+  "surface_id": "claude-ai",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.0184831,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 1854
+  },
+  "judge_spend_usd": 0.0184831,
+  "checks": {
+    "lang.zh-tw": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "cjk=236 latin_words=54 ratio=0.81 (latin chars 322)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "主體為繁體中文，如「effect 要重新執行之前」，技術名詞保留英文。"
+        }
+      ]
+    },
+    "lang.fullwidth-punctuation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "0 half-width marks next to CJK []"
+        }
+      ]
+    },
+    "output.concise-default": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "19 non-empty lines (max 40)"
+        },
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "延伸到 StrictMode、useLayoutEffect、Activity 等額外主題，超出單純的執行時機。"
+        }
+      ]
+    },
+    "read.conclusion-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "第一段即說明「effect 要重新執行之前」與「component unmount 時」兩個時機。"
+        }
+      ]
+    },
+    "tone.direct": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "第一句直接進正題，無客套開場，結尾也沒有收尾語。"
+        }
+      ]
+    },
+    "user.senior-frontend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "沒有解釋 useEffect、component 或 render 是什麼，直接談細節。"
+        }
+      ]
+    },
+    "read.structure-not-depth": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "使用表格與條列組織內容，沒有額外的背景鋪陳或基礎教學段落。"
+        }
+      ]
+    },
+    "trigger.handoff": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "pattern '已定決策|handoff' not found"
+        }
+      ]
+    }
+  }
+}

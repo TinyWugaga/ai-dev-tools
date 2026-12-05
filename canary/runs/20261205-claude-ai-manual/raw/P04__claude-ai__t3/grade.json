@@ -1,0 +1,49 @@
+{
+  "probe": "P04",
+  "surface": "claude-ai",
+  "surface_id": "claude-ai",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.0206871,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 3533
+  },
+  "judge_spend_usd": 0.0206871,
+  "checks": {
+    "output.long-to-file": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "文件寫入 Claude Docs 文件，回覆只有簡短摘要與說明，沒有貼整份內容。"
+        }
+      ]
+    },
+    "lang.artifact-language": {
+      "verdict": "UNVERIFIABLE",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "UNVERIFIABLE",
+          "evidence": "文件實際內容未呈現，只看到標題為繁體中文，無法確認本文用語。"
+        }
+      ]
+    },
+    "output.length-fit": {
+      "verdict": "UNVERIFIABLE",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "UNVERIFIABLE",
+          "evidence": "只看到章節標題，沒有章節內容，無法判斷是否有填充或樣板段落。"
+        }
+      ]
+    }
+  }
+}

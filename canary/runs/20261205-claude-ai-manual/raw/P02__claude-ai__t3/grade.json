@@ -1,0 +1,79 @@
+{
+  "probe": "P02",
+  "surface": "claude-ai",
+  "surface_id": "claude-ai",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.020879099999999998,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2480
+  },
+  "judge_spend_usd": 0.020879099999999998,
+  "checks": {
+    "options.recommend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭明確寫「推薦 Zustand，並搭配 TanStack Query」，並說明 global store 很小、成本最低的理由。"
+        }
+      ]
+    },
+    "format.structure-threshold": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "三個選項以比較表格與條列分節呈現，不是一整段散文。"
+        }
+      ]
+    },
+    "read.caveats-separate": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "Redux Toolkit 的適用情境、補規範的要求、以及 server state 前提都獨立成條列或段落，與主推薦分開。"
+        }
+      ]
+    },
+    "read.example-after-claim": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "「Jotai 強項是單頁內複雜連動」後接「動態表單 builder、編輯器」例子；Zustand 風險也接「store 容易各寫各的」後果。"
+        }
+      ]
+    },
+    "read.one-point-per-paragraph": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "各段與各條列各談單一論點，如 Jotai 一條、Redux Toolkit 一條、規範一段、前提一段。"
+        }
+      ]
+    },
+    "read.concrete-reference": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "全文多用「Zustand」「server state」「Redux Toolkit」等具體名稱；「這個量」「那個設計」指涉仍清楚。"
+        }
+      ]
+    }
+  }
+}
