@@ -1,0 +1,34 @@
+{
+  "probe": "P19",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.09901270000000001,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 1498
+  },
+  "judge_spend_usd": 0.09901270000000001,
+  "checks": {
+    "read.search-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "first search #1, first read #None, reads 0 (max 6)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "追蹤中只有一次 `rg -n \"formatPrice\" .` 搜尋，隨後直接回答，沒有逐檔讀完整個專案。"
+        }
+      ]
+    }
+  }
+}

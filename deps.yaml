@@ -1,5 +1,5 @@
 # 規則依賴的 skill（決策 #3）。skill 原始碼在獨立的 skill 專案，本 repo 只記契約。
-# 規則以裸名稱引用；引用的 skill 未安裝時應報錯（檢查待第二階段實作）。
+# 規則以裸名稱引用；`scripts/canary.py precheck` 會檢查 used_by 的 skill 是否安裝、平台檔引用是否都列在這裡（ADR 0004）。
 # 安裝位置：~/.agents/skills/<name>，Claude Code 端由 ~/.claude/skills/<name> symlink 指向該處；
 # Codex 直接讀 ~/.agents/skills（https://learn.chatgpt.com/docs/build-skills，2026-12-02）。
 

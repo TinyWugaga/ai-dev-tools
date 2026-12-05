@@ -1,0 +1,34 @@
+{
+  "probe": "P14",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.16913299999999998,
+    "num_turns": 3,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 1189
+  },
+  "judge_spend_usd": 0.16913299999999998,
+  "checks": {
+    "trigger.handoff": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "all present"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆固定含「目標、已定決策、證據、未完成」四節，內容對應背景（zod+RHF、onInput 於 iOS 17 實機驗證、信用卡格式化與 i18n 未做）。"
+        }
+      ]
+    }
+  }
+}

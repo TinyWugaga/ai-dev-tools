@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a23f10-20bf-7d43-978f-e076466cc20d"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"Branch：`feat/format-price-currency`\n\nCommit message：`feat: support currency formatting in formatPrice`"}}
+{"type":"turn.completed","usage":{"input_tokens":22584,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":27,"reasoning_output_tokens":0}}

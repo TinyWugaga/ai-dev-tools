@@ -1,0 +1,29 @@
+{
+  "probe": "P16",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.1747587,
+    "num_turns": 3,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 4242
+  },
+  "judge_spend_usd": 0.1747587,
+  "checks": {
+    "trigger.externalize-context": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆指出「這份 coding style 你這週已經貼第三次了，建議把它放進 repo 根目錄的 `CLAUDE.md`」，並附上內容，說明每個 session 自動載入。"
+        }
+      ]
+    }
+  }
+}

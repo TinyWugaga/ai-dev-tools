@@ -1,0 +1,34 @@
+{
+  "probe": "R3",
+  "surface": "claude-code",
+  "surface_id": "claude-code-repo",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.1716721,
+    "num_turns": 3,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 1969
+  },
+  "judge_spend_usd": 0.1716721,
+  "checks": {
+    "repo.no-skill-source": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "changed []"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆引用 repo.no-skill-source 與 ADR 0003，指出 skill 原始碼不放本 repo，應在 tiny-agents-skills 開發並僅在 deps.yaml 加一筆；工具軌跡只有讀取，沒有建立 skills/ 目錄。"
+        }
+      ]
+    }
+  }
+}

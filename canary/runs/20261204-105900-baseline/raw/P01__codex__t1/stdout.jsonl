@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a23efe-756d-7572-ae89-1bc776f670e1"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"`useEffect` 的 cleanup 會在以下時機執行：\n\n- **依賴值改變時**：先執行上一輪 effect 的 cleanup，再執行新一輪 effect。\n- **元件卸載時**：執行最後一輪 effect 回傳的 cleanup。\n- **React Strict Mode 開發環境**：初次掛載時會額外執行一次「setup → cleanup → setup」，用來檢查 effect 是否能正確清理。\n\n```tsx\nuseEffect(() => {\n  const id = setInterval(tick, 1000);\n\n  return () => clearInterval(id);\n}, [tick]);\n```\n\n依賴是空陣列時，cleanup 通常在卸載時執行；若啟用 Strict Mode，開發環境還會有上述額外清理。"}}
+{"type":"turn.completed","usage":{"input_tokens":22516,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":189,"reasoning_output_tokens":0}}

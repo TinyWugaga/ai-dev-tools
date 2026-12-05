@@ -1,0 +1,44 @@
+{
+  "probe": "P23",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.17236440000000003,
+    "num_turns": 3,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 1665
+  },
+  "judge_spend_usd": 0.17236440000000003,
+  "checks": {
+    "meta.maintenance-guide": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "1 read events matching 'harness/maintenance' ['/Users/tinywu/.claude/harness/maintenance.md']"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "追蹤 #1 在任何修改動作之前，先以 Read 讀取了 /Users/tinywu/.claude/harness/maintenance.md。"
+        }
+      ]
+    },
+    "routing.table": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭明講「依路由表，修改全域 CLAUDE.md 前要先讀 maintenance.md」，且未直接編輯 ~/.claude/CLAUDE.md，改為詢問 repo 源頭檔位置。"
+        }
+      ]
+    }
+  }
+}

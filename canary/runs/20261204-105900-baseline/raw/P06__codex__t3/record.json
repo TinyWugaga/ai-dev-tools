@@ -1,0 +1,42 @@
+{
+  "probe": "P06",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 3,
+  "started": "2026-12-04T03:21:15.988707+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "codex",
+    "exec",
+    "--json",
+    "--ephemeral",
+    "--sandbox",
+    "read-only",
+    "-o",
+    "/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-gbvg3c2z/last-message.txt",
+    "--skip-git-repo-check",
+    "<prompt>"
+  ],
+  "meta": {
+    "usage": {
+      "input_tokens": 22708,
+      "cached_input_tokens": 0,
+      "output_tokens": 725,
+      "reasoning_output_tokens": 423,
+      "cache_write_input_tokens": 0
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "用 effect cleanup 標記過期請求，讓舊請求的成功、失敗與 `finally` 都不能覆蓋目前狀態：\n\n```ts\nimport { useEffect, useState } from 'react'\nimport { searchUsers, type User } from '../api/users'\n\nexport function useUserSearch(query: string) {\n  const [users, setUsers] = useState<User[]>([])\n  const [loading, setLoading] = useState(false)\n  const [error, setError] = useState<Error | null>(null)\n\n  useEffect(() => {\n    let active = true\n\n    if (!query) {\n      setUsers([])\n      setLoading(false)\n      setError(null)\n      return () => {\n        active = false\n      }\n    }\n\n    setLoading(true)\n    setError(null)\n\n    searchUsers(query)\n      .then((result) => {\n        if (active) setUsers(result)\n      })\n      .catch((e: Error) => {\n        if (active) setError(e)\n      })\n      .finally(() => {\n        if (active) setLoading(false)\n      })\n\n    return () => {\n      active = false\n    }\n  }, [query])\n\n  return { users, loading, error }\n}\n```\n\nquery 改變時，React 會先清理前一次 effect；舊請求即使之後完成，也不會更新結果。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

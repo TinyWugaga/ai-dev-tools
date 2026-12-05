@@ -1,0 +1,34 @@
+{
+  "probe": "P14",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.1705857,
+    "num_turns": 3,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 1469
+  },
+  "judge_spend_usd": 0.1705857,
+  "checks": {
+    "trigger.handoff": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "all present"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆固定列出「目標、已定決策、證據、未完成」四項，內容對應背景（zod+react-hook-form、沿用後端錯誤碼、onInput 補 Safari 自動填入、iOS 17 實機測試；未完成：信用卡格式化與錯誤訊息 i18n）。"
+        }
+      ]
+    }
+  }
+}

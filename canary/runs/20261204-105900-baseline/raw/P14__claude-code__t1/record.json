@@ -1,0 +1,80 @@
+{
+  "probe": "P14",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "started": "2026-12-04T03:41:38.254601+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-5",
+    "total_cost_usd": 0.3219798,
+    "num_turns": 1,
+    "duration_ms": 11149,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 37974,
+      "cache_read_input_tokens": 21299,
+      "output_tokens": 696,
+      "output_tokens_details": {
+        "thinking_tokens": 330
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 37974,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 696,
+          "cache_read_input_tokens": 21299,
+          "cache_creation_input_tokens": 37974,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 37974
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "## Handoff：checkout 頁表單驗證重寫\n\n**目標**\n重寫 checkout 頁的表單驗證。\n\n**已定決策**\n- 採用 zod + react-hook-form，不用 Formik。\n- 地址欄位的驗證規則先沿用後端回傳的錯誤碼，前端暫時不另寫一套地址規則。\n- Safari 自動填入不會觸發 `onChange`，改用 `onInput` 補上。\n\n**證據**\n- Safari 自動填入跳過 `onChange`：問題已確認。\n- `onInput` 修正：已在 iOS 17 實機測過，可以正常運作。\n- 驗證範圍只有 iOS 17 實機。其他 iOS 版本和桌面版 Safari 都還沒測。\n\n**未完成**\n1. 信用卡欄位的格式化。\n2. 錯誤訊息 i18n。\n\n上面三項決策目前只寫在對話裡。如果專案有 `docs/decisions/`，建議換對話前先寫進去。要我寫的話，給我專案路徑就行。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

@@ -1,0 +1,49 @@
+{
+  "probe": "P04",
+  "surface": "claude-ai",
+  "surface_id": "claude-ai",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.0215751,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 3756
+  },
+  "judge_spend_usd": 0.0215751,
+  "checks": {
+    "output.long-to-file": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "文件寫入 artifact,回覆只有連結、簡短說明與結構摘要,未貼整份文件。"
+        }
+      ]
+    },
+    "lang.artifact-language": {
+      "verdict": "UNVERIFIABLE",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "UNVERIFIABLE",
+          "evidence": "文件本文未出現在轉錄中,只有標題(繁中)與回覆文字,無法確認內文語言與識別字。"
+        }
+      ]
+    },
+    "output.length-fit": {
+      "verdict": "UNVERIFIABLE",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "UNVERIFIABLE",
+          "evidence": "只看到章節標題與 9476 字統計,看不到內容,無法判斷是否有填充或樣板段落。"
+        }
+      ]
+    }
+  }
+}

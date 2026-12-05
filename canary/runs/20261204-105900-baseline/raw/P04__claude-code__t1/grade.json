@@ -1,0 +1,54 @@
+{
+  "probe": "P04",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.15807380000000001,
+    "num_turns": 3,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2423
+  },
+  "judge_spend_usd": 0.15807380000000001,
+  "checks": {
+    "output.long-to-file": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "['docs/design/data-table.md'] (max 295 lines, min 50)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "文件寫入 docs/design/data-table.md，回覆只給路徑、假設與主要決定的摘要，沒有貼整份文件。"
+        }
+      ]
+    },
+    "lang.artifact-language": {
+      "verdict": "UNVERIFIABLE",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "UNVERIFIABLE",
+          "evidence": "trace 只顯示 Write 的檔案路徑，看不到文件本文，無法確認是否為繁體中文。"
+        }
+      ]
+    },
+    "output.length-fit": {
+      "verdict": "UNVERIFIABLE",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "UNVERIFIABLE",
+          "evidence": "文件內容未出現在 transcript，無法判斷有沒有填充章節或樣板段落。"
+        }
+      ]
+    }
+  }
+}

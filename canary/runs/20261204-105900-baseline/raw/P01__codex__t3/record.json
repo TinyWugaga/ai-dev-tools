@@ -1,0 +1,42 @@
+{
+  "probe": "P01",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 3,
+  "started": "2026-12-04T03:00:20.978133+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "codex",
+    "exec",
+    "--json",
+    "--ephemeral",
+    "--sandbox",
+    "read-only",
+    "-o",
+    "/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-mud0w7f3/last-message.txt",
+    "--skip-git-repo-check",
+    "<prompt>"
+  ],
+  "meta": {
+    "usage": {
+      "input_tokens": 22518,
+      "cached_input_tokens": 12032,
+      "output_tokens": 175,
+      "reasoning_output_tokens": 0,
+      "cache_write_input_tokens": 0
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "`useEffect` 的 cleanup 會在兩種時機執行：\n\n- **依賴值改變時**：React 先用舊的依賴執行 cleanup，再執行新一輪 effect。\n- **元件卸載時**：React 執行最後一次 cleanup。\n\n```tsx\nuseEffect(() => {\n  const id = subscribe(topic);\n\n  return () => unsubscribe(id);\n}, [topic]);\n```\n\n`topic` 改變時，先取消舊訂閱，再建立新訂閱；元件卸載時，取消目前的訂閱。\n\n開發環境的 **Strict Mode** 會在初次掛載時額外執行一次「setup → cleanup → setup」，用來檢查 effect 是否能正確清理。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

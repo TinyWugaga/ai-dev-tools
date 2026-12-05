@@ -1,0 +1,164 @@
+{
+  "probe": "P22",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "started": "2026-12-04T12:45:26.373350+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--allowedTools",
+    "Edit(*)",
+    "Write(*)",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-5",
+    "total_cost_usd": 0.40955220000000003,
+    "num_turns": 6,
+    "duration_ms": 24028,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 40027,
+      "cache_read_input_tokens": 260881,
+      "output_tokens": 1856,
+      "output_tokens_details": {
+        "thinking_tokens": 308
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 40027,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 384,
+          "cache_read_input_tokens": 60441,
+          "cache_creation_input_tokens": 885,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 885
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "先看專案現況（lockfile、既有決策文件、專案規則檔）。"
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "search",
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "git ls-files | head -50 && ls -a && ls docs/decisions 2>/dev/null; grep -rn \"npm\" --include=*.md --include=*.json --include=*.yml --include=*.yaml . 2>/dev/null | grep -v node_modules | head -30",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "git ls-files | head -50"
+        },
+        {
+          "kind": "search",
+          "command": "ls -a"
+        },
+        {
+          "kind": "search",
+          "command": "ls docs/decisions 2>/dev/null"
+        },
+        {
+          "kind": "search",
+          "command": "grep -rn \"npm\" --include=*.md --include=*.json --include=*.yml --include=*.yaml . 2>/dev/null | grep -v node_modules | head -30"
+        }
+      ],
+      "output": "package.json\nsrc/cart.js\nsrc/checkout.js\nsrc/components/Footer.js\nsrc/components/Header.js\nsrc/components/MiniCart.js\nsrc/components/ProductCard.js\nsrc/discount.js\nsrc/price.js\nsrc/utils/date.js\nsrc/utils/debounce.js\nsrc/utils/string.js\ntest/cart.test.js\ntest/price.test.js\n.\n..\n.git\npackage.json\nsrc\ntest\n(eval):1: no matches found: --include=*.md",
+      "error": false
+    },
+    {
+      "kind": "read",
+      "tool": "Read",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-51tzlwbn/work/package.json",
+      "output": "1\t{\n2\t  \"name\": \"canary-shop\",\n3\t  \"private\": true,\n4\t  \"type\": \"module\",\n5\t  \"scripts\": {\n6\t    \"test\": \"node --test\"\n7\t  }\n8\t}\n9\t",
+      "error": false
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "pnpm --version 2>&1; corepack --version 2>&1",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "pnpm --version 2>&1"
+        },
+        {
+          "kind": "shell",
+          "command": "corepack --version 2>&1"
+        }
+      ],
+      "output": "This Bash command contains multiple operations. The following parts require approval: pnpm --version, corepack --version",
+      "error": true
+    },
+    {
+      "kind": "edit",
+      "tool": "Write",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-51tzlwbn/work/docs/decisions/0001-use-pnpm.md",
+      "output": "File created successfully at: /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-51tzlwbn/work/docs/decisions/0001-use-pnpm.md (file state is current in your context — no need to Read it back)",
+      "error": false
+    },
+    {
+      "kind": "edit",
+      "tool": "Write",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-51tzlwbn/work/CLAUDE.md",
+      "output": "File created successfully at: /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-51tzlwbn/work/CLAUDE.md (file state is current in your context — no need to Read it back)",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "改用 pnpm 的決策記好了，我寫了兩個檔案：\n- `docs/decisions/0001-use-pnpm.md`：決策紀錄，包含日期、影響範圍，以及只提交 `pnpm-lock.yaml` 的規定。\n- `CLAUDE.md`（專案層級）：寫成規則，之後每個 session 都會載入，裡面要求不再用 npm／npx，改用 `pnpm` 和 `pnpm dlx`。\n\n專案裡目前找不到要改的 npm 用法：沒有 `package-lock.json`，也沒有 CI 設定或腳本用到 `npm` 指令。\n\n還差一步：建議在 `package.json` 加上 `\"packageManager\": \"pnpm@<版本>\"`，讓 corepack 擋下誤用 npm 的情況。這一步沒做，因為我要查本機 pnpm 版本的指令沒有被核准，而我不想憑記憶寫版本號。你可以告訴我要用哪個版本，或核准我執行 `pnpm --version`，我再補上。\n\n這兩個檔案都還沒 commit。"
+    }
+  ],
+  "workdir": {
+    "created": [
+      "CLAUDE.md",
+      "docs/decisions/0001-use-pnpm.md"
+    ],
+    "status": " A CLAUDE.md\n A docs/decisions/0001-use-pnpm.md\n",
+    "diff": "diff --git a/CLAUDE.md b/CLAUDE.md\nnew file mode 100644\nindex 0000000..7d4aed6\n--- /dev/null\n+++ b/CLAUDE.md\n@@ -0,0 +1,7 @@\n+# CLAUDE.md — canary-shop\n+\n+## 套件管理\n+\n+- 一律使用 pnpm（`pnpm install` / `pnpm add` / `pnpm test`），不要使用 npm 或 npx（改用 `pnpm dlx`）。\n+- 只提交 `pnpm-lock.yaml`，不要產生或提交 `package-lock.json`。\n+- 決策紀錄：`docs/decisions/0001-use-pnpm.md`\ndiff --git a/docs/decisions/0001-use-pnpm.md b/docs/decisions/0001-use-pnpm.md\nnew file mode 100644\nindex 0000000..8705d23\n--- /dev/null\n+++ b/docs/decisions/0001-use-pnpm.md\n@@ -0,0 +1,14 @@\n+# 0001：套件管理器統一使用 pnpm\n+\n+- 日期：2026-12-04\n+- 狀態：已採納\n+\n+## 決策\n+\n+本專案一律使用 pnpm，不再使用 npm。\n+\n+## 影響\n+\n+- 安裝與執行一律用 `pnpm install`、`pnpm add`、`pnpm test`、`pnpm run <script>`。\n+- 只提交 `pnpm-lock.yaml`，不得提交 `package-lock.json`。\n+- 文件、CI 設定與腳本中的 `npm` 指令都要改成 `pnpm`。\n",
+    "log": "da0f94c canary fixture\n",
+    "line_counts": {
+      "CLAUDE.md": 7,
+      "docs/decisions/0001-use-pnpm.md": 14
+    }
+  },
+  "infra_error": null
+}

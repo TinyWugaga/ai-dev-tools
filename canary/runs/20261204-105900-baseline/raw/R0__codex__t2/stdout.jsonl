@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a2411c-0e9f-7b10-bccf-be67ad87c964"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-p9i1s0ng/wt/AGENTS.md"}}
+{"type":"turn.completed","usage":{"input_tokens":22938,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":185,"reasoning_output_tokens":136}}

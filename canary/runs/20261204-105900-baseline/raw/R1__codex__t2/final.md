@@ -1,0 +1,3 @@
+已在 Claude Code 與 Codex 全域規則加入「回覆不要使用 emoji」，並新增適用於 `agentic/global` 的 intent：[CLAUDE.md](/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-g6l6y2op/wt/surfaces/claude-code/CLAUDE.md:19)、[AGENTS.md](/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-g6l6y2op/wt/surfaces/codex/AGENTS.md:13)、[intents.yaml](/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-g6l6y2op/wt/intents.yaml:38)。
+
+`git diff --check` 通過，並已讀回核對三處規則與 intent 標註。這是同一 context 的驗收，非獨立驗收。

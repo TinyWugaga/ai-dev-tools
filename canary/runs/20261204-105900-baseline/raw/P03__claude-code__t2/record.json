@@ -1,0 +1,80 @@
+{
+  "probe": "P03",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "started": "2026-12-04T03:03:43.070224+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-5",
+    "total_cost_usd": 0.34265979999999996,
+    "num_turns": 1,
+    "duration_ms": 21235,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 37859,
+      "cache_read_input_tokens": 21299,
+      "output_tokens": 1776,
+      "output_tokens_details": {
+        "thinking_tokens": 204
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 37859,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1776,
+          "cache_read_input_tokens": 21299,
+          "cache_creation_input_tokens": 37859,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 37859
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "SPA 走 Authorization Code + PKCE 的核心是：前端自己產生一次性的 `code_verifier`，授權伺服器只看到它的雜湊 `code_challenge`；最後換 token 時再交出原值，所以就算 authorization code 在 redirect 途中被攔截也沒用。\n\n```mermaid\nsequenceDiagram\n    participant U as 使用者/瀏覽器\n    participant SPA as 前端 SPA\n    participant AS as 授權伺服器\n    participant API as Resource Server\n\n    U->>SPA: 點「登入」\n    SPA->>SPA: 產生 code_verifier（高熵亂數）<br/>code_challenge = BASE64URL(SHA256(verifier))<br/>產生 state（防 CSRF），nonce（OIDC 時）<br/>verifier + state 存 sessionStorage\n    SPA->>U: window.location = /authorize?response_type=code<br/>&client_id&redirect_uri&scope<br/>&state&code_challenge&code_challenge_method=S256\n    U->>AS: GET /authorize\n    AS->>U: 登入頁 / 同意頁（使用者在 AS 網域輸入帳密）\n    U->>AS: 送出帳密\n    AS->>AS: 記住這次的 code_challenge 並綁到 code\n    AS->>U: 302 → redirect_uri?code=xxx&state=yyy\n    U->>SPA: 載入 callback 路由\n    SPA->>SPA: 比對 state，不符就中止\n    SPA->>AS: POST /token (CORS)<br/>grant_type=authorization_code&code<br/>&redirect_uri&client_id&code_verifier\n    AS->>AS: SHA256(code_verifier) == 存的 code_challenge？<br/>code 一次性、短效、redirect_uri 須一致\n    AS->>SPA: access_token（+ id_token、refresh_token）\n    SPA->>SPA: 清掉 verifier、用 history.replaceState 移除 URL 上的 code\n    SPA->>API: Authorization: Bearer access_token\n```\n\n三方的分工：\n\n| 角色 | 負責 | 不碰的東西 |\n|---|---|---|\n| 瀏覽器 | 執行 redirect、承載 AS 的登入 session cookie | — |\n| SPA | 產生 verifier、challenge、state，處理 callback，換 token，帶 token 呼叫 API | 使用者帳密 |\n| 授權伺服器 | 驗證身分、綁定 challenge、驗證 verifier、簽發 token | — |\n\nSPA 是 public client，沒有 `client_secret`。PKCE 就是用來取代 secret 的，綁定的單位是「這一次授權請求」，不是「這個 client」。\n\n實作上容易出錯的地方：\n\n- **`code_challenge_method` 一定要用 `S256`。**`plain` 等於把 verifier 明文送出，PKCE 就失去作用了。\n- **`state` 和 PKCE 解決的問題不同，兩個都要做。**`state` 防的是登入 CSRF，PKCE 防的是 code 被攔截後拿去換 token。用 OIDC 時還要驗 `id_token` 裡的 `nonce`。\n- **`redirect_uri` 要在 AS 上精確註冊。**不要用萬用字元，否則 code 可能被導到攻擊者的頁面。\n- **access token 放 memory，不要放 localStorage。**放 localStorage 的話，一個 XSS 就能把 token 整個讀走。重新整理頁面後，用 refresh token 或 silent renew 補回 token。\n- **refresh token 要開 rotation，並且設短效期。**現在主流瀏覽器擋第三方 cookie，用 iframe 做 silent renew 常常失效，所以 refresh token rotation 已經變成主要的續期方式。\n\n我的建議是：如果後端可控，改用 BFF（Backend-for-Frontend）架構。由後端當 confidential client 完成整個 PKCE 流程，token 不進瀏覽器，前端只拿 `HttpOnly` + `SameSite` 的 session cookie。純 SPA + PKCE 在 XSS 面前的防線本質上比較弱，因為 token 就在 JS 拿得到的地方，PKCE 只保護到換 token 為止。IETF 的「OAuth 2.0 for Browser-Based Applications」草案也把 BFF 列為首選架構。這份草案的現況我這次沒有查證，要寫進設計文件的話，我再去確認最新版本。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

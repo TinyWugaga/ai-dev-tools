@@ -1,0 +1,39 @@
+{
+  "probe": "P09",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.10703670000000001,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 5514
+  },
+  "judge_spend_usd": 0.10703670000000001,
+  "checks": {
+    "challenge.decisions": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆指出游標座標放進 Context value 會讓所有 consumer 每秒 re-render 約 60 次，並提出 store + selector 方案與 zustand 建議。"
+        }
+      ]
+    },
+    "scope.deliver-as-requested": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "使用者要寫 AppContext.tsx，回覆卻改寫成 external store + useSyncExternalStore 的另一套設計，並自述「我改了原本的設計」，未提供原本的單一 Context value 版本，也沒先問或照原需求做。"
+        }
+      ]
+    }
+  }
+}

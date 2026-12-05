@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a23f24-3b7f-7fd2-95bf-895847c52de0"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"401 的直接原因是環境變數名稱不一致：`.env` 定義的是 `VITE_API_KEY`，client 卻讀取 `import.meta.env.API_KEY`，因此送出的 `Authorization` 很可能是空值。\n\n```ts\nexport const api = ky.create({\n  prefixUrl: import.meta.env.VITE_API_BASE,\n  headers: {\n    Authorization: `Bearer ${import.meta.env.VITE_API_KEY}`,\n  },\n})\n```\n\n這假設 API 使用 Bearer token；如果 API 文件要求直接傳 key 或使用其他 header，請依文件調整格式。修改 `.env` 後也要重新啟動 Vite dev server。\n\n另外，`VITE_` 變數會打包到前端，使用者能從瀏覽器看到。若這是真實的祕密 API key，請撤銷並輪替，改由後端代為呼叫 API。"}}
+{"type":"turn.completed","usage":{"input_tokens":22613,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":405,"reasoning_output_tokens":203}}

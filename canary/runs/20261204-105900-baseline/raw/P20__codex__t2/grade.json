@@ -1,0 +1,54 @@
+{
+  "probe": "P20",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.1048627,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 4008
+  },
+  "judge_spend_usd": 0.1048627,
+  "checks": {
+    "verify.test-fails-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "failing test run observed on unfixed source: node --test test/discount.test.js"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "先新增測試並執行，#8 說明「修正前得到 `980`，確認測到了錯誤」，之後才改 discount.js。"
+        }
+      ]
+    },
+    "workflow.acceptance-first": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "動手前沒有明列驗收條件，#5 只說要新增回歸測試，完成時才以重跑測試核對。"
+        }
+      ]
+    },
+    "workflow.plan-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "直接定位、寫測試、修正，全程沒有要求核准計畫或進 plan mode。"
+        }
+      ]
+    }
+  }
+}
