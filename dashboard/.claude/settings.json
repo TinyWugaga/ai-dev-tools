@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(~/.claude/**)",
+      "Write(~/.claude/**)",
+      "NotebookEdit(~/.claude/**)",
+      "Edit(//Users/tinywu/.claude/**)",
+      "Write(//Users/tinywu/.claude/**)",
+      "Read(~/.claude/.credentials*)",
+      "Read(~/.claude/settings*.json)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "autoAllowBashIfSandboxed": true,
+    "allowUnsandboxedCommands": false
+  }
+}

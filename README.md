@@ -19,6 +19,7 @@
 | `canary/`                  | canary 題庫、fixtures、手動清單與執行紀錄（ADR 0004）             |
 | `scripts/canary.py`        | canary 覆蓋率檢查、執行、判定、比對與 rationale 產生              |
 | `deps.yaml`                | 規則依賴的 skill 與安裝路徑                                       |
+| `dashboard/`               | 上游更新偵測與建議卡（ADR 0005）                                  |
 | `docs/decisions`           | 設計決策                                                          |
 | `docs/spikes/`             | 查核與實驗紀錄                                                    |
 

@@ -1,0 +1,75 @@
+{
+  "_comment": "A 層權威來源（決策 #2）。keywords 只放會影響規範載入、canary 執行旗標、skill 觸發或預設模型的詞，命中才算相關。端點來自 docs/decisions/ai-update-dashboard-grill.md 的 S1（2026-12-06 驗證）。用 JSON 是因為使用者 Mac 的 python3 沒有 PyYAML。",
+  "keywords": [
+    "CLAUDE.md", "AGENTS.md", "rules file", "SKILL.md", "frontmatter", "auto memory",
+    "--bare", "claude -p", "--tools", "--allowedTools", "--json-schema", "--max-budget", "--output-format",
+    "--no-session-persistence", "--max-turns", "codex exec", "project_doc", "config.toml", "~/.agents",
+    "now the default", "default model", "model alias", "deprecat", "retire", "breaking change"
+  ],
+  "change_verbs": ["Added", "Changed", "Removed", "Deprecated"],
+  "sources": [
+    {
+      "id": "claude-code-changelog",
+      "kind": "changelog",
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+      "surfaces": ["claude-code-global", "claude-code-repo"],
+      "verb_filter": true,
+      "bootstrap_since": "2.1.319",
+      "note": "bootstrap_since = canary baseline 20261204-105900-baseline 的 Claude Code 版本"
+    },
+    {
+      "id": "claude-code-releases",
+      "kind": "gh_releases",
+      "url": "https://api.github.com/repos/anthropics/claude-code/releases?per_page=30",
+      "surfaces": ["claude-code-global", "claude-code-repo"]
+    },
+    {
+      "id": "claude-platform-release-notes",
+      "kind": "md_dated",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview.md",
+      "surfaces": ["claude-ai", "claude-code-global"],
+      "bootstrap_emit": 3
+    },
+    {
+      "id": "claude-models",
+      "kind": "model_ids",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/overview.md",
+      "surfaces": ["claude-ai", "claude-code-global", "claude-code-repo"]
+    },
+    {
+      "id": "anthropic-news",
+      "kind": "link_set",
+      "url": "https://www.anthropic.com/news",
+      "pattern": "href=\"(/news/[a-z0-9-]+)\"",
+      "base": "https://www.anthropic.com",
+      "surfaces": []
+    },
+    {
+      "id": "openai-api-changelog",
+      "kind": "md_dated",
+      "url": "https://platform.openai.com/docs/changelog.md",
+      "surfaces": ["codex-global"],
+      "bootstrap_emit": 3
+    },
+    {
+      "id": "openai-news",
+      "kind": "rss",
+      "url": "https://openai.com/news/rss.xml",
+      "surfaces": []
+    },
+    {
+      "id": "codex-releases",
+      "kind": "gh_releases",
+      "url": "https://api.github.com/repos/openai/codex/releases?per_page=30",
+      "surfaces": ["codex-global", "codex-repo"],
+      "bootstrap_emit": 3
+    },
+    {
+      "id": "mcp-spec-releases",
+      "kind": "gh_releases",
+      "url": "https://api.github.com/repos/modelcontextprotocol/modelcontextprotocol/releases?per_page=30",
+      "surfaces": [],
+      "bootstrap_emit": 1
+    }
+  ]
+}
