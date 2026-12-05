@@ -92,7 +92,7 @@
 
 - 檔名、目錄命名、intent id 命名規則、README 內容。
 - rationale 的格式，延後到測試階段才補。
-- tiny-mode 保留到 setup-ai-dev 能產出 ai-dev-models 為止，之後移除。
+- tiny-mode 保留。原訂 setup-ai-dev 能產出 ai-dev-models 後移除，但 tiny-mode 現在的內容是驗收、review、git、handoff 慣例，與模型配置無關（2026-12-05 改決）。
 
 ## 待 spike
 
