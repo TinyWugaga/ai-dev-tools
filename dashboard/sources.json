@@ -6,12 +6,14 @@
     "--no-session-persistence", "--max-turns", "codex exec", "project_doc", "config.toml", "~/.agents",
     "now the default", "default model", "model alias", "deprecat", "retire", "breaking change"
   ],
+  "change_verbs": ["Added", "Changed", "Removed", "Deprecated"],
   "sources": [
     {
       "id": "claude-code-changelog",
       "kind": "changelog",
       "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
       "surfaces": ["claude-code-global", "claude-code-repo"],
+      "verb_filter": true,
       "bootstrap_since": "2.1.319",
       "note": "bootstrap_since = canary baseline 20261204-105900-baseline 的 Claude Code 版本"
     },

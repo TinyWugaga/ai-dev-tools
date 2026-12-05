@@ -37,15 +37,20 @@ def bullets(text):
     return [l.strip()[1:].strip() for l in text.splitlines() if l.strip().startswith(("-", "*"))]
 
 
-def match_lines(lines, keywords):
-    out, terms = [], set()
+def match_lines(lines, keywords, verbs=None):
+    """verbs 有值時，只有以這些動詞開頭的行算命中；其餘命中行（多為 Fixed／Improved）只計數。"""
+    out, terms, minor = [], set(), 0
     for l in lines:
         hit = [k for k in keywords if k.lower() in l.lower()]
-        if hit:
-            terms.update(hit)
-            if len(out) < MAX_MATCHES:
-                out.append(l[:300])
-    return out, sorted(terms)
+        if not hit:
+            continue
+        if verbs and not l.startswith(tuple(verbs)):
+            minor += 1
+            continue
+        terms.update(hit)
+        if len(out) < MAX_MATCHES:
+            out.append(l[:300])
+    return out, sorted(terms), minor
 
 
 def split_headings(text, level):
@@ -160,12 +165,13 @@ def main():
             health.append((src["id"], "empty", st["fail_streak"], st["last_error"], 0))
             continue
         for e in fresh:
-            matches, terms = match_lines(e["lines"], cfg["keywords"])
+            matches, terms, minor = match_lines(e["lines"], cfg["keywords"],
+                                                cfg.get("change_verbs") if src.get("verb_filter") else None)
             new_items.append({
                 "schema_version": SCHEMA_VERSION, "id": item_id(src["id"], e["key"]), "source": src["id"],
                 "key": e["key"], "title": e["title"], "url": e["url"], "surfaces": src.get("surfaces", []),
                 "fetched_at": now.isoformat(timespec="seconds"), "lines_total": len(e["lines"]),
-                "match_terms": terms, "matches": matches, "bootstrap": first,
+                "match_terms": terms, "matches": matches, "minor_hits": minor, "bootstrap": first,
             })
         if src["kind"] == "model_ids":
             lineup = [e["key"] for e in entries]
@@ -196,10 +202,14 @@ def render_report(now, health, items, lineup, stale):
     for sid, status, streak, err, n in health:
         out.append("| %s | %s | %s | %s | %s |" % (sid, status, streak or "", n, err.replace("|", "/")))
     relevant = [i for i in items if i["match_terms"]]
-    out += ["", "## 命中關鍵字的新項目（%d／%d）" % (len(relevant), len(items)), ""]
+    n_lines = sum(len(i["matches"]) for i in relevant)
+    out += ["", "## 命中關鍵字的新項目（%d／%d 項，%d 行）" % (len(relevant), len(items), n_lines), ""]
     for i in relevant:
         out.append("- **%s** `%s`（%s）：%s" % (i["title"], i["id"], i["source"], "、".join(i["match_terms"])))
         out += ["    - %s" % m for m in i["matches"]]
+    minor = sum(i.get("minor_hits", 0) for i in items)
+    if minor:
+        out += ["", "另有 %d 行命中關鍵字但屬修正或改善（Fixed／Improved 等），只計數不列出。" % minor]
     other = [i for i in items if not i["match_terms"]]
     if other:
         out += ["", "## 未命中關鍵字的新項目（%d）" % len(other), ""]

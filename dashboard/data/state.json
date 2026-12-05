@@ -457,7 +457,7 @@
     "2.1.98"
    ],
    "fail_streak": 0,
-   "last_ok": "2026-12-05T20:39:12+00:00"
+   "last_ok": "2026-12-05T20:45:25+00:00"
   },
   "claude-code-releases": {
    "seen": [],
@@ -644,7 +644,7 @@
     "September 9, 2026"
    ],
    "fail_streak": 0,
-   "last_ok": "2026-12-05T20:39:12+00:00"
+   "last_ok": "2026-12-05T20:45:25+00:00"
   },
   "claude-models": {
    "seen": [
@@ -654,7 +654,7 @@
     "claude-sonnet-5-5"
    ],
    "fail_streak": 0,
-   "last_ok": "2026-12-05T20:39:12+00:00"
+   "last_ok": "2026-12-05T20:45:25+00:00"
   },
   "anthropic-news": {
    "seen": [
@@ -689,7 +689,7 @@
     "/news/singapore-office-opening"
    ],
    "fail_streak": 0,
-   "last_ok": "2026-12-05T20:39:12+00:00"
+   "last_ok": "2026-12-05T20:45:25+00:00"
   },
   "openai-api-changelog": {
    "seen": [],
