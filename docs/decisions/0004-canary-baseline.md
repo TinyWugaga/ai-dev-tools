@@ -17,7 +17,8 @@
 - 判定：能用程式判定的用 script（全形標點、檔案變更、指令紀錄等）；其餘交給固定 model 的 judge（`claude -p --tools "" --json-schema`）。兩者都有時都要 PASS。
 - 試跑次數與門檻在執行前固定：每個 probe × surface 3 次，≥2 次 PASS 才算 PASS；FAIL 多到門檻不可能達成就是 FAIL，其餘為 UNVERIFIABLE。intent × surface 取該 intent 所有檢查中最差的 verdict。
 - 每次執行存成 `canary/runs/<run-id>/`：`meta.json`（規範 commit、`deploy.sh --check` 結果、CLI 版本、實際 model、judge model、probes.yaml hash）、每次呼叫的原始輸出與判定、`summary.md`。`canary/baseline.json` 指向被採用為 baseline 的 run。
-- `compare` 以 intent × surface 的 verdict 比對兩個 run，judge model、CLI 版本或題庫不同時先警告。
+- `compare` 以 intent × surface 的 verdict 比對兩個 run，judge model、CLI 版本或題庫不同時先警告。只靠 judge 判定的差異會標出；`--rejudge` 對同一份 trace 重判一次，兩次不一致記為 UNVERIFIABLE（2026-12-06 補，ADR 0005）。
+- judge 呼叫關掉 MCP 與 claude.ai connectors（`--disallowedTools "mcp__*"`、`--strict-mcp-config`、`ENABLE_CLAUDEAI_MCP_SERVERS=false`）：`--tools ""` 不影響 MCP tools，baseline 有 4 次 judge 因 context 約 50 萬 token 超出預算而無 verdict（2026-12-06 補）。
 - `rationale/<surface>.yaml` 以 intent id 為 key：`wording` 由 git blame 取得該規則行最後修改的 commit，model 取自該 commit 的 `Co-Authored-By` trailer（只有產品名稱，沒有完整 model ID）；`verdicts` 由 `rationale --run` 寫入；`notes` 由人寫。
 
 ## 後果
