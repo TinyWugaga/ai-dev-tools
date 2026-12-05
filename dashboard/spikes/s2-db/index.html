@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spike S2 db</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#121212,#eee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body{margin:0;padding:32px max(5vw,16px);background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+button{font:inherit;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}
+pre{background:light-dark(#f3f3f3,#1d1d1d);padding:12px;border-radius:8px;overflow-x:auto}
+</style>
+</head>
+<body>
+<h1>Spike S2：Artifact db 雙向讀寫</h1>
+<p id="status">連線中…</p>
+<h2>排程寫入的 <code>spike/from-task</code></h2>
+<pre id="fromTask">（尚無資料）</pre>
+<h2>頁面寫入 <code>spike/from-page</code></h2>
+<button id="mark" type="button">標記已讀（寫入 db）</button>
+<pre id="fromPage">（尚無資料）</pre>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const show = (el, snap) => { el.textContent = snap && snap.exists ? JSON.stringify(snap.data(), null, 2) : '（尚無資料）'; };
+  const timer = setTimeout(() => { $('status').textContent = 'db 10 秒內沒有回應'; }, 10000);
+  (async () => {
+    const db = await claude.use('db');
+    clearTimeout(timer);
+    if (!db) { $('status').textContent = 'db 不可用（未登入或未宣告）'; return; }
+    $('status').textContent = 'db 已連線';
+    db.doc('spike/from-task').onSnapshot(s => show($('fromTask'), s), e => { $('status').textContent = '讀取失敗：' + e.message; });
+    db.doc('spike/from-page').onSnapshot(s => show($('fromPage'), s), () => {});
+    $('mark').addEventListener('click', async () => {
+      $('mark').disabled = true;
+      try {
+        await db.doc('spike/from-page').set({ read: true, item_id: 'spike-item-1', at: new Date().toLocaleString('zh-TW') });
+        $('status').textContent = '頁面寫入成功';
+      } catch (e) {
+        $('status').textContent = '頁面寫入失敗：' + e.message;
+      } finally { $('mark').disabled = false; }
+    });
+  })();
+}
+</script>
+</body>
+</html>
