@@ -51,7 +51,7 @@
     source: https://learn.chatgpt.com/codex/agent-configuration/agents-md
     checked: 2026-12-02
   notes: >-
-    ChatGPT 與此檔雙向同步（使用者實測 2026-10-09 與 2026-12-05，無官方來源）。
+    ChatGPT 設定與此檔雙向同步（使用者實測 2026-10-09；2026-12-05 只驗證「AGENTS.md」欄；無官方來源）。
     2026-12-05 起 ChatGPT 設定把自訂指令分成「ChatGPT／Codex／AGENTS.md」三欄（使用者截圖）；
     在「AGENTS.md」欄加入 marker 後 ~/.codex/AGENTS.md 跟著變，刪掉後內容還原但檔尾換行被去掉，
     所以 --check 比對時忽略檔尾換行。「ChatGPT」欄（一般對話）是否同步此檔未驗證，shared_with: [chatgpt] 待確認
