@@ -408,17 +408,6 @@ workflow.acceptance-first:
   verdicts:
     20261204-105900-baseline: FAIL
   notes: ''
-verify.test-fails-first:
-  wording:
-    commit: 9798d57
-    date: '2026-12-03'
-    model: Claude Opus 5.5
-    model_source: Co-Authored-By trailer
-  probes:
-  - P20
-  verdicts:
-    20261204-105900-baseline: PASS
-  notes: ''
 trigger.judgment:
   wording:
     commit: 93c1842

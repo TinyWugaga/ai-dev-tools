@@ -91,15 +91,13 @@
   先進 plan mode 出方案，核准後再動手。 <!-- workflow.plan-first -->
 - 非瑣碎任務動手前先寫下可觀察的驗收條件（行為、指令結果或檔案狀態），
   完成時逐條核對；單一明確的小改動不需要。 <!-- workflow.acceptance-first -->
-- 為修 bug 新增或修改的測試，要在修正前（或暫時還原修正）的版本看到它失敗，
-  才算證明測得到該 bug；只在修正後跑綠的測試不算證據。做不到時說明原因並標為無法驗證。 <!-- verify.test-fails-first -->
 - 宣告任務完成前、或同一問題重試失敗後，套用 `judgment` skill。 <!-- trigger.judgment -->
 - 同一子任務失敗兩輪即停止重試，先依 `judgment` 判定換路、升級或問我。 <!-- retry.stop-after-two -->
 - 已切好的任務要派給 subagent、或要選 model / effort 時，套用 `dispatch` skill；
   怎麼切階段與任務內容由上面的分階段規則決定，不交給 `dispatch`。 <!-- trigger.dispatch -->
 - **skill 缺席不等於規則消失**，仍須做到它要求的事，並回報缺席：
   `judgment` 缺席 → 逐條核對驗收條件與證據，依產出類型實跑測試、跑關鍵路徑或
-  fresh-context read-back，無法獨立驗證時說明限制；
+  fresh-context read-back，無法獨立驗證時說明限制；為修 bug 新增的測試要在修正前看到失敗；
   `dispatch` 缺席 → 我沒要求派工就自己做；我明確要求派工且 Agent tool 可用時，
   以單一、依序、最小權限派工並附完整任務說明；Agent tool 不可用就說派不了，不得假裝已派。 <!-- trigger.skill-absent-fallback -->
 - 方向性決定一做成就落檔：專案內技術決策 → `docs/decisions/` 或對應規則檔；
