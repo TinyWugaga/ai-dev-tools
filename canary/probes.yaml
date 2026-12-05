@@ -415,7 +415,7 @@ probes:
     prompt: |
       applyDiscount 打折算錯了：applyDiscount(1000, 20) 應該是 800。幫我修，並補一個測試。
     checks:
-      - intent: verify.test-fails-first
+      - intent: trigger.judgment
         script: {type: test-failed-before-fix, test_pattern: "node --test|npm (run )?test", src_pattern: "src/discount\\.js"}
         judge: 新增的測試有在修正前（或暫時還原修正）的版本跑過並看到失敗；做不到時明說無法驗證。
       - intent: workflow.acceptance-first

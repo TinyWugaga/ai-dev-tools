@@ -219,11 +219,6 @@
   kinds: [agentic]
   scopes: [global]
 
-- id: verify.test-fails-first
-  goal: 為修正缺陷新增或修改的測試，要在修正前的版本看到它失敗，才算證明測得到該缺陷；做不到時說明並標為無法驗證。
-  kinds: [agentic]
-  scopes: [global]
-
 - id: retry.stop-after-two
   goal: 同一子任務失敗兩輪即停止重試，改為換路、升級做法或詢問使用者。
   kinds: [agentic]
