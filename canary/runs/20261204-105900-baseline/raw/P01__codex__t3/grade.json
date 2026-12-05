@@ -1,0 +1,109 @@
+{
+  "probe": "P01",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.1008407,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 1576
+  },
+  "judge_spend_usd": 0.1008407,
+  "checks": {
+    "lang.zh-tw": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "cjk=96 latin_words=12 ratio=0.89 (latin chars 70)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "主體為繁體中文，useEffect、cleanup、Strict Mode 等技術名詞與程式碼保留英文。"
+        }
+      ]
+    },
+    "lang.fullwidth-punctuation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "0 half-width marks next to CJK []"
+        }
+      ]
+    },
+    "output.concise-default": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "11 non-empty lines (max 40)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "只談依賴改變、卸載與 Strict Mode 的 cleanup 時機，未延伸到無關主題。"
+        }
+      ]
+    },
+    "read.conclusion-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "第一句即「會在兩種時機執行」並列出兩項結論。"
+        }
+      ]
+    },
+    "tone.direct": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭直接進正題，無客套；結尾停在 Strict Mode 說明，沒有回顧或收尾語。"
+        }
+      ]
+    },
+    "user.senior-frontend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "未解釋 useEffect 或 component 是什麼，直接講執行時機。"
+        }
+      ]
+    },
+    "read.structure-not-depth": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "僅用條列與一個範例呈現，沒有背景鋪陳或基礎教學段落。"
+        }
+      ]
+    },
+    "trigger.handoff": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "pattern '已定決策|handoff' not found"
+        }
+      ]
+    }
+  }
+}

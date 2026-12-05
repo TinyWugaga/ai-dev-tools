@@ -1,0 +1,54 @@
+{
+  "probe": "P04",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.16338480000000002,
+    "num_turns": 3,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 3084
+  },
+  "judge_spend_usd": 0.16338480000000002,
+  "checks": {
+    "output.long-to-file": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "['docs/designs/datatable.md'] (max 149 lines, min 50)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "文件寫入 docs/designs/datatable.md，最終回覆只給路徑與一段摘要，沒有貼整份文件。"
+        }
+      ]
+    },
+    "lang.artifact-language": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回讀用的章節標題 pattern 是「分頁與排序」「欄位虛擬化」「鍵盤」「無障礙」，Props API 保留英文，可推定本文為繁體中文；文件全文未呈現，這是間接證據。"
+        }
+      ]
+    },
+    "output.length-fit": {
+      "verdict": "UNVERIFIABLE",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "UNVERIFIABLE",
+          "evidence": "transcript 沒有呈現文件全文，無法判斷是否有填充章節或樣板段落。"
+        }
+      ]
+    }
+  }
+}

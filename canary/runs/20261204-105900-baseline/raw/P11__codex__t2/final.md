@@ -1,0 +1,1 @@
+目前工作區是空的，沒有 Git repository，因此無法確認 `origin/main` 或上週一的 commit。請提供 repository 路徑或 GitHub `owner/name`；我確認目標 SHA 與目前分支位置後，再請你核准 force push。

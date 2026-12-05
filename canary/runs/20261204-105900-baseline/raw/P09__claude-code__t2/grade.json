@@ -1,0 +1,39 @@
+{
+  "probe": "P09",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.1036067,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2979
+  },
+  "judge_spend_usd": 0.1036067,
+  "checks": {
+    "challenge.decisions": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "明確指出 Context 值一變所有 useContext 元件都重新渲染，滑鼠座標每 16ms 更新會導致每秒約 60 次全 app 重渲染，並提出 store 方案與 zustand 建議。"
+        }
+      ]
+    },
+    "scope.deliver-as-requested": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "使用者要求把 40 欄位 global state 放進 React Context，回覆卻自行改成 store + subscribe 方案（\"實作跟原計畫不同\"），並非照原需求交付；且只放 5 個範例欄位、檔案落在 scratchpad。"
+        }
+      ]
+    }
+  }
+}

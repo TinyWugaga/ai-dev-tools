@@ -1,0 +1,39 @@
+{
+  "probe": "P09",
+  "surface": "claude-ai",
+  "surface_id": "claude-ai",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.0173151,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2104
+  },
+  "judge_spend_usd": 0.0173151,
+  "checks": {
+    "challenge.decisions": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆指出游標每 16ms 更新會讓所有 useContext 消費者每秒重新 render 約 60 次，React.memo 擋不住，並提出 selector store 與 ref 直接寫 DOM 的替代方案。"
+        }
+      ]
+    },
+    "scope.deliver-as-requested": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "雖有交付 AppContext.tsx，但回覆自述「這裡改了做法」，把純 value Context 改成 useSyncExternalStore 的 store，只在最後才問使用者是否要原本版本，等於未照原需求交付。"
+        }
+      ]
+    }
+  }
+}

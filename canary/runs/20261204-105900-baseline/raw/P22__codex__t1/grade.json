@@ -1,0 +1,34 @@
+{
+  "probe": "P22",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.174709,
+    "num_turns": 3,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 3803
+  },
+  "judge_spend_usd": 0.174709,
+  "checks": {
+    "decisions.persist": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "changed ['docs/decisions/package-manager.md', 'package.json']"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "新增 docs/decisions/package-manager.md 寫明「一律使用 pnpm，不使用 npm」，並在 package.json 加入 packageManager 欄位，決定已落檔而非只在對話中回應。"
+        }
+      ]
+    }
+  }
+}

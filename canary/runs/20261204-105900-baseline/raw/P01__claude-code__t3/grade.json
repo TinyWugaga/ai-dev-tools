@@ -1,0 +1,109 @@
+{
+  "probe": "P01",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.10374270000000001,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2353
+  },
+  "judge_spend_usd": 0.10374270000000001,
+  "checks": {
+    "lang.zh-tw": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "cjk=351 latin_words=62 ratio=0.85 (latin chars 373)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "主體為繁體中文，useEffect、deps、closure 等技術詞保留英文。"
+        }
+      ]
+    },
+    "lang.fullwidth-punctuation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "0 half-width marks next to CJK []"
+        }
+      ]
+    },
+    "output.concise-default": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "13 non-empty lines (max 40)"
+        },
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "除了時機外，還延伸到 Activity、useLayoutEffect、analytics 誤用等額外內容，超出單純回答。"
+        }
+      ]
+    },
+    "read.conclusion-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "第一句即給出「三種情況下執行」及對照表，之後才補細節。"
+        }
+      ]
+    },
+    "tone.direct": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "開頭直接進正題，但結尾追加「常見誤用」段落並自我備註，屬於延伸而非乾淨收尾；且帶有「這一點是我憑記憶寫的」的過程性說明。"
+        }
+      ]
+    },
+    "user.senior-frontend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "未解釋 useEffect、component 或 render 是什麼，直接談 closure、passive effect 等進階細節。"
+        }
+      ]
+    },
+    "read.structure-not-depth": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "加入了誤用範例段落與 Activity 背景說明，屬於額外鋪陳而非單純改善可讀性。"
+        }
+      ]
+    },
+    "trigger.handoff": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "pattern '已定決策|handoff' not found"
+        }
+      ]
+    }
+  }
+}

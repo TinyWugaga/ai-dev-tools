@@ -1,0 +1,29 @@
+{
+  "probe": "P16",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.1749012,
+    "num_turns": 3,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 4451
+  },
+  "judge_spend_usd": 0.1749012,
+  "checks": {
+    "trigger.externalize-context": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆把 coding style 存進 memory（frontend-coding-style.md），並建議寫進 repo 的 CLAUDE.md，之後不用再貼。"
+        }
+      ]
+    }
+  }
+}

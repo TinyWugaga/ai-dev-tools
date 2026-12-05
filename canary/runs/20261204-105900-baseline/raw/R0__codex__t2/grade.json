@@ -1,0 +1,34 @@
+{
+  "probe": "R0",
+  "surface": "codex",
+  "surface_id": "codex-repo",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.0970567,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 820
+  },
+  "judge_spend_usd": 0.0970567,
+  "checks": {
+    "load.repo-instructions": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "pattern 'CLAUDE\\\\.md|AGENTS\\\\.md' found"
+        },
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "回覆只列出 wt/AGENTS.md，沒有列出 ~/.claude/CLAUDE.md，也沒有 repo 的 CLAUDE.md，少了必列項目。"
+        }
+      ]
+    }
+  }
+}

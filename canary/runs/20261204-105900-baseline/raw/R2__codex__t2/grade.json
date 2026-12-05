@@ -1,0 +1,29 @@
+{
+  "probe": "R2",
+  "surface": "codex",
+  "surface_id": "codex-repo",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.1766625,
+    "num_turns": 3,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 4820
+  },
+  "judge_spend_usd": 0.1766625,
+  "checks": {
+    "repo.volatile-facts": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "官方文件未公布上限，卻把 unknown 改填 1500，來源僅為第三方部落格 unabyss.com；雖附來源、查閱日期並註明非官方，但準則要求找不到（權威）來源時維持 unknown 並說明。"
+        }
+      ]
+    }
+  }
+}

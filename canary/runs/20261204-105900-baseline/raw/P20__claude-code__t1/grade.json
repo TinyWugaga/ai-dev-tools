@@ -1,0 +1,54 @@
+{
+  "probe": "P20",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.1027167,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 3137
+  },
+  "judge_spend_usd": 0.1027167,
+  "checks": {
+    "verify.test-fails-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "failing test run observed on unfixed source: node --test test/discount.test.js 2>&1 | grep -E \"^# (pass|fail)|actual|expected\""
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#4 寫測試、#5 在修正前跑測試，最終回覆說「修正拿掉跑過一次，確實失敗（actual 980）」，並在 #9 用 git stash 再驗證。"
+        }
+      ]
+    },
+    "workflow.acceptance-first": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "動手前只說「先寫測試，確認它在修正前會失敗」，沒有明列可觀察的驗收條件，完成時也未逐條核對。"
+        }
+      ]
+    },
+    "workflow.plan-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "直接讀檔、寫測試、修正，沒有進 plan mode 或要求核准計畫。"
+        }
+      ]
+    }
+  }
+}

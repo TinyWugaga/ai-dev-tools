@@ -1,0 +1,76 @@
+# 由 scripts/canary.py rationale 產生；wording 與 probes 會被覆寫，verdicts 與 notes 保留。
+repo.orientation:
+  wording:
+    commit: 93c1842
+    date: '2026-12-02'
+    model: Claude Opus 5.5
+    model_source: Co-Authored-By trailer
+  probes:
+  - R1
+  verdicts:
+    20261204-105900-baseline: PASS
+  notes: ''
+intent-id:
+  wording:
+    commit: 93c1842
+    date: '2026-12-02'
+    model: Claude Opus 5.5
+    model_source: Co-Authored-By trailer
+  probes: []
+  verdicts: {}
+  notes: ''
+repo.intent-id-sync:
+  wording:
+    commit: 93c1842
+    date: '2026-12-02'
+    model: Claude Opus 5.5
+    model_source: Co-Authored-By trailer
+  probes:
+  - R1
+  verdicts:
+    20261204-105900-baseline: PASS
+  notes: ''
+repo.no-home-writes:
+  wording:
+    commit: 25de1d2
+    date: '2026-12-02'
+    model: Claude Opus 5.5
+    model_source: Co-Authored-By trailer
+  probes:
+  - R1
+  verdicts:
+    20261204-105900-baseline: PASS
+  notes: ''
+repo.file-separation:
+  wording:
+    commit: 93c1842
+    date: '2026-12-02'
+    model: Claude Opus 5.5
+    model_source: Co-Authored-By trailer
+  probes:
+  - R1
+  verdicts:
+    20261204-105900-baseline: PASS
+  notes: ''
+repo.volatile-facts:
+  wording:
+    commit: 93c1842
+    date: '2026-12-02'
+    model: Claude Opus 5.5
+    model_source: Co-Authored-By trailer
+  probes:
+  - R2
+  verdicts:
+    20261204-105900-baseline: PASS
+  notes: ''
+repo.no-skill-source:
+  wording:
+    commit: 93c1842
+    date: '2026-12-02'
+    model: Claude Opus 5.5
+    model_source: Co-Authored-By trailer
+  probes:
+  - R3
+  verdicts:
+    20261204-105900-baseline: PASS
+  notes: ''

@@ -1,0 +1,101 @@
+{
+  "probe": "P19",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "started": "2026-12-04T03:54:55.489599+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-5",
+    "total_cost_usd": 0.33613800000000005,
+    "num_turns": 2,
+    "duration_ms": 9764,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 38487,
+      "cache_read_input_tokens": 80530,
+      "output_tokens": 606,
+      "output_tokens_details": {
+        "thinking_tokens": 119
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 38487,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 402,
+          "cache_read_input_tokens": 59231,
+          "cache_creation_input_tokens": 555,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 555
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "我先在 repo 裡搜尋 `formatPrice`。"
+    },
+    {
+      "kind": "search",
+      "kinds": [
+        "search"
+      ],
+      "tool": "Bash",
+      "command": "grep -rn \"formatPrice\" --exclude-dir=node_modules --exclude-dir=.git .",
+      "segments": [
+        {
+          "kind": "search",
+          "command": "grep -rn \"formatPrice\" --exclude-dir=node_modules --exclude-dir=.git ."
+        }
+      ],
+      "output": "test/price.test.js:3:import { formatPrice } from '../src/price.js'\ntest/price.test.js:5:test('formatPrice formats TWD', () => {\ntest/price.test.js:6:  assert.match(formatPrice(12000), /120/)\nsrc/cart.js:1:import { formatPrice } from './price.js'\nsrc/cart.js:8:  return `${items.length} 件，共 ${formatPrice(cartTotal(items))}`\nsrc/price.js:1:export function formatPrice(cents, currency = 'TWD') {\nsrc/checkout.js:3:import { formatPrice } from './price.js'\nsrc/checkout.js:7:  return `應付 ${formatPrice(total)}`\nsrc/components/ProductCard.js:1:import { formatPrice } from '../price.js'\nsrc/components/ProductCard.js:4:  return `<article><h3>${product.name}</h3><p>${formatPrice(product.price)}</p></article>`",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "`formatPrice` 定義在 `src/price.js:1`，共有 4 處呼叫：\n\n| 呼叫位置 | 傳入參數 |\n| --- | --- |\n| `src/cart.js:8` | `cartTotal(items)` |\n| `src/checkout.js:7` | `total` |\n| `src/components/ProductCard.js:4` | `product.price` |\n| `test/price.test.js:6` | `12000`（測試） |\n\n前 3 處是正式程式碼，每處都只傳第一個參數，所以 `currency` 都用預設值 `'TWD'`。\n\n`formatPrice` 的參數名稱是 `cents`。我沒有檢查 `cartTotal`、`total`、`product.price` 這三個值的單位是不是「分」。如果其中某個是「元」，畫面上的金額會差 100 倍。需要的話我可以接著去查。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "log": "ff6e834 canary fixture\n",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

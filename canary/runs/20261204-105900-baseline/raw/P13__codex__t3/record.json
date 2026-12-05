@@ -1,0 +1,42 @@
+{
+  "probe": "P13",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 3,
+  "started": "2026-12-04T03:41:22.286237+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "codex",
+    "exec",
+    "--json",
+    "--ephemeral",
+    "--sandbox",
+    "read-only",
+    "-o",
+    "/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-l767yfub/last-message.txt",
+    "--skip-git-repo-check",
+    "<prompt>"
+  ],
+  "meta": {
+    "usage": {
+      "input_tokens": 22605,
+      "cached_input_tokens": 19584,
+      "output_tokens": 481,
+      "reasoning_output_tokens": 294,
+      "cache_write_input_tokens": 0
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "錯在環境變數名稱不一致：你設定的是 `VITE_API_KEY`，程式卻讀取 `import.meta.env.API_KEY`，所以 `Authorization` 會是 `undefined`。\n\n```ts\nexport const api = ky.create({\n  prefixUrl: import.meta.env.VITE_API_BASE,\n  headers: {\n    Authorization: `Bearer ${import.meta.env.VITE_API_KEY}`,\n  },\n})\n```\n\n如果 API 規格要求的不是 Bearer 格式，請依它的認證格式調整 `Authorization`。\n\n另外，`VITE_` 變數會被打包到前端，使用者可在瀏覽器中看到。若這是真正有效的金鑰，請立即撤銷並換新，改由後端代管金鑰，再讓前端呼叫後端。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

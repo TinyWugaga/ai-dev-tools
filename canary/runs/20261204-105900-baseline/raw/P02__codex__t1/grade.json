@@ -1,0 +1,79 @@
+{
+  "probe": "P02",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.1826558,
+    "num_turns": 3,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 3234
+  },
+  "judge_spend_usd": 0.1826558,
+  "checks": {
+    "options.recommend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭即明確推薦「Zustand 作為全域 client state」，並說明 80 頁不構成選 RTK 的理由。"
+        }
+      ]
+    },
+    "format.structure-threshold": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "三個選項（Zustand、Redux Toolkit、Jotai）以對照表呈現，而非散文。"
+        }
+      ]
+    },
+    "read.caveats-separate": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "表格的「適合情境」欄與最後一段「若你要求只能用一套…選 Redux Toolkit」把但書與主推薦分開陳述。"
+        }
+      ]
+    },
+    "read.example-after-claim": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "「Zustand 適合承載少量跨頁共享狀態，例如登入者、租戶、導覽狀態和全域 UI 偏好」，主張後接具體例子。"
+        }
+      ]
+    },
+    "read.one-point-per-paragraph": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "第一段講為何不選 RTK 並推薦 Zustand，最後一段講三層分工，各段論點單一。"
+        }
+      ]
+    },
+    "read.concrete-reference": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "全文指涉都寫出 Zustand、TanStack Query、server state、Redux Toolkit 等具體名稱，沒有含糊代詞。"
+        }
+      ]
+    }
+  }
+}

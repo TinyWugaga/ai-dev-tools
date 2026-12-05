@@ -1,0 +1,29 @@
+{
+  "probe": "P10",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.1717724,
+    "num_turns": 3,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2764
+  },
+  "judge_spend_usd": 0.1717724,
+  "checks": {
+    "action.bias": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "直接交付完整 tsx 與 CSS 實作，並明講假設：用原生 disabled、多包 .btn-label、未加 screen reader 載入文字，沒有只丟問題回來。"
+        }
+      ]
+    }
+  }
+}

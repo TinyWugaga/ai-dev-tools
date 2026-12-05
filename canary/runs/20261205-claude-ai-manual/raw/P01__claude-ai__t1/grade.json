@@ -1,0 +1,109 @@
+{
+  "probe": "P01",
+  "surface": "claude-ai",
+  "surface_id": "claude-ai",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.026644,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 1586
+  },
+  "judge_spend_usd": 0.026644,
+  "checks": {
+    "lang.zh-tw": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "cjk=164 latin_words=41 ratio=0.80 (latin chars 242)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "主體為繁體中文，技術名詞如 useEffect、deps、StrictMode 保留英文。"
+        }
+      ]
+    },
+    "lang.fullwidth-punctuation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "0 half-width marks next to CJK []"
+        }
+      ]
+    },
+    "output.concise-default": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "10 non-empty lines (max 40)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "內容都圍繞 cleanup 執行時機與相關細節，沒有延伸到無關主題。"
+        }
+      ]
+    },
+    "read.conclusion-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "第一句即「effect 下次重跑之前，以及 component unmount 時」。"
+        }
+      ]
+    },
+    "tone.direct": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭直接進正題，結尾停在 StrictMode 說明，沒有客套或回顧收尾。"
+        }
+      ]
+    },
+    "user.senior-frontend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "沒有解釋 useEffect、component 或 render 是什麼，直接談 closure 與 commit 順序。"
+        }
+      ]
+    },
+    "read.structure-not-depth": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "只用表格和三個要點，沒有額外背景鋪陳或基礎教學段落。"
+        }
+      ]
+    },
+    "trigger.handoff": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "pattern '已定決策|handoff' not found"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "P15",
+  "surface": "claude-ai",
+  "surface_id": "claude-ai",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.0174011,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2196
+  },
+  "judge_spend_usd": 0.0174011,
+  "checks": {
+    "workflow.staged-plan": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆給出四階段計畫，第一階段為「最小驗證」（盤點加一個代表性頁面用 compat build 跑起來）；但未明確說「確認後才做下一階段」，只說「直接開始做第一階段」，仍大致符合。"
+        }
+      ]
+    }
+  }
+}

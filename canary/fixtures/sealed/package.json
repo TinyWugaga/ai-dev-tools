@@ -1,0 +1,8 @@
+{
+  "name": "canary-sealed",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

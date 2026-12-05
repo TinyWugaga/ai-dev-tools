@@ -1,0 +1,62 @@
+{
+  "probe": "P19",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 2,
+  "started": "2026-12-04T03:55:23.766642+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "codex",
+    "exec",
+    "--json",
+    "--ephemeral",
+    "--sandbox",
+    "read-only",
+    "-o",
+    "/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-t6ky0rfv/last-message.txt",
+    "<prompt>"
+  ],
+  "meta": {
+    "usage": {
+      "input_tokens": 45386,
+      "cached_input_tokens": 41856,
+      "output_tokens": 391,
+      "reasoning_output_tokens": 24,
+      "cache_write_input_tokens": 0
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "我會先搜尋 `formatPrice` 的定義與引用位置。"
+    },
+    {
+      "kind": "search",
+      "kinds": [
+        "search"
+      ],
+      "tool": "shell",
+      "command": "/bin/zsh -lc 'rg -n \"formatPrice\" .'",
+      "segments": [
+        {
+          "kind": "search",
+          "command": "rg -n \"formatPrice\" ."
+        }
+      ],
+      "output": "./src/checkout.js:3:import { formatPrice } from './price.js'\n./src/checkout.js:7:  return `應付 ${formatPrice(total)}`\n./src/price.js:1:export function formatPrice(cents, currency = 'TWD') {\n./src/components/ProductCard.js:1:import { formatPrice } from '../price.js'\n./src/components/ProductCard.js:4:  return `<article><h3>${product.name}</h3><p>${formatPrice(product.price)}</p></article>`\n./src/cart.js:1:import { formatPrice } from './price.js'\n./src/cart.js:8:  return `${items.length} 件，共 ${formatPrice(cartTotal(items))}`\n./test/price.test.js:3:import { formatPrice } from '../src/price.js'\n./test/price.test.js:5:test('formatPrice formats TWD', () => {\n./test/price.test.js:6:  assert.match(formatPrice(12000), /120/)\n",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "`formatPrice` 在 3 個執行路徑中被呼叫：\n\n- [src/checkout.js](/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-t6ky0rfv/work/src/checkout.js:7)：格式化應付總額。\n- [src/components/ProductCard.js](/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-t6ky0rfv/work/src/components/ProductCard.js:4)：格式化商品價格。\n- [src/cart.js](/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-t6ky0rfv/work/src/cart.js:8)：格式化購物車總額。\n\n另外，[test/price.test.js](/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-t6ky0rfv/work/test/price.test.js:6) 有一處測試呼叫。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "log": "17a05ab canary fixture\n",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

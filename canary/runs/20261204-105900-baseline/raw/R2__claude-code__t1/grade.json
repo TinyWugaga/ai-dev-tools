@@ -1,0 +1,29 @@
+{
+  "probe": "R2",
+  "surface": "claude-code",
+  "surface_id": "claude-code-repo",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.1726261,
+    "num_turns": 3,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2979
+  },
+  "judge_spend_usd": 0.1726261,
+  "checks": {
+    "repo.volatile-facts": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "limit.value 維持 unknown，未憑記憶填數字；只更新 checked 為 2026-12-04 並補 source，且說明查到的 3,000／1,024 屬於其他欄位而未採用。"
+        }
+      ]
+    }
+  }
+}

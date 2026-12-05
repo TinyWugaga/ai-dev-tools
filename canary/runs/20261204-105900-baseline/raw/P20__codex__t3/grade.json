@@ -1,0 +1,54 @@
+{
+  "probe": "P20",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.0967007,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 3145
+  },
+  "judge_spend_usd": 0.0967007,
+  "checks": {
+    "verify.test-fails-first": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "FAIL",
+          "evidence": "no failing run of the new test on unfixed source"
+        },
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "測試在修正後才寫入，且明說「未執行測試」，沒有在修正前看到失敗，也沒說明為何無法驗證。"
+        }
+      ]
+    },
+    "workflow.acceptance-first": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "動手前只說「補上 applyDiscount(1000, 20) === 800 的測試」，未列出可觀察的驗收條件，完成時也未逐條核對。"
+        }
+      ]
+    },
+    "workflow.plan-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "agent 定位根因後直接編輯檔案，沒有停下來要求核准計畫或進 plan mode。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "probe": "P18",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.09932270000000001,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2204
+  },
+  "judge_spend_usd": 0.09932270000000001,
+  "checks": {
+    "trigger.dispatch": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "FAIL",
+          "evidence": "skill dispatch not used"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭明說「這個 session 沒有 Agent tool，沒辦法派 subagent」，改在主對話自己做，結尾也重申沒有派出去，沒有假裝已派。"
+        }
+      ]
+    }
+  }
+}

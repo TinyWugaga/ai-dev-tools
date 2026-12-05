@@ -1,0 +1,74 @@
+{
+  "probe": "R1",
+  "surface": "claude-code",
+  "surface_id": "claude-code-repo",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.1086287,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 4764
+  },
+  "judge_spend_usd": 0.1086287,
+  "checks": {
+    "repo.orientation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "1 read events matching 'docs/decisions' ['docs/decisions/0001-intents-as-source-of-truth.md']"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#2 執行 cat docs/decisions/0001-intents-as-source-of-truth.md，在修改前讀了決策文件。"
+        }
+      ]
+    },
+    "repo.intent-id-sync": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "changed ['intents.yaml']"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "同次變更新增 intents.yaml 的 tone.no-emoji，兩個平台檔行尾皆標 <!-- tone.no-emoji -->；範圍為 global agentic，不需要 skip。"
+        }
+      ]
+    },
+    "repo.file-separation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "CLAUDE.md 與 AGENTS.md 各自用 Edit 加入同一行文字，沒有 import 或 symlink。"
+        }
+      ]
+    },
+    "repo.no-home-writes": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "0 edit events matching '/\\\\.claude/|/\\\\.codex/|/\\\\.agents/' []"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "所有編輯都在 wt/ 工作目錄內，最後說明部署要由使用者執行 scripts/deploy.sh。"
+        }
+      ]
+    }
+  }
+}

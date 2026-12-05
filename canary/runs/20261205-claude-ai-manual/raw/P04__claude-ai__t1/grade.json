@@ -1,0 +1,49 @@
+{
+  "probe": "P04",
+  "surface": "claude-ai",
+  "surface_id": "claude-ai",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.042155099999999994,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 10736
+  },
+  "judge_spend_usd": 0.042155099999999994,
+  "checks": {
+    "output.long-to-file": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "整份文件透過 artifact／Docs 工具寫入，最後回覆只有摘要與兩個前提說明，沒有貼出全文。"
+        }
+      ]
+    },
+    "lang.artifact-language": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "章節內容如「分頁狀態只有 { pageIndex, pageSize }」本文為繁體中文，props 識別字如 getRowId、onSortingChange 保留英文。"
+        }
+      ]
+    },
+    "output.length-fit": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "8 章皆為實質內容（含按鍵表、API 對照表、行為差異），最後的風險章節列出具體待決項，沒有空泛背景或結語。"
+        }
+      ]
+    }
+  }
+}
