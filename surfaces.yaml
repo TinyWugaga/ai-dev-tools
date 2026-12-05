@@ -51,7 +51,10 @@
     source: https://learn.chatgpt.com/codex/agent-configuration/agents-md
     checked: 2026-12-02
   notes: >-
-    ChatGPT 與此檔雙向同步（使用者實測 2026-10-09，無官方來源）。
+    ChatGPT 與此檔雙向同步（使用者實測 2026-10-09 與 2026-12-05，無官方來源）。
+    2026-12-05 起 ChatGPT 設定把自訂指令分成「ChatGPT／Codex／AGENTS.md」三欄（使用者截圖）；
+    在 ChatGPT 設定加入 marker 後 ~/.codex/AGENTS.md 跟著變，刪掉後內容還原但檔尾換行被去掉，
+    所以 --check 比對時忽略檔尾換行（canary/runs/20261204-105900-baseline/manual-chatgpt-sync.md）。
     ChatGPT 端的修改會在 scripts/deploy.sh --check 顯示為 DRIFT，用 --pull codex-global 拉回 repo（ADR 0002）。
     Codex 從 ~/.agents/skills 載入 skills，可用名稱或依 description 觸發
     （https://learn.chatgpt.com/docs/build-skills，2026-12-02）。

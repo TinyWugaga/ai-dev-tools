@@ -51,8 +51,9 @@ preflight() {
   done
 }
 
+# ChatGPT 同步回 ~/.codex/AGENTS.md 時會去掉檔尾換行，比對時兩邊都補齊檔尾換行。
 matches() {
-  [[ -f "$2" && ! -L "$2" ]] && render "$1" | cmp -s - "$2"
+  [[ -f "$2" && ! -L "$2" ]] && cmp -s <(render "$1" | awk 1) <(awk 1 "$2")
 }
 
 check() {
