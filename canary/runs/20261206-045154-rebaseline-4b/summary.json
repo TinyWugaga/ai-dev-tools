@@ -26,7 +26,7 @@
   },
   "cost": {
     "claude_code_usd_estimate": 3.6848172000000003,
-    "judge_usd_estimate": 0.5280725000000001,
+    "judge_usd_estimate": 0.6271547999999999,
     "codex_tokens": {
       "input_tokens": 1857181,
       "cached_input_tokens": 1560064,

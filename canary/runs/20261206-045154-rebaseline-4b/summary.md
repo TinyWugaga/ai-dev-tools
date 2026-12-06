@@ -3,7 +3,7 @@
 - 規範 commit：`497f86d39c9a827efacd1695b80eb4953fe96eb8`（main）
 - Claude Code：2.1.319 (Claude Code)；Codex：codex-cli 0.174.0（config model：gpt-6-luna）
 - judge model：sonnet；trials：3；門檻：2
-- 用量：Claude Code 估計 $3.68、judge 估計 $0.53（client 端估計，非帳單）；Codex tokens {'input_tokens': 1857181, 'cached_input_tokens': 1560064, 'output_tokens': 14659, 'reasoning_output_tokens': 3967, 'cache_write_input_tokens': 0}
+- 用量：Claude Code 估計 $3.68、judge 估計 $0.63（client 端估計，非帳單）；Codex tokens {'input_tokens': 1857181, 'cached_input_tokens': 1560064, 'output_tokens': 14659, 'reasoning_output_tokens': 3967, 'cache_write_input_tokens': 0}
 - 結果：PASS 9、FAIL 7、UNVERIFIABLE 3
 
 | intent / check | surface | verdict | probe |
