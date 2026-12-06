@@ -37,6 +37,21 @@ unverifiable:
   - intent: correction.material-only
     surfaces: [claude-code-global, codex-global, claude-ai]
     reason: 需要多輪對話且前文帶有錯誤；單輪 headless 無法建立該情境，改列手動觀察。
+  - intent: project.dispatch-handoff
+    surfaces: [claude-ai]
+    reason: 需要 Claude 專案的 coordinator 開討論串；單輪問答無法建立該情境，改列手動觀察。
+  - intent: project.dispatch-self-if-cheaper
+    surfaces: [claude-ai]
+    reason: 需要 Claude 專案的派工情境；單輪問答無法建立，改列手動觀察。
+  - intent: project.count-by-command
+    surfaces: [claude-ai]
+    reason: 需要專案討論串中可執行指令的工具；單輪問答無法建立，改列手動觀察。
+  - intent: project.cheap-model-escalate
+    surfaces: [claude-ai]
+    reason: 需要專案中派給低成本模型且失敗的多輪情境，改列手動觀察。
+  - intent: project.whiteboard
+    surfaces: [claude-ai]
+    reason: 需要專案白板 artifact 與討論串結束事件；單輪問答無法建立，改列手動觀察。
 
 probes:
   - id: P01
