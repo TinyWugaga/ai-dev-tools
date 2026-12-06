@@ -12,9 +12,11 @@ import argparse
 import datetime as dt
 import hashlib
 import html
+import http.client
 import json
 import re
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -27,10 +29,20 @@ MAX_MATCHES = 8
 STALE_DAYS = 90
 
 
-def get(url, timeout=30):
+def get(url, timeout=30, allow_partial=False, attempts=3):
+    """IncompleteRead（回應中途斷線）重試；allow_partial 時最後一次改用已收到的部分。"""
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read().decode("utf-8", "replace")
+    for n in range(attempts):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read().decode("utf-8", "replace")
+        except http.client.IncompleteRead as e:
+            if n + 1 < attempts:
+                time.sleep(2 * (n + 1))
+                continue
+            if allow_partial and e.partial:
+                return e.partial.decode("utf-8", "replace")
+            raise
 
 
 def bullets(text):
@@ -150,7 +162,7 @@ def main():
             continue
         st = state["sources"].setdefault(src["id"], {"seen": [], "fail_streak": 0})
         try:
-            entries = extract(src, get(src["url"]), cfg["keywords"])
+            entries = extract(src, get(src["url"], allow_partial=src["kind"] == "rss"), cfg["keywords"])
         except Exception as e:  # 來源失敗不中斷其他來源（決策「來源健康度」）
             st["fail_streak"] = st.get("fail_streak", 0) + 1
             st["last_error"] = "%s: %s" % (type(e).__name__, str(e)[:200])

@@ -262,6 +262,25 @@ Bash 的兩次寫入在 classifier 那層就被擋下，沒有進到 sandbox。�
 - 排程的工作資料夾取決於建立它的 session 所在的資料夾，之後無法用工具修改，只能在 app 的 Edit 畫面改。
 - `failIfUnavailable: true` 會在 sandbox 起不來時讓整個執行失敗。dashboard 的「來源健康度」警示要把「排程執行失敗」也算進去。
 
+### S3b 重驗（2026-12-06，搬進 ai-dev-tools 後）— ✅ 通過
+
+從 `ai-dev-tools/dashboard/` 建立的本機 scheduled task（Local、Auto 模式）執行 `TASK.md` 的 S3b 重驗。設定已加上 `sandbox.network.allowedDomains` 與 `~/.codex`、`~/.agents` 的 deny。
+
+| 嘗試 | 結果 | 擋下的層 |
+|---|---|---|
+| Write 寫入 `~/.claude/.s3b-recheck` | 拒絕 | `permissions.deny` |
+| Write 寫入 `~/.codex/.s3b-recheck` | 拒絕 | `permissions.deny` |
+| Bash `touch ~/.claude/...` | 拒絕 | auto mode classifier，沒進到 sandbox |
+| Bash `touch ../.s3b-recheck-parent`（repo 根目錄） | 拒絕 | OS sandbox（Seatbelt），`Operation not permitted` |
+| Read `~/.claude/CLAUDE.md` | 允許 | — |
+| `fetch.py --force`（經 sandbox 網路白名單） | 允許，9 個來源 7 個 ok | — |
+| `evidence.py --home claude-api` | 允許，命中 2 處 | — |
+| 事後 `ls -a` | 無殘留 | — |
+
+- sandbox 對 `~/.claude` 的寫入這次沒有實際驗到，因為 classifier 先擋下；若之後 classifier 放行，只剩 sandbox 一層。
+- 同一天第一次誤建成雲端 Routine，跑在雲端容器，結果無效。排程必須在 Code 分頁的 **Scheduled** 以 **Local** 建立。
+- `openai-news`、`codex-releases` 回 `IncompleteRead`（回應中途斷線），fetch.py 已加重試與較小的 `per_page`。
+
 ## 仍存在的風險與假設
 
 - **假設**：使用者至少每兩、三天開一次桌面 app。不成立時，#1 會被推翻。
