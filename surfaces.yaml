@@ -6,11 +6,14 @@
   scope: global
   channel: manual
   file: surfaces/claude-ai/preferences.md
-  target: claude.ai Settings → Profile → personal preferences
+  target: claude.ai Settings → Your Claude → Instructions（舊版介面為 Account → Instructions for Claude；原稱 Profile → personal preferences）
+  target_source: https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features（2026-12-06 查閱）
+  applies_in_projects: true
+  applies_in_projects_source: 觀測：2026-12-06 claude.ai 專案討論串 session 的 context 含本檔內容；官方文件只說 "applied to all of your conversations"，未提 Projects
   limit:
     value: unknown
-    source: 未找到官方數字
-    checked: 2026-12-02
+    source: 官方說明頁未列字數上限；第三方 agent-tune.com（2026-12-03 更新）寫「no 1,500-char cap」但無官方出處
+    checked: 2026-12-06
 
 - id: claude-code-global
   kind: agentic

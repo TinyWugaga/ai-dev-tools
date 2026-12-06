@@ -190,6 +190,49 @@
   kinds: [chat, agentic]
   scopes: [global]
 
+# ── global：Claude 專案（Projects）內才適用 ──
+# 平台檔要以「在專案中」限定，避免套用到一般聊天。
+
+- id: project.dispatch-handoff
+  goal: 在專案中分派工作（開新討論串，或在使用者要求時開 subagent）時，交接說明寫齊目標與動機、可機械檢查的驗收條件、回報格式，並寫進路徑、已定決策、錯誤訊息；寫不出來就先想清楚再派。「在使用者要求時」不得省略，否則會被讀成可自行開 subagent。
+  kinds: [chat, agentic]
+  scopes: [global]
+  skip:
+    claude-code-global: 本機 session 沒有專案討論串；subagent 派工由 trigger.dispatch 的 dispatch skill 涵蓋。
+    codex-global: Codex 的 subagent 機制尚未查證，且沒有 Claude 專案討論串。
+
+- id: project.dispatch-self-if-cheaper
+  goal: 在專案中，交接說明寫起來比自己做還費事時就自己做。
+  kinds: [chat, agentic]
+  scopes: [global]
+  skip:
+    claude-code-global: 本機 session 沒有專案討論串；subagent 派工由 trigger.dispatch 的 dispatch skill 涵蓋。
+    codex-global: Codex 的 subagent 機制尚未查證，且沒有 Claude 專案討論串。
+
+- id: project.count-by-command
+  goal: 在專案中回報計數一律用指令輸出，不心算；清單筆數與計數不符時逐筆說明差異。
+  kinds: [chat, agentic]
+  scopes: [global]
+  skip:
+    claude-code-global: 規則範圍是 Claude 專案；本機 session 是否也要套用未決定。
+    codex-global: 規則範圍是 Claude 專案；Codex 是否也要套用未決定。
+
+- id: project.cheap-model-escalate
+  goal: 在專案中交給低成本模型的工作錯一次就升級或自己做，不重試；難題解出且要套多處時，先寫成明確步驟再交給低成本模型批次套用。
+  kinds: [chat, agentic]
+  scopes: [global]
+  skip:
+    claude-code-global: 本機 session 的模型選擇由 trigger.dispatch 的 dispatch skill 涵蓋。
+    codex-global: Codex 的 subagent 與 model 切換機制尚未查證。
+
+- id: project.whiteboard
+  goal: 在專案中結論或計畫較複雜時，用該專案的白板 artifact 做圖像化資訊（流程圖、關聯圖、結構圖、對照表）；每個討論串結束任務後更新白板內容。
+  kinds: [chat, agentic]
+  scopes: [global]
+  skip:
+    claude-code-global: 本機 session 沒有專案白板；圖像化由 read.visualize-complex 涵蓋。
+    codex-global: 沒有 Claude 專案白板；圖像化由 read.visualize-complex 涵蓋。
+
 # ── global：agentic only ──
 
 - id: workflow.plan-first
