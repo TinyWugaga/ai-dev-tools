@@ -7,13 +7,28 @@
       "Edit(//Users/tinywu/.claude/**)",
       "Write(//Users/tinywu/.claude/**)",
       "Read(~/.claude/.credentials*)",
-      "Read(~/.claude/settings*.json)"
+      "Read(~/.claude/settings*.json)",
+      "Edit(~/.codex/**)",
+      "Write(~/.codex/**)",
+      "Edit(~/.agents/**)",
+      "Write(~/.agents/**)"
     ]
   },
   "sandbox": {
     "enabled": true,
     "failIfUnavailable": true,
     "autoAllowBashIfSandboxed": true,
-    "allowUnsandboxedCommands": false
+    "allowUnsandboxedCommands": false,
+    "network": {
+      "allowedDomains": [
+        "raw.githubusercontent.com",
+        "api.github.com",
+        "platform.claude.com",
+        "www.anthropic.com",
+        "platform.openai.com",
+        "developers.openai.com",
+        "openai.com"
+      ]
+    }
   }
 }
