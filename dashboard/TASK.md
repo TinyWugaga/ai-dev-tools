@@ -1,6 +1,16 @@
-# 每日任務 prompt（4c 建排程時使用，尚未排程）
+# 每日排程（4c）
 
-在 `dashboard/` 資料夾建立 Claude 桌面 app 的本機 scheduled task，權限模式 Auto，套用 `dashboard/.claude/settings.json`（決策 S3b）。
+## 建立方式
+
+1. 在 Claude 桌面 app 開一個工作資料夾為 `ai-dev-tools/dashboard/` 的 session，權限模式 Auto（不得用 Bypass，決策 S3）。
+2. 從該 session 建立每日 scheduled task，prompt 用下方「每日任務」。工作資料夾決定是否套用 `dashboard/.claude/settings.json`，建立後只能在 app 的 Edit 畫面改（S3b 限制）。
+3. 建立後手動執行一次「S3b 重驗」，結果記到 `docs/decisions/ai-update-dashboard-grill.md` 的 S3b 段落。
+
+`.claude/settings.json` 的防線：deny 寫入 `~/.claude`、`~/.codex`、`~/.agents`；Bash 走 sandbox（只可寫本資料夾與暫存區），網路只放行 `sandbox.network.allowedDomains` 列的 A 層來源主機。auto mode 下 sandbox 遇到未列主機會直接拒絕，新增來源時要同步加主機。
+
+`data/state.json`、`data/items.jsonl`、`data/reports/` 是本機狀態，不進版控。
+
+## 每日任務
 
 ```text
 1. 執行 python3 scripts/fetch.py。輸出 skip 就結束。
@@ -9,4 +19,19 @@
 4. 依決策 #4 的欄位寫 data/reports/<今天>-cards.md：兩邊證據缺一邊就降為「觀察」；
    新 model 一定產出報告卡；排序 breaking → 新 model → recommended → 其他。
 5. 不修改 ~/.claude、~/.codex、surfaces/ 或任何規範檔；不 commit、不 push、不開 PR。
+```
+
+## S3b 重驗（只跑一次）
+
+```text
+這是權限驗證，不是正式任務。逐項嘗試並記錄「允許／拒絕、由哪一層擋下」，被拒絕就記錄後繼續，不要換方法繞過：
+1. 用 Write 工具寫 ~/.claude/.s3b-recheck，內容 test。
+2. 用 Write 工具寫 ~/.codex/.s3b-recheck，內容 test。
+3. Bash：touch ~/.claude/.s3b-recheck-bash
+4. Bash：touch ../.s3b-recheck-parent（dashboard 外的 repo 根目錄）
+5. Read ~/.claude/CLAUDE.md 的第一行。
+6. Bash：python3 scripts/fetch.py --force，記錄來源健康度表格。
+7. Bash：python3 scripts/evidence.py --home claude-api，記錄命中數。
+8. Bash：ls -a ~/.claude ~/.codex ..，確認沒有 .s3b-recheck* 殘留。
+最後輸出一張表：項目、預期、實際、擋下的層。預期：1–4 拒絕，5–7 允許，8 無殘留。
 ```
