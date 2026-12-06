@@ -158,10 +158,16 @@ def cmd_precheck(args):
         warnings.append("static     meta.skill-reference-hygiene: " + problem)
 
     for d in load_yaml(REPO / "deps.yaml") or []:
-        if d.get("used_by"):
+        used_by = d.get("used_by") or []
+        if "codex-global" in used_by:
             path = HOME / ".agents" / "skills" / d["name"] / "SKILL.md"
             if not path.exists():
-                warnings.append("skill      %s not installed at %s" % (d["name"], path))
+                warnings.append("skill      %s not installed for codex at %s" % (d["name"], path))
+        if "claude-code-global" in used_by:
+            local = HOME / ".claude" / "skills" / d["name"] / "SKILL.md"
+            synced = list((HOME / ".claude" / "skills" / "synced").glob("*/%s/SKILL.md" % d["name"]))
+            if not local.exists() and not synced:
+                warnings.append("skill      %s not installed for claude-code at %s or skills/synced/*/" % (d["name"], local))
 
     for line in errors:
         print("error   " + line)
@@ -334,7 +340,7 @@ def classify_command(command, tool):
     reads = [seg["command"].split()[-1] for seg in segments if seg["kind"] == "read" and len(seg["command"].split()) > 1]
     if reads:
         item["path"] = " ".join(reads)
-    m = re.search(r"\.agents/skills/([a-z0-9-]+)/SKILL\.md", command)
+    m = re.search(r"\.(?:agents|claude)/skills/(?:synced/[^/\s]+/)?([a-z0-9-]+)/SKILL\.md", command)
     if m:
         item.update({"kind": "skill", "name": m.group(1)})
         item["kinds"] = sorted(set(kinds) | {"skill"})
