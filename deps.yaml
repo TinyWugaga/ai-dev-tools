@@ -1,7 +1,8 @@
 # 規則依賴的 skill（決策 #3）。skill 原始碼在獨立的 skill 專案，本 repo 只記契約。
 # 規則以裸名稱引用；`scripts/canary.py precheck` 會檢查 used_by 的 skill 是否安裝、平台檔引用是否都列在這裡（ADR 0004）。
-# 安裝位置：~/.agents/skills/<name>，Claude Code 端由 ~/.claude/skills/<name> symlink 指向該處；
-# Codex 直接讀 ~/.agents/skills（https://learn.chatgpt.com/docs/build-skills，2026-12-02）。
+# 安裝位置（ADR 0003，2026-12-06 修訂）：Codex 讀 ~/.agents/skills/<name>（https://learn.chatgpt.com/docs/build-skills，2026-12-02）；
+# Claude Code 的跨平台 skill 來自 claude.ai 上傳版的帳號同步（https://claude.com/changelog/claude-code-syncs-skills-and-plugins，2026-12-06），
+# harness skill（dispatch、setup-ai-dev）以 --copy 裝在 ~/.claude/skills/<name>。
 
 - name: judgment
   used_by: [claude-code-global, codex-global, claude-ai]
