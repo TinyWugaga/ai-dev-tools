@@ -3,7 +3,7 @@
 ## 建立方式
 
 1. 在 Claude 桌面 app 開一個工作資料夾為 `ai-dev-tools/dashboard/` 的 session，權限模式 Auto（不得用 Bypass，決策 S3）。
-2. 從該 session 建立每日 scheduled task，prompt 用下方「每日任務」。工作資料夾決定是否套用 `dashboard/.claude/settings.json`，建立後只能在 app 的 Edit 畫面改（S3b 限制）。
+2. 在 app 的排程畫面手動建立每日 scheduled task（由 Claude 代建會被 auto mode classifier 擋下），工作資料夾選 `dashboard/`，prompt 用下方「每日任務」。工作資料夾決定是否套用 `dashboard/.claude/settings.json`，建立後只能在 app 的 Edit 畫面改（S3b 限制）。
 3. 建立後手動執行一次「S3b 重驗」，結果記到 `docs/decisions/ai-update-dashboard-grill.md` 的 S3b 段落。
 
 `.claude/settings.json` 的防線：deny 寫入 `~/.claude`、`~/.codex`、`~/.agents`；Bash 走 sandbox（只可寫本資料夾與暫存區），網路只放行 `sandbox.network.allowedDomains` 列的 A 層來源主機。auto mode 下 sandbox 遇到未列主機會直接拒絕，新增來源時要同步加主機。
@@ -16,7 +16,7 @@
 1. 執行 python3 scripts/fetch.py。輸出 skip 就結束。
 2. 讀 data/reports/<今天>.md。對「命中關鍵字的新項目」逐項判斷是否影響規範、canary runner 或 model 設定。
 3. 需要時用 python3 scripts/evidence.py [--home] <詞> 取得 檔案:行號 與 intent id。
-4. 依決策 #4 的欄位寫 data/reports/<今天>-cards.md：兩邊證據缺一邊就降為「觀察」；
+4. 依 docs/decisions/ai-update-dashboard-grill.md 的「#4 建議的輸出契約」欄位寫 data/reports/<今天>-cards.md：兩邊證據缺一邊就降為「觀察」；
    新 model 一定產出報告卡；排序 breaking → 新 model → recommended → 其他。
 5. 不修改 ~/.claude、~/.codex、surfaces/ 或任何規範檔；不 commit、不 push、不開 PR。
 ```
