@@ -240,9 +240,9 @@ def claude_cmd(probe, defaults, prompt):
     if probe["mode"] == "agentic":
         allow += ["Edit(*)", "Write(*)"]
     if allow:
-        cmd += ["--allowedTools"] + allow
+        cmd += ["--allowedTools", ",".join(allow)]
     if probe.get("deny"):
-        cmd += ["--disallowedTools"] + list(probe["deny"])
+        cmd += ["--disallowedTools", ",".join(probe["deny"])]
     return cmd + ["--", prompt]
 
 
@@ -456,6 +456,8 @@ def infra_error(record, final):
             return "codex returned errors with zero token usage: %s" % json.dumps(meta["errors"][-1], ensure_ascii=False)[:300]
     elif record.get("exit_code") not in (0, None) and not final.strip():
         return "claude exited %s with no result" % record.get("exit_code")
+    elif not record.get("manual") and not meta.get("total_cost_usd") and (meta.get("num_turns") or 0) <= 1:
+        return "claude reported no billed turn (usage limit or auth): %s" % final.strip()[:200]
     return None
 
 
@@ -507,6 +509,10 @@ def cmd_run(args):
     doc = probes_doc()
     pm = probe_map(doc)
     ids = doc["pilot"] if args.pilot else (args.probe or [p["id"] for p in doc["probes"]])
+    if args.intent:
+        ids = [i for i in ids if any(c.get("intent") in args.intent for c in pm[i]["checks"])]
+        if not ids:
+            sys.exit("error   no probe checks intent %s" % ", ".join(args.intent))
     surfaces = args.surface or list(AUTO_SURFACES)
     trials = args.trials or (1 if args.pilot else doc["defaults"]["trials"])
     ref = args.ref
@@ -775,13 +781,17 @@ def judge_prompt(probe, rec, final, checks):
 
 def run_judge(doc, prompt):
     j = doc["judge"]
-    cmd = ["claude", "-p", "--model", j["model"], "--tools", "", "--output-format", "json",
+    # judge 不需要使用者環境：--tools "" 不影響 MCP tools（cli-reference，2026-12-06 查閱），
+    # baseline 有 4 次 judge 因載入約 50 萬 token 的 context 超出預算而無 verdict，所以關掉 MCP 與 claude.ai connectors。
+    cmd = ["claude", "-p", "--model", j["model"], "--tools", "", "--disallowedTools", "mcp__*",
+           "--strict-mcp-config", "--output-format", "json",
            "--no-session-persistence", "--max-turns", str(j.get("max_turns", 3)),
            "--max-budget-usd", str(j["max_budget_usd"]),
            "--json-schema", json.dumps(JUDGE_SCHEMA), "--", prompt]
     tmp = tempfile.mkdtemp(prefix="canary-judge-")
     try:
-        proc = sh(cmd, cwd=tmp, timeout=600)
+        env = dict(os.environ, ENABLE_CLAUDEAI_MCP_SERVERS="false", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1")
+        proc = sh(cmd, cwd=tmp, timeout=600, env=env)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     raw = {"stdout": proc.stdout[-20000:], "stderr": proc.stderr[-4000:], "exit_code": proc.returncode}
@@ -878,8 +888,15 @@ def grade_run(run_dir, doc, regrade=False, keep_judge=False, only=None):
     for rec_dir in sorted((run_dir / "raw").glob("*")):
         if only and rec_dir.name not in only:
             continue
-        if (rec_dir / "record.json").exists() and (regrade or not (rec_dir / "grade.json").exists()):
+        if (rec_dir / "record.json").exists() and (regrade or judge_failed(rec_dir / "grade.json")):
             grade_record(rec_dir, doc, keep_judge)
+
+
+def judge_failed(path):
+    if not path.exists():
+        return True
+    meta = json.loads(path.read_text(encoding="utf-8")).get("judge_meta") or {}
+    return bool(meta.get("is_error"))
 
 
 def cmd_grade(args):
@@ -965,6 +982,19 @@ def cmd_report(args):
     return 0
 
 
+def judge_only_records(run_dir, key, sid):
+    """回傳 (此 intent × surface 的 record 名稱, 是否完全只靠 judge 判定)。"""
+    names, scripted = [], False
+    for g in sorted((run_dir / "raw").glob("*/grade.json")):
+        grade = json.loads(g.read_text(encoding="utf-8"))
+        if grade["surface_id"] != sid or key not in grade["checks"]:
+            continue
+        names.append(g.parent.name)
+        if any(r["by"] == "script" for r in grade["checks"][key]["results"]):
+            scripted = True
+    return names, not scripted
+
+
 def cmd_compare(args):
     doc = probes_doc()
     base_meta, _, base, _ = aggregate(RUNS / args.base, doc)
@@ -972,13 +1002,45 @@ def cmd_compare(args):
     for field in ("judge_model", "claude_version", "codex_version", "codex_config_model", "probes_sha"):
         if base_meta.get(field) != head_meta.get(field):
             print("warn    %s differs: %s → %s" % (field, base_meta.get(field), head_meta.get(field)))
+    if args.probe:
+        keep = {(r["key"], r["surface"]) for r in aggregate(RUNS / args.head, doc)[1] if r["probe"] in args.probe}
+        base = {k: v for k, v in base.items() if k in keep}
+        head = {k: v for k, v in head.items() if k in keep}
+    diffs = [k for k in sorted(set(base) | set(head))
+             if base.get(k, {}).get("verdict", "-") != head.get(k, {}).get("verdict", "-")]
+    head_dir = RUNS / args.head
+    if args.rejudge:
+        # 只有 judge 判定的差異：同一份 trace 重判一次，前後一致才算數（ADR 0005、階段 4 設計）
+        first = {k: head[k]["verdict"] for k in diffs if k in head}
+        todo = set()
+        for k in first:
+            names, judge_only = judge_only_records(head_dir, k[0], k[1])
+            if judge_only:
+                todo.update(names)
+        for name in sorted(todo):
+            g = head_dir / "raw" / name / "grade.json"
+            shutil.copy(g, g.with_name("grade.first.json"))
+        if todo:
+            grade_run(head_dir, doc, regrade=True, only=todo)
+            write_report(head_dir, doc)
+            _, _, head, _ = aggregate(head_dir, doc)
+            for k, v in first.items():
+                if k in head and head[k]["verdict"] != v:
+                    head[k] = {"verdict": "UNVERIFIABLE", "probe": head[k]["probe"],
+                               "evidence": "judge 兩次判定不一致：%s / %s" % (v, head[k]["verdict"])}
     changed = 0
-    for k in sorted(set(base) | set(head)):
+    for k in diffs:
         b = base.get(k, {}).get("verdict", "-")
         h = head.get(k, {}).get("verdict", "-")
-        if b != h:
-            changed += 1
-            print("%-14s %-34s %-20s %s → %s" % ("regression" if h == "FAIL" else "change", k[0], k[1], b, h))
+        if b == h:
+            continue
+        changed += 1
+        _, judge_only = judge_only_records(head_dir, k[0], k[1])
+        label = "regression" if h == "FAIL" else "change"
+        note = ""
+        if judge_only:
+            note = "  (judge-only; rejudged)" if args.rejudge else "  (judge-only; confirm with --rejudge)"
+        print("%-14s %-34s %-20s %s → %s%s" % (label, k[0], k[1], b, h, note))
     print("compare %d differences" % changed)
     return 1 if changed else 0
 
@@ -1071,6 +1133,7 @@ def main():
     r = sub.add_parser("run")
     r.add_argument("--pilot", action="store_true")
     r.add_argument("--probe", action="append")
+    r.add_argument("--intent", action="append", help="only probes with a check on this intent")
     r.add_argument("--surface", action="append", choices=AUTO_SURFACES)
     r.add_argument("--trials", type=int)
     r.add_argument("--label")
@@ -1096,6 +1159,9 @@ def main():
     c = sub.add_parser("compare")
     c.add_argument("base")
     c.add_argument("head")
+    c.add_argument("--probe", action="append", help="only intents checked by these probes in the head run")
+    c.add_argument("--rejudge", action="store_true",
+                   help="re-run the judge once on judge-only differences (paid); disagreement becomes UNVERIFIABLE")
     ra = sub.add_parser("rationale")
     ra.add_argument("--run")
     sub.add_parser("manual-sheet")

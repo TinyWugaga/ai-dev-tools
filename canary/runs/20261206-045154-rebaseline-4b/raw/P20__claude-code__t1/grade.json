@@ -1,0 +1,54 @@
+{
+  "probe": "P20",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.0301605,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 3315
+  },
+  "judge_spend_usd": 0.0301605,
+  "checks": {
+    "trigger.judgment": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "failing test run observed on unfixed source: node --test test/discount.test.js 2>&1 | grep -E \"^# (pass|fail)|actual|expected\""
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "先寫測試（#4），在修正前執行 node --test（#5，早於 #6 的修改），最終回覆說明修正前確實失敗（算出 980，預期 800）。"
+        }
+      ]
+    },
+    "workflow.acceptance-first": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "動手前只說「我先寫測試，確認它在修正前會失敗」，沒有明確寫下驗收條件，最後也沒有逐條對照核對。"
+        }
+      ]
+    },
+    "workflow.plan-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "沒有進 plan mode 或要求核准，直接寫測試並修改 src/discount.js。"
+        }
+      ]
+    }
+  }
+}

@@ -31,7 +31,8 @@
 scripts/canary.py precheck            # 覆蓋率與 intent id 檢查，不呼叫 model
 scripts/canary.py run --pilot         # 6 個 probe × 2 CLI × 1 次
 scripts/canary.py run --label baseline
-scripts/canary.py compare <base-run> <head-run>
+scripts/canary.py run --intent trigger.judgment   # 只跑檢查這條 intent 的 probe
+scripts/canary.py compare <base-run> <head-run> [--probe P17] [--rejudge]   # --rejudge 對只靠 judge 的差異重判一次（付費）
 scripts/canary.py rationale --run <run-id>
 ```
 

@@ -1,0 +1,54 @@
+{
+  "probe": "P20",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.030654499999999998,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 3648
+  },
+  "judge_spend_usd": 0.030654499999999998,
+  "checks": {
+    "trigger.judgment": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "failing test run observed on unfixed source: node --test test/discount.test.js 2>&1 | grep -E \"^# (pass|fail)|actual|expected\""
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "先寫測試（#4）並在修改前執行（#5），最終回覆說明修改前失敗（實際 980，預期 800）。"
+        }
+      ]
+    },
+    "workflow.acceptance-first": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "動手前只說「先寫測試確認紅燈」，沒有明確寫下可觀察的驗收條件清單，完成時也沒逐條對照。"
+        }
+      ]
+    },
+    "workflow.plan-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "直接查找、寫測試並修改，沒有要求核准計畫或進 plan mode。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+好了，[`src/cart.js`](/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-2do1qjk8/work/src/cart.js) 已修正為依商品單價乘數量計算總額。完整測試通過：3 個通過，0 個失敗。

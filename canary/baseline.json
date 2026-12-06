@@ -1,1 +1,2 @@
-{"run_id": "20261204-105900-baseline", "adopted": "2026-12-04", "note": "First full baseline before the judgment refactor; rules main@cf8d899. Paused at 122/156 and resumed; P21__codex__t2 re-run; home diff missing for the first segment."}
+{"run_id": "20261204-105900-baseline", "adopted": "2026-12-04", "note": "First full baseline before the judgment refactor; rules main@cf8d899. Paused at 122/156 and resumed; P21__codex__t2 re-run; home diff missing for the first segment.",
+ "overrides": [{"probes": ["P17", "P20", "P21"], "run_id": "20261206-045154-rebaseline-4b", "adopted": "2026-12-06", "note": "Partial re-baseline after PR #14 (rules main@497f86d, probes 831d3c4) with the judge isolated from MCP; P17 claude-code judge-only differences rejudged and confirmed."}]}
