@@ -233,6 +233,14 @@
     claude-code-global: 本機 session 沒有專案白板；圖像化由 read.visualize-complex 涵蓋。
     codex-global: 沒有 Claude 專案白板；圖像化由 read.visualize-complex 涵蓋。
 
+- id: project.whiteboard-style
+  goal: 專案白板上的圖形類內容（流程圖、架構圖、關聯圖）用 HTML embed 內嵌 SVG，採編輯風格（單一焦點色限 1–2 個元素、直角連線、標籤遮罩、底部圖例、單圖不超過 9 個節點）；文字與對照表用白板原生元素。風格參考 github.com/cathrynlavery/diagram-design（2026-12-08 查閱）。
+  kinds: [chat, agentic]
+  scopes: [global]
+  skip:
+    claude-code-global: 本機 session 沒有專案白板；圖像化由 read.visualize-complex 涵蓋。
+    codex-global: 沒有 Claude 專案白板；圖像化由 read.visualize-complex 涵蓋。
+
 # ── global：agentic only ──
 
 - id: workflow.plan-first
