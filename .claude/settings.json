@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(~/.claude/**)",
+      "Edit(~/.codex/**)",
+      "Edit(~/.agents/**)",
+      "Edit(/canary/runs/*/raw/**)",
+      "Edit(/canary/runs/*/meta.json)",
+      "Edit(/canary/runs/*/summary.json)",
+      "Edit(/canary/runs/*/summary.md)",
+      "Edit(/canary/runs/*/home-diff.json)"
+    ]
+  }
+}
