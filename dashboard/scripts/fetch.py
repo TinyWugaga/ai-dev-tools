@@ -17,6 +17,7 @@ import json
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -102,11 +103,34 @@ def extract(src, body, keywords):
                             "url": link.group(1).strip(), "lines": []})
         return out
     if kind == "gh_releases":
-        rels = json.loads(body)
+        rels = json.loads(body) if isinstance(body, str) else body
         return [{"key": r["tag_name"], "title": r.get("name") or r["tag_name"], "url": r.get("html_url", ""),
                  "lines": bullets(r.get("body") or "")}
                 for r in rels if not r.get("prerelease") and not r.get("draft")]
     raise ValueError("unknown kind: " + kind)
+
+
+def page_url(url, per_page, page):
+    u = urllib.parse.urlsplit(url)
+    q = dict(urllib.parse.parse_qsl(u.query))
+    q.update(per_page=str(per_page), page=str(page))
+    return urllib.parse.urlunsplit(u._replace(query=urllib.parse.urlencode(q)))
+
+
+def fetch_gh_releases(src, seen, fetch=None):
+    """分頁抓 releases：每頁小（assets 清單讓單筆可達數百 KB），翻到已看過的正式版、
+    或首次執行湊滿 bootstrap 筆數就停；prerelease 洗版時靠翻頁找到正式版。"""
+    fetch = fetch or get
+    per_page, max_pages = src.get("per_page", 5), src.get("max_pages", 10)
+    want = max(src.get("bootstrap_emit", 0), 1)
+    rels = []
+    for page in range(1, max_pages + 1):
+        batch = json.loads(fetch(page_url(src["url"], per_page, page)))
+        rels += batch
+        stable = [r["tag_name"] for r in rels if not r.get("prerelease") and not r.get("draft")]
+        if len(batch) < per_page or (seen and seen & set(stable)) or (not seen and len(stable) >= want):
+            break
+    return rels
 
 
 def bootstrap_new(src, entries):
@@ -162,7 +186,11 @@ def main():
             continue
         st = state["sources"].setdefault(src["id"], {"seen": [], "fail_streak": 0})
         try:
-            entries = extract(src, get(src["url"], allow_partial=src["kind"] == "rss"), cfg["keywords"])
+            if src["kind"] == "gh_releases":
+                body = fetch_gh_releases(src, set(st["seen"]) if st.get("last_ok") else set())
+            else:
+                body = get(src["url"], allow_partial=src["kind"] == "rss")
+            entries = extract(src, body, cfg["keywords"])
         except Exception as e:  # 來源失敗不中斷其他來源（決策「來源健康度」）
             st["fail_streak"] = st.get("fail_streak", 0) + 1
             st["last_error"] = "%s: %s" % (type(e).__name__, str(e)[:200])
@@ -205,7 +233,11 @@ def main():
     path.write_text(report, encoding="utf-8")
     print(report)
     print("wrote   %s" % path.relative_to(REPO))
-    return 1 if any(h[1] != "ok" and h[1] != "baseline" for h in health) else 0
+    bad = [h[0] for h in health if h[1] not in ("ok", "baseline")]
+    for sid in bad:
+        print("warn    source %s unhealthy (see report)" % sid)
+    # 單一來源失敗只記在健康度表，不讓排程判成整體失敗；全部來源都失敗（多半是網路或 sandbox）才回 1。
+    return 1 if health and len(bad) == len(health) else 0
 
 
 def render_report(now, health, items, lineup, stale):

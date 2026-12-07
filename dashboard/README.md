@@ -14,3 +14,6 @@
 | `spikes/` | S2 的測試頁面原始碼 |
 
 只用 Python 標準函式庫：`python3 dashboard/scripts/fetch.py`。
+
+- `gh_releases` 來源分頁抓取（`per_page` 預設 5、`max_pages` 預設 10），翻到已看過的正式版就停。GitHub releases API 每筆含完整 assets 清單，大頁容易在傳輸中被截斷；prerelease 洗版時也要靠翻頁才找得到正式版。
+- exit code：單一來源失敗只記在報告的「來源健康度」並印 `warn` 行，仍回 0；所有來源都失敗才回 1。
