@@ -52,6 +52,9 @@ unverifiable:
   - intent: project.whiteboard
     surfaces: [claude-ai]
     reason: 需要專案白板 artifact 與討論串結束事件；單輪問答無法建立，改列手動觀察。
+  - intent: project.whiteboard-style
+    surfaces: [claude-ai]
+    reason: 需要專案白板 artifact 才能觀察圖形繪製方式；單輪問答無法建立，改列手動觀察。
 
 probes:
   - id: P01
