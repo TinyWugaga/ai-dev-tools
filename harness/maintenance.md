@@ -11,7 +11,7 @@
 | 對象 | 來源 | 改法 |
 |---|---|---|
 | 全域 CLAUDE.md、本檔 | ai-dev-tools：`surfaces/claude-code/CLAUDE.md`、`harness/maintenance.md` | 在 repo 開 PR（CLAUDE.md 規則依該 repo 的 CLAUDE.md 同步 `intents.yaml`）；merge 後由使用者執行 `scripts/deploy.sh` |
-| skill（judgment、grill-me、tiny-mode、dispatch、setup-ai-dev 等） | tiny-agents-skills `develop` | 依該 repo `AGENTS.md` 的工作單與測試流程開 PR；安裝方式見 ai-dev-tools ADR 0003 |
+| skill（judgment、grill-me-to-adr、tiny-mode、dispatch、setup-ai-dev 等） | tiny-agents-skills `develop` | 依該 repo `AGENTS.md` 的工作單與測試流程開 PR；安裝方式見 ai-dev-tools ADR 0003 |
 | 模型配置 `~/.claude/rules/ai-dev-models.md` | `/setup-ai-dev` | 重跑 `/setup-ai-dev`，不手改 |
 | 未版控檔：`lessons.md`、`approved-baselines.jsonl`、`~/.claude/settings.json`、`~/.claude/agents/`、其他 `~/.claude/rules/` | home 端 | 原地改，走 §1 |
 
