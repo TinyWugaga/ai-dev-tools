@@ -297,7 +297,7 @@
   kinds: [agentic]
   scopes: [global]
   skip:
-    codex-global: 維護指南只存在於 ~/.claude/harness；規則修改一律回到本 repo 進行。
+    codex-global: 維護指南（harness/maintenance.md）只部署到 ~/.claude/harness；規則修改一律回到本 repo 進行。
 
 # ── repo：本 repo 自用 ──
 
