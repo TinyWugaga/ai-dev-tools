@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 部署全域規範檔（ADR 0002：從 git ref 複製）。由使用者自行執行，不由 agent 執行。
+# 部署全域規範檔與 Claude Code 維護協議（ADR 0002、0006：從 git ref 複製）。由使用者自行執行，不由 agent 執行。
 # 內容取自 $DEPLOY_REF（預設 main）的 commit，不讀 working tree，所以切 branch 或改到一半都不影響部署結果。
 # 寫入 home 端前會去掉行尾的 intent 註解：Claude Code 與 Codex 都會把行尾註解載入 context（ADR 0001）。
 #   scripts/deploy.sh               有差異的檔案先備份成 *.bak-<timestamp>-<pid>，再寫入 ref 版本（去掉註解）
@@ -15,6 +15,7 @@ STAMP="$(date +%Y%m%dT%H%M%S)-$$"
 TARGETS=(
   "claude-code-global|surfaces/claude-code/CLAUDE.md|$HOME/.claude/CLAUDE.md"
   "codex-global|surfaces/codex/AGENTS.md|$HOME/.codex/AGENTS.md"
+  "claude-code-maintenance|harness/maintenance.md|$HOME/.claude/harness/maintenance.md"
 )
 
 show() { git -C "$REPO" show "$REF:$1"; }
@@ -114,7 +115,7 @@ pull() {
     git -C "$REPO" diff --stat -- "$src"
     return 0
   done
-  echo "usage: $0 --pull <claude-code-global|codex-global>" >&2
+  echo "usage: $0 --pull <claude-code-global|codex-global|claude-code-maintenance>" >&2
   exit 2
 }
 

@@ -14,6 +14,7 @@
 | `surfaces.yaml`            | surface 清單：部署方式、model、長度上限（附來源）                 |
 | `surfaces/`                | global surface 的部署檔                                           |
 | `scripts/deploy.sh`        | 部署、drift 檢查與拉回（ADR 0002）                                |
+| `harness/maintenance.md`   | Claude Code 維護協議，部署到 `~/.claude/harness/`（ADR 0006）      |
 | `CLAUDE.md`、`AGENTS.md`   | 本 repo 自用的部署檔（surface：`claude-code-repo`、`codex-repo`） |
 | `rationale/`               | 每條規則的措辭來源 commit、寫入時的 model 與 canary verdict（ADR 0004） |
 | `canary/`                  | canary 題庫、fixtures、手動清單與執行紀錄（ADR 0004）             |
