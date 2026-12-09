@@ -270,7 +270,6 @@
         -webkit-appearance: none;
       }
       .tiles {
-        flex: 2 1 460px;
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 10px;
@@ -504,10 +503,11 @@
         font-size: 12px;
       }
       .lamp {
-        width: 10px;
-        height: 10px;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
         border: 1.5px solid var(--line2);
-        transform: rotate(45deg);
+        box-shadow: inset 0 0 0 2px var(--win);
       }
       .st-bad {
         color: var(--pinkink);
@@ -525,6 +525,189 @@
         --c: 6px;
         margin-left: 4px;
       }
+      /* 參考圖的電路走線：左側主幹線接到每個主欄視窗，寬螢幕才顯示 */
+      .wrap {
+        position: relative;
+      }
+      .wrap::before,
+      .wrap::after {
+        content: "";
+        position: absolute;
+        left: calc(max(4vw, 14px) - 30px);
+        pointer-events: none;
+      }
+      .wrap::before {
+        top: calc(clamp(20px, 3vw, 40px) + 46px);
+        bottom: 46px;
+        border-left: 1.5px solid var(--trace);
+      }
+      .wrap::after {
+        bottom: 34px;
+        width: 13px;
+        height: 13px;
+        margin-left: -5.75px;
+        background: var(--trace);
+        clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+      }
+      .tr {
+        position: absolute;
+        left: -30px;
+        top: 46px;
+        width: 30px;
+        border-top: 1.5px solid var(--trace);
+        pointer-events: none;
+      }
+      .tr::before {
+        content: "";
+        position: absolute;
+        left: -5.75px;
+        top: -6.75px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 1.5px solid var(--trace);
+        background: var(--bg);
+        box-sizing: border-box;
+      }
+      .tr::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: -4.75px;
+        border: 4px solid transparent;
+        border-left: 6px solid var(--trace);
+        border-right: 0;
+      }
+      @media (max-width: 1099px) {
+        .wrap::before,
+        .wrap::after,
+        .tr {
+          display: none;
+        }
+      }
+      /* 反白標籤與讀數框（參考圖 LOREM IPSUM／00:09:56:12） */
+      h1::before {
+        display: table;
+        margin-bottom: 8px;
+        padding: 2px 16px 2px 8px;
+        background: var(--line2);
+        color: var(--win);
+        clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+      }
+      .readout {
+        display: inline-flex;
+        align-items: stretch;
+        border: 1.5px solid var(--line2);
+        font: 700 12px/1 "Space Mono", monospace;
+        letter-spacing: 0.06em;
+      }
+      .readout b {
+        padding: 7px 8px;
+        background: var(--line2);
+        color: var(--win);
+      }
+      .readout span {
+        padding: 7px 10px;
+        color: var(--ink);
+      }
+      /* 同步狀態膠囊：4 顆圓點，實心＝已同步、空心＝離線、閃爍＝連線中 */
+      .sync,
+      .bar .theme {
+        white-space: nowrap;
+      }
+      .sync {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 3px 10px 3px 6px;
+        border: 1.5px solid currentColor;
+        border-radius: 99px;
+      }
+      .sync::before {
+        content: "";
+        width: 36px;
+        height: 8px;
+        background: radial-gradient(circle, currentColor 2.6px, transparent 3.1px) 0 0 / 9px 8px repeat-x;
+      }
+      .sync[data-s="off"]::before {
+        background: radial-gradient(circle, transparent 1.7px, currentColor 2.1px, currentColor 3px, transparent 3.4px) 0 0 / 9px 8px repeat-x;
+      }
+      .sync[data-s="wait"]::before {
+        animation: blink 1s steps(2, jump-none) infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0.25;
+        }
+      }
+      /* 來源訊號點：一個來源一顆 */
+      .sig {
+        display: flex;
+        gap: 4px;
+        margin-left: auto;
+      }
+      .sig i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        border: 1.5px solid currentColor;
+      }
+      .sig i.ok {
+        background: currentColor;
+      }
+      .sig i.bad {
+        background: var(--pink);
+        border-color: var(--pink);
+      }
+      /* 處置進度：分段條 */
+      .hud-r {
+        flex: 2 1 460px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .meter {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font: 700 11px/1 "Space Mono", monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .meter .seg {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(16, 1fr);
+        gap: 3px;
+        height: 12px;
+      }
+      .meter .seg i {
+        border: 1px solid var(--line2);
+      }
+      .meter .seg i.on {
+        background: var(--line2);
+      }
+      /* breaking／新 model 卡片的斜紋側條 */
+      .card.u-breaking .body,
+      .card.u-new_model .body {
+        position: relative;
+        padding-left: 34px;
+      }
+      .card.u-breaking .body::before,
+      .card.u-new_model .body::before {
+        content: "";
+        position: absolute;
+        left: 14px;
+        top: 18px;
+        bottom: 20px;
+        width: 8px;
+        border: 1px solid var(--hot);
+        background: repeating-linear-gradient(-45deg, var(--hot) 0 2px, transparent 2px 5px);
+      }
+      .card.u-new_model .body::before {
+        border-color: var(--pink);
+        background: repeating-linear-gradient(-45deg, var(--pink) 0 2px, transparent 2px 5px);
+      }
       @media (max-width: 600px) {
         .tiles {
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -535,10 +718,18 @@
         .bar {
           background-size: 100% 1px, 0 0;
         }
+        .sync {
+          font-size: 0;
+          gap: 0;
+          padding: 4px 6px;
+        }
       }
       @media (prefers-reduced-motion: reduce) {
         button:active {
           transform: none;
+        }
+        .sync[data-s="wait"]::before {
+          animation: none;
         }
       }
     </style>
@@ -546,10 +737,11 @@
   <body>
     <div class="wrap">
       <section class="win" aria-labelledby="t">
+        <i class="tr" aria-hidden="true"></i>
         <div class="bar">
           <span class="dot"></span><span class="dot"></span
           ><span class="mono" style="margin: auto">daily-report</span
-          ><span id="dbstate" class="mono"></span
+          ><span id="dbstate" class="mono sync" data-s="wait"></span
           ><button
             id="theme"
             type="button"
@@ -571,10 +763,13 @@
               >
               <select id="day"></select>
               <button id="next" type="button" aria-label="後一天">›</button>
-              <span id="when" class="muted" style="font-size: 14px"></span>
+              <span class="readout"><b>REPORT</b><span id="when"></span></span>
             </div>
           </div>
-          <div class="tiles" id="tiles"></div>
+          <div class="hud-r">
+            <div class="tiles" id="tiles"></div>
+            <div class="meter" id="meter"></div>
+          </div>
         </div>
         <p class="summary" id="summary">載入中…</p>
       </section>
@@ -593,6 +788,7 @@
             style="display: flex; flex-direction: column; gap: 22px"
           ></div>
           <section class="win" aria-labelledby="ot">
+            <i class="tr" aria-hidden="true"></i>
             <div class="bar">
               <span class="dot"></span><span class="dot"></span>
               <h2 id="ot">觀察（缺一邊證據，不成為建議）</h2>
@@ -605,6 +801,7 @@
             <div class="bar">
               <span class="dot"></span><span class="dot"></span>
               <h2 id="ht">來源健康度</h2>
+              <span class="sig" id="sig" aria-hidden="true"></span>
             </div>
             <ul class="src" id="health"></ul>
             <p
@@ -700,9 +897,7 @@
           $("day").value = day.date;
           $("prev").disabled = idx === 0;
           $("next").disabled = idx === data.days.length - 1;
-          $("when").textContent = day.report_time
-            ? "報告時間 " + day.report_time
-            : "這天沒有報告";
+          $("when").textContent = day.report_time || "這天沒有報告";
           $("summary").textContent = day.has_cards
             ? day.summary || ""
             : "這天沒有 cards.json，只有來源報告。";
@@ -727,6 +922,19 @@
             all: day.cards.length,
           };
           day.cards.forEach((c) => counts[stateOf(c.key)]++);
+          const total = day.cards.length,
+            done = total - counts.pending,
+            on = total ? Math.round((done / total) * 16) : 0;
+          $("meter").innerHTML = `<span>處置</span><span class="seg">${Array.from(
+            { length: 16 },
+            (_, i) => `<i${i < on ? ' class="on"' : ""}></i>`,
+          ).join("")}</span><span>${total ? done + "/" + total : "—"}</span>`;
+          $("sig").innerHTML = day.health
+            .map((h) => {
+              const ok = h.status === "ok" || h.status === "baseline";
+              return `<i class="${ok ? "ok" : h.fail_streak >= 2 ? "bad" : ""}"></i>`;
+            })
+            .join("");
           $("tabs").hidden = !day.cards.length;
           $("tabs").innerHTML = [
             "pending",
@@ -804,7 +1012,9 @@
             "信心 " + c.confidence,
             ...(c.intents || []).map((i) => "intent " + i),
           ];
-          return `<article class="win card"><div class="bar ${esc(
+          return `<article class="win card u-${esc(
+            c.urgency,
+          )}"><i class="tr" aria-hidden="true"></i><div class="bar ${esc(
             c.urgency,
           )}"><span class="dot"></span><span class="dot"></span><span class="mono" style="font-weight:700">${esc(
             LABEL[c.urgency] || c.urgency,
@@ -903,7 +1113,7 @@
           });
           const box = $("pending");
           box.hidden = !older.length;
-          box.innerHTML = `<div class="bar"><span class="dot"></span><span class="dot"></span><h2>之前還有 ${
+          box.innerHTML = `<i class="tr" aria-hidden="true"></i><div class="bar"><span class="dot"></span><span class="dot"></span><h2>之前還有 ${
             older.length
           } 張未處理</h2></div><div class="pend">${older
             .map(
@@ -958,7 +1168,7 @@
               if (prev) disp[k] = prev;
               else delete disp[k];
               render();
-              $("dbstate").textContent = "儲存失敗";
+              setDb("儲存失敗", "off");
             }
           }
         });
@@ -1035,16 +1245,20 @@
               "讀不到 data.json（" + err.message + "）。";
           });
 
-        $("dbstate").textContent = "處置狀態連線中";
+        const setDb = (t, st) => {
+          $("dbstate").textContent = t;
+          $("dbstate").dataset.s = st;
+        };
+        setDb("處置狀態連線中", "wait");
         const timer = setTimeout(() => {
-          $("dbstate").textContent = "處置狀態離線";
+          setDb("處置狀態離線", "off");
         }, 10000);
         (async () => {
           try {
             const ns = await window.claude?.use?.("db");
             if (!ns) {
               clearTimeout(timer);
-              $("dbstate").textContent = "處置狀態離線";
+              setDb("處置狀態離線", "off");
               return;
             }
             db = ns;
@@ -1056,17 +1270,17 @@
                   const v = s.data();
                   if (v && v.key) disp[v.key] = v;
                 });
-                $("dbstate").textContent = "處置狀態已同步";
+                setDb("處置狀態已同步", "on");
                 render();
               },
               () => {
                 clearTimeout(timer);
-                $("dbstate").textContent = "處置狀態讀取失敗";
+                setDb("處置狀態讀取失敗", "off");
               },
             );
           } catch (e) {
             clearTimeout(timer);
-            $("dbstate").textContent = "處置狀態離線";
+            setDb("處置狀態離線", "off");
           }
         })();
       }
