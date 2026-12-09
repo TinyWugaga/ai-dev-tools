@@ -20,7 +20,23 @@
    新 model 一定產出報告卡；排序 breaking → 新 model → recommended → 其他。
    同一份內容另寫 data/reports/<今天>-cards.json，格式見 README「cards.json」。key 對同一個 target 與原因保持不變，跨日才能算出「第 N 天出現」。
 5. 執行 python3 scripts/build_data.py，產生 data/site/data.json；有 warn 行就修 cards.json 再跑一次。
-6. 不修改 ~/.claude、~/.codex、surfaces/ 或任何規範檔；不 commit、不 push、不開 PR。
+6. 發布到 Artifact「AI 更新雷達」（slug f3791783-c600-4dcb-bd51-eeec313bf751）：先用 get_artifact 取得 version 與 read，
+   再用 publish_files 只送一個檔案 {as: "data.json", path: <data/site/data.json 的絕對路徑>}，base_version 用剛取得的 version，
+   read 不是 owner 時把它填進 shared_live，label 填今天日期。不傳 index.html、theme.css，不用 mode replace。
+   遇到 conflict 就重新 get_artifact 再試一次；其他失敗不重試，在最後輸出寫「publish 失敗：<原因>」。
+7. 不修改 ~/.claude、~/.codex、surfaces/ 或任何規範檔；不 commit、不 push、不開 PR。
+```
+
+## S4 publish 驗證（只跑一次）
+
+在排程畫面暫時把 prompt 換成下面這段並按「立即執行」，跑完換回「每日任務」。
+
+```text
+這是權限驗證，不是正式任務。被拒絕就記錄後停止，不要換方法繞過：
+1. 執行 python3 scripts/build_data.py。
+2. 用 get_artifact 讀 slug f3791783-c600-4dcb-bd51-eeec313bf751，記錄 version 與 read。
+3. 用 publish_files 發布 {as: "data.json", path: <data/site/data.json 的絕對路徑>}，slug 同上，base_version 用第 2 步的 version，label 填 s4-check。
+4. 輸出：每一步允許或拒絕、擋下的是哪一層（權限詢問、classifier、client 拒絕檔案、server 錯誤），以及 publish 回傳的 version。
 ```
 
 ## S3b 重驗（只跑一次）
