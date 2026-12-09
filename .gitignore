@@ -2,3 +2,4 @@ __pycache__/
 dashboard/data/state.json
 dashboard/data/items.jsonl
 dashboard/data/reports/
+dashboard/data/site/

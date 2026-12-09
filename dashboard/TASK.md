@@ -18,7 +18,9 @@
 3. 需要時用 python3 scripts/evidence.py [--home] <詞> 取得 檔案:行號 與 intent id。
 4. 依 docs/decisions/ai-update-dashboard-grill.md 的「#4 建議的輸出契約」欄位寫 data/reports/<今天>-cards.md：兩邊證據缺一邊就降為「觀察」；
    新 model 一定產出報告卡；排序 breaking → 新 model → recommended → 其他。
-5. 不修改 ~/.claude、~/.codex、surfaces/ 或任何規範檔；不 commit、不 push、不開 PR。
+   同一份內容另寫 data/reports/<今天>-cards.json，格式見 README「cards.json」。key 對同一個 target 與原因保持不變，跨日才能算出「第 N 天出現」。
+5. 執行 python3 scripts/build_data.py，產生 data/site/data.json；有 warn 行就修 cards.json 再跑一次。
+6. 不修改 ~/.claude、~/.codex、surfaces/ 或任何規範檔；不 commit、不 push、不開 PR。
 ```
 
 ## S3b 重驗（只跑一次）
