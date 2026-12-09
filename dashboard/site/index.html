@@ -12,9 +12,9 @@
    PICTURE 視窗卡堆疊本身；側欄是來源燈號
    COLOUR 粉色桌面、米色視窗、墨色粗框與硬陰影，粉紅只給重點
    TYPE Noto Sans TC 內文與標題，Space Mono 給 id、版本與日期 */
-:root{color-scheme:light;--bg:#f2d5dc;--win:#f7f0de;--ink:#2b2a29;--line:#2b2a29;--line2:#2b2a29;--shadow:#2b2a29;--muted:#5b5550;--sep:#5b5550;--pink:#e79ab8;--onpink:#2b2a29;--pinkink:#9c2f63;--paper:#fff;--hot:#2b2a29;--onhot:#f7f0de;--rec:#fff;--watch:#fff;--code:#2b2a29;--ok:#9fd3b0;--warn:#f0c987;--bad:#c2588a;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232b2a29' stroke-width='2'/%3E%3C/svg%3E")}
-:root[data-radar=dark],:root:not([data-radar])[data-theme=dark]{color-scheme:dark;--bg:#2B2126;--win:#3A2E33;--ink:#F7EFEA;--line:#181215;--line2:#6E5862;--shadow:#181215;--muted:#C7B6BD;--sep:#6E5862;--pink:#C86D88;--onpink:#1F181C;--pinkink:#F0A6BD;--paper:#4A3B42;--hot:#1F181C;--onhot:#F7EFEA;--rec:#4D3F3D;--watch:#35423E;--code:#1F181C;--ok:#7BC49E;--warn:#F28472;--bad:#F28472;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23F7EFEA' stroke-width='2'/%3E%3C/svg%3E")}
-@media(prefers-color-scheme:dark){:root:not([data-radar]):not([data-theme]){color-scheme:dark;--bg:#2B2126;--win:#3A2E33;--ink:#F7EFEA;--line:#181215;--line2:#6E5862;--shadow:#181215;--muted:#C7B6BD;--sep:#6E5862;--pink:#C86D88;--onpink:#1F181C;--pinkink:#F0A6BD;--paper:#4A3B42;--hot:#1F181C;--onhot:#F7EFEA;--rec:#4D3F3D;--watch:#35423E;--code:#1F181C;--ok:#7BC49E;--warn:#F28472;--bad:#F28472;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23F7EFEA' stroke-width='2'/%3E%3C/svg%3E")}}
+:root{color-scheme:light;--bg:#cdc8d4;--win:#f2ecdd;--ink:#2b2a2e;--line:#2b2a2e;--line2:#2b2a2e;--shadow:#2b2a2e;--muted:#58535f;--onbg:#58535f;--sep:#58535f;--pink:#a98fc6;--onpink:#2b2a2e;--pinkink:#6a4890;--paper:#fff;--hot:#2b2a2e;--onhot:#f2ecdd;--rec:#fff;--watch:#fff;--code:#2b2a2e;--ok:#9fd3b0;--warn:#f0c987;--bad:#7d52a8;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232b2a2e' stroke-width='2'/%3E%3C/svg%3E")}
+:root[data-radar=dark],:root:not([data-radar])[data-theme=dark]{color-scheme:dark;--bg:#cfcad5;--win:#2e2d2b;--ink:#f2ecdf;--line:#161514;--line2:#d9d2c3;--shadow:#161514;--muted:#c9c2b4;--onbg:#4a4652;--sep:#5e5b56;--pink:#b8a3d6;--onpink:#2e2d2b;--pinkink:#c9b6e6;--paper:#3a3936;--hot:#1c1b1a;--onhot:#f2ecdf;--rec:#3a3936;--watch:#6f5c8f;--code:#1c1b1a;--ok:#8fcaa6;--warn:#e9c27e;--bad:#c9a6f0;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f2ecdf' stroke-width='2'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root:not([data-radar]):not([data-theme]){color-scheme:dark;--bg:#cfcad5;--win:#2e2d2b;--ink:#f2ecdf;--line:#161514;--line2:#d9d2c3;--shadow:#161514;--muted:#c9c2b4;--onbg:#4a4652;--sep:#5e5b56;--pink:#b8a3d6;--onpink:#2e2d2b;--pinkink:#c9b6e6;--paper:#3a3936;--hot:#1c1b1a;--onhot:#f2ecdf;--rec:#3a3936;--watch:#6f5c8f;--code:#1c1b1a;--ok:#8fcaa6;--warn:#e9c27e;--bad:#c9a6f0;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f2ecdf' stroke-width='2'/%3E%3C/svg%3E")}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans TC','PingFang TC',system-ui,sans-serif;overflow-x:clip}
 code,.mono{font-family:'Space Mono',ui-monospace,monospace}code{overflow-wrap:anywhere;font-size:.9em}
@@ -52,7 +52,7 @@ aside{flex:1 1 290px;display:flex;flex-direction:column;gap:22px}
 .body p{margin:0;font-size:15px}.muted{color:var(--muted)}
 pre{margin:0;padding:10px 12px;border-radius:8px;background:var(--code);color:#f7f0de;font:12px/1.6 'Space Mono',monospace;overflow-x:auto}
 .acts{display:flex;flex-wrap:wrap;gap:10px}.acts .yes{background:var(--pink);color:var(--onpink)}
-.empty{padding:22px;border:2px dashed var(--line2);border-radius:10px;text-align:center}
+.empty{padding:22px;border:2px dashed var(--line);border-radius:10px;text-align:center;background:var(--win)}
 .pend{padding:12px 16px;display:flex;flex-direction:column;gap:6px;font-size:14px}
 .pend button{min-height:36px;padding:0 10px;font-size:13px;box-shadow:none}.pend button:active{transform:none}
 details{border-top:1.5px dashed var(--sep)}details:first-of-type{border-top:0}
@@ -111,7 +111,7 @@ details .body{padding-top:0}
 <div class="bar"><span class="dot"></span><span class="dot"></span><h2 id="wt">資料檢查警告</h2></div>
 <ul class="warn" id="warns"></ul>
 </section>
-<p class="muted" id="gen" style="margin:0;font-size:12px"></p>
+<p id="gen" style="margin:0;font-size:12px;color:var(--onbg)"></p>
 </aside>
 </div>
 </div>
