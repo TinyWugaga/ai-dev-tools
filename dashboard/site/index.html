@@ -65,6 +65,7 @@ details .body{padding-top:0}
 .lamp{width:12px;height:12px;border:2px solid var(--line);border-radius:50%}
 .st-bad{color:var(--pinkink);font-weight:700}
 .warn{padding:10px 16px;font-size:13px}
+.bar .theme{min-height:32px;min-width:44px;padding:0 10px;font-size:12px;box-shadow:none;border-width:1.5px}
 @media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.ev{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){button:active{transform:none}}
 </style>
@@ -72,7 +73,7 @@ details .body{padding-top:0}
 <body>
 <div class="wrap">
 <section class="win" aria-labelledby="t">
-<div class="bar"><span class="dot"></span><span class="dot"></span><span class="mono" style="margin:auto">daily-report</span><span id="dbstate" class="mono"></span></div>
+<div class="bar"><span class="dot"></span><span class="dot"></span><span class="mono" style="margin:auto">daily-report</span><span id="dbstate" class="mono"></span><button id="theme" type="button" class="theme" aria-label="切換深色模式" aria-pressed="false"></button></div>
 <div class="head">
 <div style="flex:1 1 300px">
 <h1 id="t">AI 更新雷達</h1>
@@ -196,6 +197,12 @@ document.addEventListener('click',async e=>{
     }catch(err){if(prev)disp[k]=prev;else delete disp[k];render();$('dbstate').textContent='儲存失敗'}
   }
 });
+const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
+const paintTheme=()=>{const d=isDark();$('theme').textContent=d?'☀ 淺色':'☾ 深色';$('theme').setAttribute('aria-pressed',String(d))};
+try{const t=localStorage.getItem('radar-theme');if(t==='dark'||t==='light')root.dataset.theme=t}catch(e){}
+paintTheme();mq.addEventListener('change',paintTheme);
+$('theme').onclick=()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('radar-theme',t)}catch(e){}paintTheme()};
 $('prev').onclick=()=>{if(idx>0){idx--;render()}};
 $('next').onclick=()=>{if(idx<data.days.length-1){idx++;render()}};
 $('day').onchange=e=>{idx=data.days.findIndex(d=>d.date===e.target.value);render()};
