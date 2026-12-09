@@ -3,52 +3,54 @@
 
 :root {
   color-scheme: light;
-  --bg: #cdc8d4;                               /* 頁面背景（桌面） */
-  --win: #f2ecdd;                              /* 視窗本體 */
-  --ink: #2b2a2e;                              /* 主文字 */
-  --line: #2b2a2e;                             /* 視窗外框 */
-  --line2: #2b2a2e;                            /* 內框：數據卡、按鈕、標籤、證據框 */
-  --shadow: #2b2a2e;                           /* 硬陰影 */
-  --muted: #58535f;                            /* 次要文字 */
-  --onbg: #58535f;                             /* 直接落在背景上的文字 */
-  --sep: #58535f;                              /* 虛線分隔 */
-  --pink: #a98fc6;                             /* 重點色：新 model、標題陰影、採納按鈕 */
-  --onpink: #2b2a2e;                           /* 重點色上的文字 */
-  --pinkink: #6a4890;                          /* 重點色文字（小標題、連結） */
-  --paper: #fff;                               /* 按鈕、標籤、證據框底色 */
-  --hot: #2b2a2e;                              /* breaking 卡與選中篩選的底色 */
-  --onhot: #f2ecdd;                            /* 上一項的文字 */
-  --rec: #fff;                                 /* recommended 數據卡底色 */
-  --watch: #fff;                               /* 觀察數據卡底色 */
-  --code: #2b2a2e;                             /* diff 區塊底色 */
-  --ok: #9fd3b0;                               /* 來源燈號：正常 */
-  --warn: #f0c987;                             /* 來源燈號：失敗 1 天 */
-  --bad: #7d52a8;                              /* 來源燈號：連續失敗 ≥2 天 */
+  --bg: #e6e1e1; /* 頁面背景（桌面） */
+  --bar-bg: #3e53a3; /* 區塊工具列背景 */
+  --win: #f8f8ff; /* 視窗本體 */
+  --ink: #a7afbd; /* 主文字 */
+  --line: #2b2a2e; /* 視窗外框 */
+  --line2: #2b2a2e; /* 內框：數據卡、按鈕、標籤、證據框 */
+  --shadow: #2b2a2e; /* 硬陰影 */
+  --muted: #58535f; /* 次要文字 */
+  --onbg: #58535f; /* 直接落在背景上的文字 */
+  --sep: #58535f; /* 虛線分隔 */
+  --pink: #cb2649; /* 重點色：新 model、標題陰影、採納按鈕 */
+  --onpink: #ffffff; /* 重點色上的文字 */
+  --pinkink: #6a4890; /* 重點色文字（小標題、連結） */
+  --paper: #fff; /* 按鈕、標籤、證據框底色 */
+  --hot: #2b2a2e; /* breaking 卡與選中篩選的底色 */
+  --onhot: #f2ecdd; /* 上一項的文字 */
+  --rec: #fff; /* recommended 數據卡底色 */
+  --watch: #bde9ff; /* 觀察數據卡底色 */
+  --code: #2b2a2e; /* diff 區塊底色 */
+  --ok: #9fd3b0; /* 來源燈號：正常 */
+  --warn: #f0c987; /* 來源燈號：失敗 1 天 */
+  --bad: #7d52a8; /* 來源燈號：連續失敗 ≥2 天 */
   --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232b2a2e' stroke-width='2'/%3E%3C/svg%3E"); /* 日期選單箭頭（改 stroke 的 %23 後六碼） */
 }
 
-:root[data-radar=dark] {
+:root[data-radar="dark"] {
   color-scheme: dark;
-  --bg: #cfcad5;                               /* 頁面背景（桌面） */
-  --win: #2e2d2b;                              /* 視窗本體 */
-  --ink: #f2ecdf;                              /* 主文字 */
-  --line: #161514;                             /* 視窗外框 */
-  --line2: #d9d2c3;                            /* 內框：數據卡、按鈕、標籤、證據框 */
-  --shadow: #161514;                           /* 硬陰影 */
-  --muted: #c9c2b4;                            /* 次要文字 */
-  --onbg: #4a4652;                             /* 直接落在背景上的文字 */
-  --sep: #5e5b56;                              /* 虛線分隔 */
-  --pink: #b8a3d6;                             /* 重點色：新 model、標題陰影、採納按鈕 */
-  --onpink: #2e2d2b;                           /* 重點色上的文字 */
-  --pinkink: #c9b6e6;                          /* 重點色文字（小標題、連結） */
-  --paper: #3a3936;                            /* 按鈕、標籤、證據框底色 */
-  --hot: #1c1b1a;                              /* breaking 卡與選中篩選的底色 */
-  --onhot: #f2ecdf;                            /* 上一項的文字 */
-  --rec: #3a3936;                              /* recommended 數據卡底色 */
-  --watch: #6f5c8f;                            /* 觀察數據卡底色 */
-  --code: #1c1b1a;                             /* diff 區塊底色 */
-  --ok: #8fcaa6;                               /* 來源燈號：正常 */
-  --warn: #e9c27e;                             /* 來源燈號：失敗 1 天 */
-  --bad: #c9a6f0;                              /* 來源燈號：連續失敗 ≥2 天 */
+  --bg: #3a3b42; /* 頁面背景（桌面） */
+  --bar-bg: #3b497e; /* 區塊工具列背景 */
+  --win: #292824; /* 視窗本體 */
+  --ink: #f2ecdf; /* 主文字 */
+  --line: #161514; /* 視窗外框 */
+  --line2: #d9d2c3; /* 內框：數據卡、按鈕、標籤、證據框 */
+  --shadow: #161514; /* 硬陰影 */
+  --muted: #c9c2b4; /* 次要文字 */
+  --onbg: #4a4652; /* 直接落在背景上的文字 */
+  --sep: #5e5b56; /* 虛線分隔 */
+  --pink: #932b41; /* 重點色：新 model、標題陰影、採納按鈕 */
+  --onpink: #e9b3b3; /* 重點色上的文字 */
+  --pinkink: #f2ecdf; /* 重點色文字（小標題、連結） */
+  --paper: #3a3936; /* 按鈕、標籤、證據框底色 */
+  --hot: #1c1b1a; /* breaking 卡與選中篩選的底色 */
+  --onhot: #f2ecdf; /* 上一項的文字 */
+  --rec: #3a3936; /* recommended 數據卡底色 */
+  --watch: #2e4291; /* 觀察數據卡底色 */
+  --code: #1c1b1a; /* diff 區塊底色 */
+  --ok: #8fcaa6; /* 來源燈號：正常 */
+  --warn: #e9c27e; /* 來源燈號：失敗 1 天 */
+  --bad: #c9a6f0; /* 來源燈號：連續失敗 ≥2 天 */
   --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f2ecdf' stroke-width='2'/%3E%3C/svg%3E"); /* 日期選單箭頭（改 stroke 的 %23 後六碼） */
 }
