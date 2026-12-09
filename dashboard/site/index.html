@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 更新雷達</title>
+<meta name="claude:search" content="每日 AI 工具鏈更新的建議卡 dashboard。依日期瀏覽來源健康度、建議卡與觀察，對每張建議卡標記採納、忽略或延後。粉色底、米色復古視窗卡片、深色粗框與硬陰影。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* VOICE 工作用的每日簡報：先講今天有沒有要處理的事，再給證據
+   IDEA 復古桌面：每張建議卡是一個視窗，標題列顏色代表急迫度
+   PICTURE 視窗卡堆疊本身；側欄是來源燈號
+   COLOUR 粉色桌面、米色視窗、墨色粗框與硬陰影，粉紅只給重點
+   TYPE Noto Sans TC 內文與標題，Space Mono 給 id、版本與日期 */
+:root{color-scheme:light dark;--bg:light-dark(#f2d5dc,#2a1c23);--win:light-dark(#f7f0de,#362a2f);--ink:light-dark(#2b2a29,#f4ead8);--line:light-dark(#2b2a29,#e8d9c4);--muted:light-dark(#5b5550,#c9b9a8);--pink:light-dark(#e79ab8,#b8577f);--pinkink:light-dark(#9c2f63,#f3a6c6);--paper:light-dark(#fff,#2a2024);--ok:light-dark(#9fd3b0,#4f8f66);--warn:light-dark(#f0c987,#b48a3d);--bad:light-dark(#c2588a,#e07aa8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans TC','PingFang TC',system-ui,sans-serif;overflow-x:clip}
+code,.mono{font-family:'Space Mono',ui-monospace,monospace}code{overflow-wrap:anywhere;font-size:.9em}
+a{color:var(--pinkink)}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:8px;background:var(--paper);font-weight:700;box-shadow:3px 3px 0 var(--line)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--pinkink);outline-offset:2px}
+button[disabled]{opacity:.5;cursor:not-allowed}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,14px) 64px;display:flex;flex-direction:column;gap:26px}
+.win{background:var(--win);border:2px solid var(--line);border-radius:10px;box-shadow:6px 6px 0 var(--line)}
+.bar{display:flex;align-items:center;gap:10px;padding:7px 14px;border-bottom:2px solid var(--line);border-radius:8px 8px 0 0;font-size:13px}
+.dot{width:12px;height:12px;border:2px solid currentColor;border-radius:50%;flex:none}
+.bar h2,.bar h3{margin:0;font-size:14px}
+.head{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center;padding:20px 22px}
+h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1;text-shadow:3px 3px 0 var(--pink)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+select{font:inherit;font-family:'Space Mono',monospace;font-weight:700;font-size:16px;min-height:44px;padding:0 10px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.tiles{flex:2 1 460px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{border:2px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--paper)}
+.tile b{display:block;font-size:13px}.tile span{font:700 30px/1.15 'Space Mono',monospace}
+.tile.hot{background:var(--ink);color:var(--win)}.tile.nm{background:var(--pink);color:#2b2a29}
+.summary{margin:0;padding:0 22px 18px;font-size:15px}
+.cols{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}
+main{flex:999 1 560px;display:flex;flex-direction:column;gap:22px}
+aside{flex:1 1 290px;display:flex;flex-direction:column;gap:22px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px}
+.tabs button{border-radius:999px}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--win)}
+.card .bar.breaking{background:var(--ink);color:var(--win)}.card .bar.new_model{background:var(--pink);color:#2b2a29}
+.body{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}.top h3{margin:0;font-size:18px;line-height:1.45;flex:1 1 320px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}.chip{white-space:nowrap;border:1.5px solid var(--line);border-radius:999px;padding:1px 10px;background:var(--paper)}
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.box{border:2px solid var(--line);border-radius:8px;background:var(--paper);padding:9px 12px;font-size:14px}
+.box b{display:block;font-size:12px;color:var(--pinkink)}
+.body p{margin:0;font-size:15px}.muted{color:var(--muted)}
+pre{margin:0;padding:10px 12px;border-radius:8px;background:#2b2a29;color:#f7f0de;font:12px/1.6 'Space Mono',monospace;overflow-x:auto}
+.acts{display:flex;flex-wrap:wrap;gap:10px}.acts .yes{background:var(--pink);color:#2b2a29}
+.empty{padding:22px;border:2px dashed var(--line);border-radius:10px;text-align:center}
+.pend{padding:12px 16px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.pend button{min-height:36px;padding:0 10px;font-size:13px;box-shadow:2px 2px 0 var(--line)}
+details{border-top:1.5px dashed var(--muted)}details:first-of-type{border-top:0}
+summary{cursor:pointer;padding:10px 16px;font-weight:700;font-size:15px;list-style-position:outside;margin-left:18px}
+details .body{padding-top:0}
+.src{list-style:none;margin:0;padding:6px 14px 10px}
+.src li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--muted);font-size:13px}
+.src li:last-child{border-bottom:0}.src .note{grid-column:2/4;color:var(--muted);font-size:12px}
+.lamp{width:12px;height:12px;border:2px solid var(--line);border-radius:50%}
+.st-bad{color:var(--pinkink);font-weight:700}
+.warn{padding:10px 16px;font-size:13px}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.ev{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="win" aria-labelledby="t">
+<div class="bar"><span class="dot"></span><span class="dot"></span><span class="mono" style="margin:auto">daily-report</span><span id="dbstate" class="mono"></span></div>
+<div class="head">
+<div style="flex:1 1 300px">
+<h1 id="t">AI 更新雷達</h1>
+<div class="nav">
+<button id="prev" type="button" aria-label="前一天">‹</button>
+<label class="mono" for="day" style="position:absolute;left:-9999px">日期</label>
+<select id="day"></select>
+<button id="next" type="button" aria-label="後一天">›</button>
+<span id="when" class="muted" style="font-size:14px"></span>
+</div>
+</div>
+<div class="tiles" id="tiles"></div>
+</div>
+<p class="summary" id="summary">載入中…</p>
+</section>
+
+<div class="cols">
+<main>
+<div class="win" id="pending" hidden></div>
+<div class="tabs" id="tabs" role="group" aria-label="依處置狀態篩選"></div>
+<div id="cards" style="display:flex;flex-direction:column;gap:22px"></div>
+<section class="win" aria-labelledby="ot">
+<div class="bar"><span class="dot"></span><span class="dot"></span><h2 id="ot">觀察（缺一邊證據，不成為建議）</h2></div>
+<div id="obs"></div>
+</section>
+</main>
+<aside>
+<section class="win" aria-labelledby="ht">
+<div class="bar"><span class="dot"></span><span class="dot"></span><h2 id="ht">來源健康度</h2></div>
+<ul class="src" id="health"></ul>
+<p class="muted" style="margin:0;padding:0 14px 12px;font-size:12px">連續失敗 2 天以上標粉紅，該開修正。</p>
+</section>
+<section class="win" id="warnbox" hidden aria-labelledby="wt">
+<div class="bar"><span class="dot"></span><span class="dot"></span><h2 id="wt">資料檢查警告</h2></div>
+<ul class="warn" id="warns"></ul>
+</section>
+<p class="muted" id="gen" style="margin:0;font-size:12px"></p>
+</aside>
+</div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LABEL={breaking:'breaking',new_model:'新 model',recommended:'recommended',fyi:'fyi'};
+const STATE={pending:'未處理',adopted:'已採納',ignored:'已忽略',snoozed:'延後'};
+const local=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const plus=(iso,n)=>{const [y,m,d]=iso.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+let data={days:[],warnings:[]},idx=0,filter='pending',disp={},db=null;
+const open=new Set();
+
+const stateOf=k=>{const d=disp[k];if(!d)return 'pending';if(d.state==='snoozed'&&d.until<=local())return 'pending';return d.state};
+
+function render(){
+  const day=data.days[idx];
+  if(!day){$('summary').textContent='還沒有資料：先執行 scripts/build_data.py。';return}
+  $('day').value=day.date;$('prev').disabled=idx===0;$('next').disabled=idx===data.days.length-1;
+  $('when').textContent=day.report_time?'報告時間 '+day.report_time:'這天沒有報告';
+  $('summary').textContent=day.has_cards?(day.summary||''):'這天沒有 cards.json，只有來源報告。';
+  const n=u=>day.cards.filter(c=>c.urgency===u).length;
+  $('tiles').innerHTML=[['breaking',n('breaking'),'hot'],['新 model',n('new_model'),'nm'],['recommended',n('recommended'),''],['觀察',day.observations.length,'']]
+    .map(([l,v,c])=>`<div class="tile ${c}"><b>${l}</b><span>${v}</span></div>`).join('');
+  renderPending(day);
+  const counts={pending:0,adopted:0,ignored:0,snoozed:0,all:day.cards.length};
+  day.cards.forEach(c=>counts[stateOf(c.key)]++);
+  $('tabs').hidden=!day.cards.length;
+  $('tabs').innerHTML=['pending','adopted','ignored','snoozed','all'].map(k=>`<button type="button" data-f="${k}" aria-pressed="${filter===k}">${k==='all'?'全部':STATE[k]} <span class="mono">${counts[k]}</span></button>`).join('');
+  const shown=day.cards.filter(c=>filter==='all'||stateOf(c.key)===filter);
+  $('cards').innerHTML=shown.length?shown.map(card).join(''):`<p class="empty">${day.cards.length?'這個狀態沒有建議卡。':'今天沒有建議卡。'}</p>`;
+  $('obs').innerHTML=day.observations.length?day.observations.map(obs).join(''):'<p class="muted" style="margin:0;padding:12px 16px">沒有觀察項目。</p>';
+  const notes={};(day.notes||[]).forEach(x=>{(notes[x.source||'']??=[]).push(x.text)});
+  $('health').innerHTML=day.health.map(h=>{
+    const bad=h.fail_streak>=2,ok=h.status==='ok'||h.status==='baseline';
+    const lamp=ok?'var(--ok)':bad?'var(--bad)':'var(--warn)';
+    const st=ok?h.status+(h.new?' · 新 '+h.new:''):h.status+' · 連 '+h.fail_streak+' 天';
+    return `<li><span class="lamp" style="background:${lamp}"></span><span class="mono">${esc(h.source)}</span><span class="${bad?'st-bad':''}">${esc(st)}</span>${(notes[h.source]||[]).map(t=>`<span class="note">${esc(t)}</span>`).join('')}</li>`}).join('')
+    +(notes['']||[]).map(t=>`<li><span></span><span class="note" style="grid-column:2/4">${esc(t)}</span></li>`).join('');
+}
+
+function card(c){
+  const st=stateOf(c.key),isOpen=open.has(c.key)||(!open.has('!'+c.key)&&c.urgency==='breaking');
+  const d=disp[c.key];
+  const stLabel=st==='snoozed'?'延後到 '+d.until:STATE[st];
+  const chips=[c.kind,'第 '+c.day_n+' 天出現','信心 '+c.confidence,...(c.intents||[]).map(i=>'intent '+i)];
+  return `<article class="win card"><div class="bar ${esc(c.urgency)}"><span class="dot"></span><span class="dot"></span><span class="mono" style="font-weight:700">${esc(LABEL[c.urgency]||c.urgency)}</span><span style="margin-left:auto">${esc(stLabel)}</span></div>
+  <div class="body"><div class="top"><h3>${esc(c.title)}</h3><button type="button" data-t="${esc(c.key)}" aria-expanded="${isOpen}">${isOpen?'收合':'展開'}</button></div>
+  <div class="chips">${chips.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>
+  ${isOpen?`<div class="ev"><div class="box"><b>來源證據</b>${esc(c.evidence_source)}<div class="mono muted" style="font-size:11px;margin-top:4px">${(c.source_ids||[]).map(esc).join(' · ')}</div></div><div class="box"><b>目前設定</b>${esc(c.evidence_current)}</div></div>
+  <p><b>理由：</b>${esc(c.reasoning)}</p>
+  ${c.suggested_change?`<pre>${esc(c.suggested_change)}</pre>`:''}
+  ${c.checklist&&c.checklist.length?`<ul style="margin:0;padding-left:20px;font-size:14px">${c.checklist.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  <p class="muted" style="font-size:14px"><b>可能判錯的情況：</b>${esc(c.would_be_wrong_if)}</p>
+  <div class="acts">${st==='pending'?`<button type="button" class="yes" data-a="adopted" data-k="${esc(c.key)}" ${db?'':'disabled'}>採納</button><button type="button" data-a="ignored" data-k="${esc(c.key)}" ${db?'':'disabled'}>忽略</button><button type="button" data-a="snoozed" data-k="${esc(c.key)}" ${db?'':'disabled'}>延後 7 天</button>`:`<button type="button" data-a="pending" data-k="${esc(c.key)}" ${db?'':'disabled'}>改回未處理</button>`}</div>`:''}
+  </div></article>`;
+}
+
+function obs(o){
+  return `<details><summary>${esc(o.title)} <span class="chip mono" style="font-weight:400">第 ${o.day_n} 天</span></summary><div class="body">
+  <div class="ev"><div class="box"><b>來源證據</b>${esc(o.evidence_source)}<div class="mono muted" style="font-size:11px;margin-top:4px">${(o.source_ids||[]).map(esc).join(' · ')}</div></div><div class="box"><b>目前設定</b>${esc(o.evidence_current)}</div></div>
+  <p>${esc(o.reasoning)}</p>${o.would_be_wrong_if?`<p class="muted" style="font-size:14px"><b>可能判錯的情況：</b>${esc(o.would_be_wrong_if)}</p>`:''}</div></details>`;
+}
+
+function renderPending(day){
+  const older=[];
+  data.days.forEach((d,i)=>{if(d.date<day.date)d.cards.forEach(c=>{if(stateOf(c.key)==='pending'&&!day.cards.some(x=>x.key===c.key)&&!older.some(x=>x.c.key===c.key))older.push({c,i,date:d.date})})});
+  const box=$('pending');box.hidden=!older.length;
+  box.innerHTML=`<div class="bar"><span class="dot"></span><span class="dot"></span><h2>之前還有 ${older.length} 張未處理</h2></div><div class="pend">${older.map(o=>`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" data-go="${o.i}" class="mono">${o.date}</button><span>${esc(o.c.title)}</span></div>`).join('')}</div>`;
+}
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.f){filter=b.dataset.f;render()}
+  else if(b.dataset.t){const k=b.dataset.t,was=b.getAttribute('aria-expanded')==='true';open.delete(k);open.delete('!'+k);open.add(was?'!'+k:k);render()}
+  else if(b.dataset.go){idx=Number(b.dataset.go);render()}
+  else if(b.dataset.a&&db){
+    const k=b.dataset.k,a=b.dataset.a,ref=db.doc('dispositions/'+k.replace(/[^a-z0-9_-]/gi,'_'));
+    const prev=disp[k];
+    try{
+      if(a==='pending'){delete disp[k];render();await ref.delete()}
+      else{const v={key:k,state:a,at:new Date().toISOString(),until:a==='snoozed'?plus(local(),7):null};disp[k]=v;render();await ref.set(v)}
+    }catch(err){if(prev)disp[k]=prev;else delete disp[k];render();$('dbstate').textContent='儲存失敗'}
+  }
+});
+$('prev').onclick=()=>{if(idx>0){idx--;render()}};
+$('next').onclick=()=>{if(idx<data.days.length-1){idx++;render()}};
+$('day').onchange=e=>{idx=data.days.findIndex(d=>d.date===e.target.value);render()};
+
+fetch('./data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+  data=d;idx=Math.max(0,d.days.length-1);
+  $('day').innerHTML=d.days.map(x=>`<option value="${esc(x.date)}">${esc(x.date)}</option>`).join('');
+  $('gen').textContent='資料產生於 '+d.generated_at;
+  if(d.warnings&&d.warnings.length){$('warnbox').hidden=false;$('warns').innerHTML=d.warnings.map(w=>`<li>${esc(w)}</li>`).join('')}
+  render();
+}).catch(err=>{$('summary').textContent='讀不到 data.json（'+err.message+'）。'});
+
+$('dbstate').textContent='處置狀態連線中';
+const timer=setTimeout(()=>{$('dbstate').textContent='處置狀態離線'},10000);
+(async()=>{
+  try{
+    const ns=await window.claude?.use?.('db');
+    if(!ns){clearTimeout(timer);$('dbstate').textContent='處置狀態離線';return}
+    db=ns;
+    db.collection('dispositions').onSnapshot(snap=>{
+      clearTimeout(timer);disp={};
+      snap.docs.forEach(s=>{const v=s.data();if(v&&v.key)disp[v.key]=v});
+      $('dbstate').textContent='處置狀態已同步';render();
+    },()=>{clearTimeout(timer);$('dbstate').textContent='處置狀態讀取失敗'});
+  }catch(e){clearTimeout(timer);$('dbstate').textContent='處置狀態離線'}
+})();
+}
+</script>
+</body>
+</html>
