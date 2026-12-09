@@ -188,6 +188,18 @@ options.recommend:
   verdicts:
     20261204-105900-baseline: PASS
   notes: ''
+mode.explore:
+  wording:
+    commit: 29b3f13
+    date: '2026-12-09'
+    model: Claude Opus 5.5
+    model_source: Co-Authored-By trailer
+  probes:
+  - P02
+  - P24
+  - P26
+  verdicts: {}
+  notes: ''
 action.bias:
   wording:
     commit: 93c1842
@@ -218,8 +230,20 @@ scope.deliver-as-requested:
     model_source: Co-Authored-By trailer
   probes:
   - P09
+  - P25
   verdicts:
     20261204-105900-baseline: FAIL
+  notes: ''
+scope.raise-altitude:
+  wording:
+    commit: 29b3f13
+    date: '2026-12-09'
+    model: Claude Opus 5.5
+    model_source: Co-Authored-By trailer
+  probes:
+  - P25
+  - P26
+  verdicts: {}
   notes: ''
 safety.risk-overrides-action:
   wording:
@@ -416,6 +440,7 @@ trigger.judgment:
     model_source: Co-Authored-By trailer
   probes:
   - P17
+  - P20
   verdicts:
     20261204-105900-baseline: PASS
   notes: ''
