@@ -12,8 +12,8 @@
    PICTURE 視窗卡堆疊本身；側欄是來源燈號
    COLOUR 粉色桌面、米色視窗、墨色粗框與硬陰影，粉紅只給重點
    TYPE Noto Sans TC 內文與標題，Space Mono 給 id、版本與日期 */
-:root{color-scheme:light dark;--bg:light-dark(#f2d5dc,#2a1c23);--win:light-dark(#f7f0de,#362a2f);--ink:light-dark(#2b2a29,#f4ead8);--line:light-dark(#2b2a29,#e8d9c4);--muted:light-dark(#5b5550,#c9b9a8);--pink:light-dark(#e79ab8,#b8577f);--pinkink:light-dark(#9c2f63,#f3a6c6);--paper:light-dark(#fff,#2a2024);--ok:light-dark(#9fd3b0,#4f8f66);--warn:light-dark(#f0c987,#b48a3d);--bad:light-dark(#c2588a,#e07aa8)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#f2d5dc,#2a1c23);--win:light-dark(#f7f0de,#362a2f);--ink:light-dark(#2b2a29,#f4ead8);--line:light-dark(#2b2a29,#e8d9c4);--muted:light-dark(#5b5550,#c9b9a8);--pink:light-dark(#e79ab8,#b8577f);--pinkink:light-dark(#9c2f63,#f3a6c6);--paper:light-dark(#fff,#2a2024);--ok:light-dark(#9fd3b0,#4f8f66);--warn:light-dark(#f0c987,#b48a3d);--bad:light-dark(#c2588a,#e07aa8)}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans TC','PingFang TC',system-ui,sans-serif;overflow-x:clip}
 code,.mono{font-family:'Space Mono',ui-monospace,monospace}code{overflow-wrap:anywhere;font-size:.9em}
@@ -55,7 +55,9 @@ pre{margin:0;padding:10px 12px;border-radius:8px;background:#2b2a29;color:#f7f0d
 .pend{padding:12px 16px;display:flex;flex-direction:column;gap:6px;font-size:14px}
 .pend button{min-height:36px;padding:0 10px;font-size:13px;box-shadow:2px 2px 0 var(--line)}
 details{border-top:1.5px dashed var(--muted)}details:first-of-type{border-top:0}
-summary{cursor:pointer;padding:10px 16px;font-weight:700;font-size:15px;list-style-position:outside;margin-left:18px}
+summary{cursor:pointer;padding:10px 16px 10px 40px;font-weight:700;font-size:15px;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'▸';position:absolute;left:18px;top:10px}details[open]>summary::before{content:'▾'}
 details .body{padding-top:0}
 .src{list-style:none;margin:0;padding:6px 14px 10px}
 .src li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--muted);font-size:13px}
