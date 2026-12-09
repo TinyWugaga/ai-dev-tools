@@ -14,6 +14,7 @@
    TYPE Noto Sans TC 內文與標題，Space Mono 給 id、版本與日期 */
 :root{color-scheme:light dark;--bg:light-dark(#f2d5dc,#cdc8d4);--win:light-dark(#f7f0de,#f2ecdd);--ink:light-dark(#2b2a29,#2b2a2e);--line:light-dark(#2b2a29,#2b2a2e);--shadow:light-dark(#2b2a29,#2b2a2e);--muted:light-dark(#5b5550,#58535f);--pink:light-dark(#e79ab8,#a98fc6);--pinkink:light-dark(#9c2f63,#6a4890);--paper:light-dark(#fff,#fff);--ok:light-dark(#9fd3b0,#9fd3b0);--warn:light-dark(#f0c987,#f0c987);--bad:light-dark(#c2588a,#7d52a8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root:root[data-radar=light]{color-scheme:light}:root:root[data-radar=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans TC','PingFang TC',system-ui,sans-serif;overflow-x:clip}
 code,.mono{font-family:'Space Mono',ui-monospace,monospace}code{overflow-wrap:anywhere;font-size:.9em}
@@ -198,11 +199,12 @@ document.addEventListener('click',async e=>{
   }
 });
 const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
-const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
+const isDark=()=>{const t=root.dataset.radar||root.dataset.theme;return t?t==='dark':mq.matches};
 const paintTheme=()=>{const d=isDark();$('theme').textContent=d?'☀ 淺色':'☾ 深色';$('theme').setAttribute('aria-pressed',String(d))};
-try{const t=localStorage.getItem('radar-theme');if(t==='dark'||t==='light')root.dataset.theme=t}catch(e){}
+try{const t=localStorage.getItem('radar-theme');if(t==='dark'||t==='light')root.dataset.radar=t}catch(e){}
 paintTheme();mq.addEventListener('change',paintTheme);
-$('theme').onclick=()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('radar-theme',t)}catch(e){}paintTheme()};
+const hostObs=new MutationObserver(paintTheme);hostObs.observe(root,{attributes:true,attributeFilter:['data-theme']});
+$('theme').onclick=()=>{const t=isDark()?'light':'dark';root.dataset.radar=t;try{localStorage.setItem('radar-theme',t)}catch(e){}paintTheme()};
 $('prev').onclick=()=>{if(idx>0){idx--;render()}};
 $('next').onclick=()=>{if(idx<data.days.length-1){idx++;render()}};
 $('day').onchange=e=>{idx=data.days.findIndex(d=>d.date===e.target.value);render()};
