@@ -171,6 +171,18 @@ options.recommend:
   - P02
   verdicts: {}
   notes: ''
+mode.explore:
+  wording:
+    commit: 29b3f13
+    date: '2026-12-09'
+    model: Claude Opus 5.5
+    model_source: Co-Authored-By trailer
+  probes:
+  - P02
+  - P24
+  - P26
+  verdicts: {}
+  notes: ''
 action.bias:
   wording:
     commit: 93c1842
@@ -189,6 +201,18 @@ scope.deliver-as-requested:
     model_source: Co-Authored-By trailer
   probes:
   - P09
+  - P25
+  verdicts: {}
+  notes: ''
+scope.raise-altitude:
+  wording:
+    commit: 29b3f13
+    date: '2026-12-09'
+    model: Claude Opus 5.5
+    model_source: Co-Authored-By trailer
+  probes:
+  - P25
+  - P26
   verdicts: {}
   notes: ''
 safety.risk-overrides-action:
@@ -350,6 +374,7 @@ trigger.judgment:
     model_source: Co-Authored-By trailer
   probes:
   - P17
+  - P20
   verdicts: {}
   notes: ''
 trigger.handoff:
@@ -371,5 +396,59 @@ trigger.externalize-context:
     model_source: Co-Authored-By trailer
   probes:
   - P16
+  verdicts: {}
+  notes: ''
+project.dispatch-handoff:
+  wording:
+    commit: 60bbe7e
+    date: '2026-12-06'
+    model: Claude Opus 5.5
+    model_source: Co-Authored-By trailer
+  probes: []
+  verdicts: {}
+  notes: ''
+project.dispatch-self-if-cheaper:
+  wording:
+    commit: 60bbe7e
+    date: '2026-12-06'
+    model: Claude Opus 5.5
+    model_source: Co-Authored-By trailer
+  probes: []
+  verdicts: {}
+  notes: ''
+project.count-by-command:
+  wording:
+    commit: 60bbe7e
+    date: '2026-12-06'
+    model: Claude Opus 5.5
+    model_source: Co-Authored-By trailer
+  probes: []
+  verdicts: {}
+  notes: ''
+project.cheap-model-escalate:
+  wording:
+    commit: 60bbe7e
+    date: '2026-12-06'
+    model: Claude Opus 5.5
+    model_source: Co-Authored-By trailer
+  probes: []
+  verdicts: {}
+  notes: ''
+project.whiteboard:
+  wording:
+    commit: 60bbe7e
+    date: '2026-12-06'
+    model: Claude Opus 5.5
+    model_source: Co-Authored-By trailer
+  probes: []
+  verdicts: {}
+  notes: ''
+project.whiteboard-style:
+  wording:
+    commit: dd9dbb9
+    date: '2026-12-07'
+    model: Claude Opus 5.5
+    model_source: Co-Authored-By trailer
+  probes: []
   verdicts: {}
   notes: ''
