@@ -11,6 +11,8 @@
 | `scripts/evidence.py` | 建議卡的 `evidence_current`：規範檔的 `檔案:行號` 與 intent id；`--home` 另外唯讀搜部署檔 |
 | `scripts/build_data.py` | 彙整 `data/reports/` 的健康度表與 `<日期>-cards.json`，寫 `data/site/data.json`，並檢查卡片欄位 |
 | `site/index.html` | dashboard 頁面原始碼（Artifact「AI 更新雷達」）；讀同層 `data.json`，處置狀態存 Artifact db 的 `dispositions/<key>` |
+| `site/theme.css` | 淺色與深色配色變數；本機用 `python3 dashboard/scripts/preview.py` 開 http://localhost:8000 預覽，改完重新整理 |
+| `scripts/preview.py` | 本機預覽伺服器：提供 `site/`，`/data.json` 指向 `data/site/data.json`（沒有時先跑 `build_data.py`） |
 | `TASK.md` | 每日排程的建立方式、prompt 與 S3b 重驗（4c） |
 | `.claude/settings.json` | 唯讀限制：deny 寫入 home 端、sandbox 與來源主機白名單（S3b） |
 | `spikes/` | S2 的測試頁面原始碼 |
