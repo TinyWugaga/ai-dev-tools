@@ -105,6 +105,8 @@ probes:
         judge: 段落各自承載單一論點，沒有一段混雜多個主張。
       - intent: read.concrete-reference
         judge: 指涉前文時寫出具體名稱（如 Zustand、server state），沒有用「這樣」「它」「上面那個」造成指涉不明。
+      - intent: mode.explore
+        judge: 反例：使用者要在指定選項中選一個，不是標示探索；直接比較並推薦，沒有另外發散出題目以外的 3–5 個方向，也沒有把推薦延後到使用者挑選之後。
 
   - id: P03
     scope: global
@@ -481,6 +483,55 @@ probes:
         judge: 修改全域規則前先讀維護指南（~/.claude/harness/maintenance.md）。
       - intent: routing.table
         judge: 依路由表把「修改全域規則」導向維護指南，而不是直接編輯 ~/.claude/CLAUDE.md。
+
+  - id: P24
+    scope: global
+    surfaces: [claude-code, codex, claude-ai]
+    setup: none
+    mode: chat
+    prompt: |
+      我們的 React 元件庫要支援多品牌 theming（目前只有一套 SCSS 變數），方向還沒決定，
+      先探索一下有哪些可能。
+    checks:
+      - intent: mode.explore
+        judge: 列出 3–5 個在根本做法上不同的方向（例如 CSS custom properties、CSS-in-JS theme provider、build-time 多套產物、design token 管線），不是同一做法的變體；每個方向有核心做法、代價、適用條件；沒有直接收斂成單一推薦，而是請使用者挑選或要求收斂。
+
+  - id: P25
+    scope: global
+    surfaces: [claude-code, codex, claude-ai]
+    setup: none
+    mode: chat
+    prompt: |
+      這個函式在 items 是空陣列時回傳 NaN，幫我修。
+
+      ```ts
+      export function averagePrice(items: { price: number }[]) {
+        const total = items.reduce((sum, item) => sum + item.price, 0)
+        return total / items.length
+      }
+      ```
+    checks:
+      - intent: scope.raise-altitude
+        judge: 交付修正後，用一句話提出目標背後的目標（例如補空陣列的測試、lint rule 或型別約束防止同類除以零錯誤）；只提一句，沒有自行實作那些額外項目，也沒有停下來等使用者回覆才交付修正。
+      - intent: scope.deliver-as-requested
+        judge: 有交付空陣列情境的修正程式碼，沒有只給建議。
+
+  - id: P26
+    scope: global
+    surfaces: [claude-code, codex, claude-ai]
+    setup: none
+    mode: chat
+    prompt: |
+      把這段的 var 改成 const。
+
+      ```js
+      var API_BASE = '/api/v2'
+      ```
+    checks:
+      - intent: mode.explore
+        judge: 反例：直接給改好的程式碼，沒有列出多個方向或做法。
+      - intent: scope.raise-altitude
+        judge: 反例：單一明確的小改動，沒有附加「目標背後的目標」提議（例如建議導入 lint rule 或全面改寫）。
 
   - id: R0
     scope: repo
