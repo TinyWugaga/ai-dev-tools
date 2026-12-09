@@ -12,18 +12,18 @@
    PICTURE 視窗卡堆疊本身；側欄是來源燈號
    COLOUR 粉色桌面、米色視窗、墨色粗框與硬陰影，粉紅只給重點
    TYPE Noto Sans TC 內文與標題，Space Mono 給 id、版本與日期 */
-:root{color-scheme:light;--bg:light-dark(#f2d5dc,#2a1c23);--win:light-dark(#f7f0de,#362a2f);--ink:light-dark(#2b2a29,#f4ead8);--line:light-dark(#2b2a29,#e8d9c4);--muted:light-dark(#5b5550,#c9b9a8);--pink:light-dark(#e79ab8,#b8577f);--pinkink:light-dark(#9c2f63,#f3a6c6);--paper:light-dark(#fff,#2a2024);--ok:light-dark(#9fd3b0,#4f8f66);--warn:light-dark(#f0c987,#b48a3d);--bad:light-dark(#c2588a,#e07aa8)}
-:root[data-theme]{color-scheme:light}
+:root{color-scheme:light dark;--bg:light-dark(#f2d5dc,#1e1933);--win:light-dark(#f7f0de,#2c2547);--ink:light-dark(#2b2a29,#f6eefc);--line:light-dark(#2b2a29,#e9dcff);--shadow:light-dark(#2b2a29,#ff8fbf);--muted:light-dark(#5b5550,#bfb3d9);--pink:light-dark(#e79ab8,#ff8fbf);--pinkink:light-dark(#9c2f63,#ff9cc8);--paper:light-dark(#fff,#221d3b);--ok:light-dark(#9fd3b0,#5fd3a6);--warn:light-dark(#f0c987,#ffc66b);--bad:light-dark(#c2588a,#ff6fa8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans TC','PingFang TC',system-ui,sans-serif;overflow-x:clip}
 code,.mono{font-family:'Space Mono',ui-monospace,monospace}code{overflow-wrap:anywhere;font-size:.9em}
 a{color:var(--pinkink)}
-button{font:inherit;color:inherit;cursor:pointer;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:8px;background:var(--paper);font-weight:700;box-shadow:3px 3px 0 var(--line)}
-button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:8px;background:var(--paper);font-weight:700;box-shadow:3px 3px 0 var(--shadow)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
 button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--pinkink);outline-offset:2px}
 button[disabled]{opacity:.5;cursor:not-allowed}
 .wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,14px) 64px;display:flex;flex-direction:column;gap:26px}
-.win{background:var(--win);border:2px solid var(--line);border-radius:10px;box-shadow:6px 6px 0 var(--line)}
+.win{background:var(--win);border:2px solid var(--line);border-radius:10px;box-shadow:6px 6px 0 var(--shadow)}
 .bar{display:flex;align-items:center;gap:10px;padding:7px 14px;border-bottom:2px solid var(--line);border-radius:8px 8px 0 0;font-size:13px}
 .dot{width:12px;height:12px;border:2px solid currentColor;border-radius:50%;flex:none}
 .bar h2,.bar h3{margin:0;font-size:14px}
@@ -65,6 +65,8 @@ details .body{padding-top:0}
 .lamp{width:12px;height:12px;border:2px solid var(--line);border-radius:50%}
 .st-bad{color:var(--pinkink);font-weight:700}
 .warn{padding:10px 16px;font-size:13px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e9dcff' stroke-width='2'/%3E%3C/svg%3E")}}
+:root[data-theme=dark] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e9dcff' stroke-width='2'/%3E%3C/svg%3E")}
 @media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.ev{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){button:active{transform:none}}
 </style>
