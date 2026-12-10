@@ -19,12 +19,23 @@
 4. 依 docs/decisions/ai-update-dashboard-grill.md 的「#4 建議的輸出契約」欄位寫 data/reports/<今天>-cards.md：兩邊證據缺一邊就降為「觀察」；
    新 model 一定產出報告卡；排序 breaking → 新 model → recommended → 其他。
    同一份內容另寫 data/reports/<今天>-cards.json，格式見 README「cards.json」。key 對同一個 target 與原因保持不變，跨日才能算出「第 N 天出現」。
-5. 執行 python3 scripts/build_data.py，產生 data/site/data.json；有 warn 行就修 cards.json 再跑一次。
-6. 發布到 Artifact「AI 更新雷達」（slug f3791783-c600-4dcb-bd51-eeec313bf751）：先用 get_artifact 取得 version 與 read，
+5. 重大消息（B 層，只供閱讀，不寫進 cards）：
+   a. 用 db_list 讀 Artifact「AI 更新雷達」（slug f3791783-c600-4dcb-bd51-eeec313bf751）的 collection subscriptions，
+      寫 data/subscriptions.json，格式 {"<topic>": true|false}（取每份文件的 topic 與 enabled）；沒有任何文件就不寫這個檔。
+      db_list 失敗就不寫，在最後輸出註明「訂閱讀取失敗，用預設」。
+   b. 執行 python3 scripts/news.py。
+   c. 讀 data/news/<今天>.json 的 skills，對有 readme 欄位的項目讀該 README 檔，判斷建不建議使用，寫 data/news/<今天>-verdicts.json，
+      格式見 README「verdicts.json」。判準：
+      - 不建議：已 archived；或 README 顯示會全域注入 hook、寫入 ~/.claude 等 home 設定、用 curl | sh 安裝，且看不出必要。
+      - 可以試：有 license、近 90 天有 push、沒有上一項的風險，且和 ../deps.yaml 列的 skill 功能不重疊。
+      - 其餘一律先觀察（例如沒有 license、剛建立、功能和現有 skill 重疊）。
+      每條 reasons 要指出 README 內容或 signals 的具體依據；沒有 readme 欄位的項目不寫 verdict。
+6. 執行 python3 scripts/build_data.py，產生 data/site/data.json；有 warn 行就修 cards.json 或 verdicts.json 再跑一次。
+7. 發布到 Artifact「AI 更新雷達」（slug f3791783-c600-4dcb-bd51-eeec313bf751）：先用 get_artifact 取得 version 與 read，
    再用 publish_files 只送一個檔案 {as: "data.json", path: <data/site/data.json 的絕對路徑>}，base_version 用剛取得的 version，
    read 不是 owner 時把它填進 shared_live，label 填今天日期。不傳 index.html、theme.css，不用 mode replace。
    遇到 conflict 就重新 get_artifact 再試一次；其他失敗不重試，在最後輸出寫「publish 失敗：<原因>」。
-7. 不修改 ~/.claude、~/.codex、surfaces/ 或任何規範檔；不 commit、不 push、不開 PR。
+8. 不修改 ~/.claude、~/.codex、surfaces/ 或任何規範檔；不 commit、不 push、不開 PR。
 ```
 
 ## S4 publish 驗證（只跑一次）

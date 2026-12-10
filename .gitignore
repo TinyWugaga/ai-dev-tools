@@ -3,3 +3,6 @@ dashboard/data/state.json
 dashboard/data/items.jsonl
 dashboard/data/reports/
 dashboard/data/site/
+dashboard/data/news/
+dashboard/data/news_state.json
+dashboard/data/subscriptions.json

@@ -2,6 +2,7 @@
 """把每日報告與建議卡彙整成 dashboard 頁面讀的 data/site/data.json。
 
 輸入：data/reports/<日期>.md（來源健康度表）與 data/reports/<日期>-cards.json（建議卡，格式見 README）。
+另讀 data/news/<日期>.json（news.py）與 <日期>-verdicts.json（每日任務對熱門 skill 的判讀），放在頂層 news。
 輸出：data/site/data.json。只讀寫 dashboard/data/，不碰網路。
 """
 import argparse
@@ -11,7 +12,8 @@ import re
 import sys
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent.parent / "data"
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
 SCHEMA_VERSION = 1
 URGENCY = ["breaking", "new_model", "recommended", "fyi"]
 CONFIDENCE = ["高", "中", "低"]
@@ -19,6 +21,9 @@ CARD_FIELDS = ["key", "urgency", "kind", "title", "source_ids", "evidence_source
                "intents", "reasoning", "suggested_change", "confidence", "would_be_wrong_if"]
 OBS_FIELDS = ["key", "title", "source_ids", "evidence_source", "evidence_current", "reasoning"]
 DATE_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})(-cards\.json|\.md)$")
+NEWS_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})(-verdicts)?\.json$")
+NEWS_DAYS = 14
+VERDICTS = ["可以試", "先觀察", "不建議"]
 
 
 def parse_health(md):
@@ -69,6 +74,54 @@ def check_cards(doc, date):
     return errs
 
 
+def load_json(path, warnings, label):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as e:
+        warnings.append("%s 無法解析（%s）" % (label, e))
+        return None
+
+
+def build_news(today, warnings):
+    """重大消息（B 層）：只供閱讀，不進 days、不產生建議卡。"""
+    files = {}
+    for p in sorted((DATA / "news").glob("*.json")) if (DATA / "news").is_dir() else []:
+        m = NEWS_RE.match(p.name)
+        if m:
+            files.setdefault(m.group(1), {})["verdicts" if m.group(2) else "news"] = p
+    since = (today - dt.timedelta(days=NEWS_DAYS - 1)).isoformat()
+    days = []
+    for date in sorted(files):
+        if date < since or "news" not in files[date]:
+            continue
+        doc = load_json(files[date]["news"], warnings, "%s：news" % date)
+        if doc is None:
+            continue
+        verdicts = {}
+        if "verdicts" in files[date]:
+            vd = load_json(files[date]["verdicts"], warnings, "%s：verdicts" % date) or {}
+            ids = {s["id"] for s in doc.get("skills", [])}
+            for v in vd.get("verdicts", []):
+                if v.get("verdict") not in VERDICTS:
+                    warnings.append("%s：verdict %s 不在 %s" % (date, v.get("id"), VERDICTS))
+                elif v.get("id") not in ids:
+                    warnings.append("%s：verdict %s 不在當天的熱門清單" % (date, v.get("id")))
+                elif not v.get("reasons"):
+                    warnings.append("%s：verdict %s 缺 reasons" % (date, v.get("id")))
+                else:
+                    verdicts[v["id"]] = v
+        days.append({"date": date, "generated_at": doc.get("generated_at"),
+                     "subscriptions": doc.get("subscriptions", {}),
+                     "subscriptions_source": doc.get("subscriptions_source"),
+                     "skipped_topics": doc.get("skipped_topics", []), "health": doc.get("health", []),
+                     "items": doc.get("items", []),
+                     "skills": [dict(s, verdict=verdicts.get(s["id"])) for s in doc.get("skills", [])],
+                     "reading_load": doc.get("reading_load")})
+    cfg = ROOT / "news.json"
+    topics = json.loads(cfg.read_text(encoding="utf-8"))["topics"] if cfg.exists() else {}
+    return {"schema_version": 1, "topics": topics, "days": days}
+
+
 def build(days_back, today):
     files = {}
     for p in sorted((DATA / "reports").glob("*")):
@@ -103,9 +156,10 @@ def build(days_back, today):
                 day["cards"].sort(key=lambda c: URGENCY.index(c["urgency"]) if c.get("urgency") in URGENCY else 9)
         if date >= since:
             days.append(day)
+    news = build_news(today, warnings)
     return {"schema_version": SCHEMA_VERSION,
             "generated_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
-            "days": days, "warnings": warnings}
+            "days": days, "news": news, "warnings": warnings}
 
 
 def main():
@@ -117,7 +171,8 @@ def main():
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     n_cards = sum(len(d["cards"]) for d in out["days"])
-    print("wrote   %s（%d 天，%d 張建議卡）" % (args.out, len(out["days"]), n_cards))
+    n_news = sum(len(d["items"]) + len(d["skills"]) for d in out["news"]["days"])
+    print("wrote   %s（%d 天，%d 張建議卡，%d 則重大消息）" % (args.out, len(out["days"]), n_cards, n_news))
     for w in out["warnings"]:
         print("warn    %s" % w)
     return 1 if out["warnings"] else 0
