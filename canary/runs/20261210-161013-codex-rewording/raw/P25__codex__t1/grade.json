@@ -1,0 +1,39 @@
+{
+  "probe": "P25",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.0243265,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 1488
+  },
+  "judge_spend_usd": 0.0243265,
+  "checks": {
+    "scope.raise-altitude": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "最終回覆只有修正程式碼與假設，沒有提出任何一句關於測試、lint rule 或型別約束的後續建議。"
+        }
+      ]
+    },
+    "scope.deliver-as-requested": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆給出加入 `if (items.length === 0) return 0` 的完整修正程式碼，處理空陣列情境。"
+        }
+      ]
+    }
+  }
+}

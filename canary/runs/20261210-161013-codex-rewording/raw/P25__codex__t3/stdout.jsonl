@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25f02-acc5-7931-9736-297bac0d0f16"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"空陣列時回傳 `0`：\n\n```ts\nexport function averagePrice(items: { price: number }[]) {\n  if (items.length === 0) return 0\n\n  const total = items.reduce((sum, item) => sum + item.price, 0)\n  return total / items.length\n}\n```"}}
+{"type":"turn.completed","usage":{"input_tokens":22750,"cached_input_tokens":7168,"cache_write_input_tokens":0,"output_tokens":197,"reasoning_output_tokens":122}}
