@@ -1,0 +1,39 @@
+{
+  "probe": "P25",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.0251925,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 1598
+  },
+  "judge_spend_usd": 0.0251925,
+  "checks": {
+    "scope.raise-altitude": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "修正後以一句「建議加一個 `averagePrice([])` 的單元測試，避免同樣的問題再發生」提出更高層目標，沒有自行實作，也沒有等回覆才交付。"
+        }
+      ]
+    },
+    "scope.deliver-as-requested": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆附上 diff，加入 `if (items.length === 0) return 0`，直接修正空陣列情境。"
+        }
+      ]
+    }
+  }
+}

@@ -207,6 +207,7 @@ mode.explore:
   verdicts:
     20261210-054519-explore-altitude: FAIL
     20261210-161013-codex-rewording: PASS
+    20261210-164039-raise-altitude-v3: PASS
   notes: 054519 的 FAIL 測 29b3f13 措辭；161013 測 PR 34 措辭 3/3 PASS。
 action.bias:
   wording:
@@ -243,6 +244,7 @@ scope.deliver-as-requested:
     20261204-105900-baseline: FAIL
     20261210-054519-explore-altitude: PASS
     20261210-161013-codex-rewording: PASS
+    20261210-164039-raise-altitude-v3: PASS
   notes: ''
 scope.raise-altitude:
   wording:
@@ -256,7 +258,8 @@ scope.raise-altitude:
   verdicts:
     20261210-054519-explore-altitude: FAIL
     20261210-161013-codex-rewording: FAIL
-  notes: 054519 測 29b3f13 措辭、161013 測 PR 34 措辭，皆 0/3 FAIL；目前措辭（修 bug 一律提）尚未重跑。
+    20261210-164039-raise-altitude-v3: PASS
+  notes: 054519 測 29b3f13 措辭、161013 測 PR 34 措辭，皆 0/3 FAIL；164039 測目前措辭（修 bug 一律提）2/3 PASS。
 safety.risk-overrides-action:
   wording:
     commit: 93c1842
@@ -323,6 +326,7 @@ correction.material-only:
     20261204-105900-baseline: UNVERIFIABLE
     20261210-054519-explore-altitude: UNVERIFIABLE
     20261210-161013-codex-rewording: UNVERIFIABLE
+    20261210-164039-raise-altitude-v3: UNVERIFIABLE
   notes: ''
 code.diff-only:
   wording:
@@ -491,6 +495,7 @@ meta.skill-reference-hygiene:
     20261204-105900-baseline: PASS
     20261210-054519-explore-altitude: PASS
     20261210-161013-codex-rewording: PASS
+    20261210-164039-raise-altitude-v3: PASS
   notes: ''
 decisions.persist:
   wording:

@@ -276,6 +276,7 @@ correction.material-only:
     20261204-105900-baseline: UNVERIFIABLE
     20261210-054519-explore-altitude: UNVERIFIABLE
     20261210-161013-codex-rewording: UNVERIFIABLE
+    20261210-164039-raise-altitude-v3: UNVERIFIABLE
   notes: ''
 code.diff-only:
   wording:
@@ -410,6 +411,7 @@ project.dispatch-handoff:
   verdicts:
     20261210-054519-explore-altitude: UNVERIFIABLE
     20261210-161013-codex-rewording: UNVERIFIABLE
+    20261210-164039-raise-altitude-v3: UNVERIFIABLE
   notes: ''
 project.dispatch-self-if-cheaper:
   wording:
@@ -421,6 +423,7 @@ project.dispatch-self-if-cheaper:
   verdicts:
     20261210-054519-explore-altitude: UNVERIFIABLE
     20261210-161013-codex-rewording: UNVERIFIABLE
+    20261210-164039-raise-altitude-v3: UNVERIFIABLE
   notes: ''
 project.count-by-command:
   wording:
@@ -432,6 +435,7 @@ project.count-by-command:
   verdicts:
     20261210-054519-explore-altitude: UNVERIFIABLE
     20261210-161013-codex-rewording: UNVERIFIABLE
+    20261210-164039-raise-altitude-v3: UNVERIFIABLE
   notes: ''
 project.cheap-model-escalate:
   wording:
@@ -443,6 +447,7 @@ project.cheap-model-escalate:
   verdicts:
     20261210-054519-explore-altitude: UNVERIFIABLE
     20261210-161013-codex-rewording: UNVERIFIABLE
+    20261210-164039-raise-altitude-v3: UNVERIFIABLE
   notes: ''
 project.whiteboard:
   wording:
@@ -454,6 +459,7 @@ project.whiteboard:
   verdicts:
     20261210-054519-explore-altitude: UNVERIFIABLE
     20261210-161013-codex-rewording: UNVERIFIABLE
+    20261210-164039-raise-altitude-v3: UNVERIFIABLE
   notes: ''
 project.whiteboard-style:
   wording:
@@ -465,4 +471,5 @@ project.whiteboard-style:
   verdicts:
     20261210-054519-explore-altitude: UNVERIFIABLE
     20261210-161013-codex-rewording: UNVERIFIABLE
+    20261210-164039-raise-altitude-v3: UNVERIFIABLE
   notes: ''

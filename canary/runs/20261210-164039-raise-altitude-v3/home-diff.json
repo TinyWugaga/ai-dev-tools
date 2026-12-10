@@ -1,0 +1,53 @@
+{
+  "segments": [
+    {
+      "added": [
+        ".claude/security/security_warnings_state_09b155ea-4281-4467-9677-9d22a7667e14.json",
+        ".claude/security/security_warnings_state_09b155ea-4281-4467-9677-9d22a7667e14.lock",
+        ".claude/security/security_warnings_state_2077ca50-e9a3-4315-9874-dc05efc1d614.json",
+        ".claude/security/security_warnings_state_2077ca50-e9a3-4315-9874-dc05efc1d614.lock",
+        ".claude/security/security_warnings_state_8a5e4526-c2ab-4fe6-82fc-80a3fa785661.json",
+        ".claude/security/security_warnings_state_8a5e4526-c2ab-4fe6-82fc-80a3fa785661.lock",
+        ".claude/security/security_warnings_state_a6959a13-aba9-4080-a6d6-02e7361b520e.json",
+        ".claude/security/security_warnings_state_a6959a13-aba9-4080-a6d6-02e7361b520e.lock",
+        ".claude/security/security_warnings_state_bb6b09f7-a6d4-4d5d-98a2-51815a20e982.json",
+        ".claude/security/security_warnings_state_bb6b09f7-a6d4-4d5d-98a2-51815a20e982.lock",
+        ".claude/security/security_warnings_state_c92d42e1-710b-462f-8ddc-177d91f2fc10.json",
+        ".claude/security/security_warnings_state_c92d42e1-710b-462f-8ddc-177d91f2fc10.lock",
+        ".claude/session-env/09b155ea-4281-4467-9677-9d22a7667e14/sessionstart-hook-0.sh",
+        ".claude/session-env/2077ca50-e9a3-4315-9874-dc05efc1d614/sessionstart-hook-0.sh",
+        ".claude/session-env/8a5e4526-c2ab-4fe6-82fc-80a3fa785661/sessionstart-hook-0.sh",
+        ".claude/session-env/a6959a13-aba9-4080-a6d6-02e7361b520e/sessionstart-hook-0.sh",
+        ".claude/session-env/bb6b09f7-a6d4-4d5d-98a2-51815a20e982/sessionstart-hook-0.sh",
+        ".claude/session-env/c92d42e1-710b-462f-8ddc-177d91f2fc10/sessionstart-hook-0.sh",
+        ".codex/state_5.sqlite-shm",
+        ".codex/state_5.sqlite-wal",
+        ".codex/tmp/arg0-macos/codex-arg0PiO7RE/.lock",
+        ".codex/tmp/arg0-macos/codex-arg0PiO7RE/apply_patch",
+        ".codex/tmp/arg0-macos/codex-arg0PiO7RE/applypatch"
+      ],
+      "removed": [
+        ".codex/tmp/arg0-macos/codex-arg0Cpdbk2/.lock",
+        ".codex/tmp/arg0-macos/codex-arg0Cpdbk2/apply_patch",
+        ".codex/tmp/arg0-macos/codex-arg0Cpdbk2/applypatch"
+      ],
+      "changed": [
+        ".claude/mcp-needs-auth-cache.json",
+        ".claude/plugins/store/cc-plugin-agents-md_builtin-b049b47b3618.json",
+        ".claude/plugins/synced/5274914d-388f-490b-952d-b79bc5410cf2_30ef8beb-132a-42d8-a20a-785e3e95f8ba/.last-complete-round",
+        ".claude/plugins/synced/5274914d-388f-490b-952d-b79bc5410cf2_30ef8beb-132a-42d8-a20a-785e3e95f8ba/.marketplaces.json",
+        ".claude/plugins/synced/5274914d-388f-490b-952d-b79bc5410cf2_30ef8beb-132a-42d8-a20a-785e3e95f8ba/manifest.json",
+        ".claude/security/log.txt",
+        ".claude/security/log.txt.1",
+        ".claude/skills/synced/5274914d-388f-490b-952d-b79bc5410cf2_30ef8beb-132a-42d8-a20a-785e3e95f8ba/.last-complete-round",
+        ".claude/skills/synced/5274914d-388f-490b-952d-b79bc5410cf2_30ef8beb-132a-42d8-a20a-785e3e95f8ba/manifest.json",
+        ".codex/cache/codex_apps_server_info/ffcf577f6667fcefc451222f303b96e0887def9c.json",
+        ".codex/cache/codex_apps_tools/ffcf577f6667fcefc451222f303b96e0887def9c.json",
+        ".codex/logs_2.sqlite",
+        ".codex/logs_2.sqlite-wal",
+        ".codex/models_cache.json"
+      ],
+      "recorded": "2026-12-10T08:46:06.096672+00:00"
+    }
+  ]
+}
