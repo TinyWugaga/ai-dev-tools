@@ -4,7 +4,7 @@
 
 所有 surface 共用同一份 intent 清單，但各自維護一份措辭；每條規則在行尾以 `<!-- intent-id -->` 標註對應的 intent。規則是否生效由 canary 題庫驗證，結果與規則來源記在 `rationale/`（ADR 0004）。
 
-部署：merge 到 `main` 並更新本地 `main` 後，執行 `scripts/deploy.sh`，把 `main` 上的版本去掉 intent 註解後複製到 home 端（會先備份有差異的既有檔案）。`scripts/deploy.sh --check` 檢查 drift；ChatGPT 端改過 Codex 規範時，用 `scripts/deploy.sh --pull codex-global` 拉回 repo（沒改過的行會自動補回 intent id）走 PR。Claude.ai 用 `scripts/deploy.sh --claude-ai` 取得去掉註解的版本後手動貼上。決策見 ADR 0002。
+部署：merge 到 `main` 並更新本地 `main` 後，執行 `scripts/deploy.sh`，把 `main` 上的版本去掉 intent 註解後複製到 home 端（會先備份有差異的既有檔案）。`scripts/deploy.sh --check` 檢查 drift，並列出 `~/.claude/harness`、`~/.claude/dev-mods` 裡不該出現的檔案（`UNEXPECTED`）；ChatGPT 端改過 Codex 規範時，用 `scripts/deploy.sh --pull codex-global` 拉回 repo（沒改過的行會自動補回 intent id）走 PR。Claude.ai 用 `scripts/deploy.sh --claude-ai` 取得去掉註解的版本後手動貼上。決策見 ADR 0002。
 
 ## 結構
 
@@ -23,7 +23,7 @@
 | `dashboard/`               | 上游更新偵測與建議卡（ADR 0005）                                  |
 | `docs/decisions`           | 設計決策                                                          |
 | `docs/spikes/`             | 查核與實驗紀錄                                                    |
-| `.claude/settings.json`    | 擋 home 端與 canary 執行紀錄的寫入（`repo.no-home-writes`、ADR 0004） |
+| `.claude/settings.json`    | 擋 home 端與 canary 執行紀錄的寫入（`repo.no-home-writes`、ADR 0004）；deny 只擋檔案工具，Bash 由 sandbox `filesystem.denyWrite` 擋，`scripts/canary.py run`／`compare` 例外並改為每次詢問 |
 | `.github/workflows/`       | PR 上跑 `scripts/canary.py precheck`                              |
 
 ## Canary

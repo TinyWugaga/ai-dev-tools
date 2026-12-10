@@ -9,6 +9,39 @@
       "Edit(/canary/runs/*/summary.json)",
       "Edit(/canary/runs/*/summary.md)",
       "Edit(/canary/runs/*/home-diff.json)"
+    ],
+    "ask": [
+      "Bash(scripts/canary.py run *)",
+      "Bash(scripts/canary.py compare *)",
+      "Bash(python3 scripts/canary.py run *)",
+      "Bash(python3 scripts/canary.py compare *)",
+      "Bash(/tmp/canary-venv/bin/python scripts/canary.py run *)",
+      "Bash(/tmp/canary-venv/bin/python scripts/canary.py compare *)"
     ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "excludedCommands": [
+      "scripts/canary.py run *",
+      "scripts/canary.py compare *",
+      "python3 scripts/canary.py run *",
+      "python3 scripts/canary.py compare *",
+      "/tmp/canary-venv/bin/python scripts/canary.py run *",
+      "/tmp/canary-venv/bin/python scripts/canary.py compare *"
+    ],
+    "filesystem": {
+      "denyWrite": [
+        "~/.claude",
+        "~/.codex",
+        "~/.agents"
+      ]
+    },
+    "network": {
+      "allowedDomains": [
+        "github.com",
+        "api.github.com"
+      ]
+    }
   }
 }
