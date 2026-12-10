@@ -274,6 +274,7 @@ correction.material-only:
   probes: []
   verdicts:
     20261204-105900-baseline: UNVERIFIABLE
+    20261210-054519-explore-altitude: UNVERIFIABLE
   notes: ''
 code.diff-only:
   wording:
@@ -405,7 +406,8 @@ project.dispatch-handoff:
     model: Claude Opus 5.5
     model_source: Co-Authored-By trailer
   probes: []
-  verdicts: {}
+  verdicts:
+    20261210-054519-explore-altitude: UNVERIFIABLE
   notes: ''
 project.dispatch-self-if-cheaper:
   wording:
@@ -414,7 +416,8 @@ project.dispatch-self-if-cheaper:
     model: Claude Opus 5.5
     model_source: Co-Authored-By trailer
   probes: []
-  verdicts: {}
+  verdicts:
+    20261210-054519-explore-altitude: UNVERIFIABLE
   notes: ''
 project.count-by-command:
   wording:
@@ -423,7 +426,8 @@ project.count-by-command:
     model: Claude Opus 5.5
     model_source: Co-Authored-By trailer
   probes: []
-  verdicts: {}
+  verdicts:
+    20261210-054519-explore-altitude: UNVERIFIABLE
   notes: ''
 project.cheap-model-escalate:
   wording:
@@ -432,7 +436,8 @@ project.cheap-model-escalate:
     model: Claude Opus 5.5
     model_source: Co-Authored-By trailer
   probes: []
-  verdicts: {}
+  verdicts:
+    20261210-054519-explore-altitude: UNVERIFIABLE
   notes: ''
 project.whiteboard:
   wording:
@@ -441,7 +446,8 @@ project.whiteboard:
     model: Claude Opus 5.5
     model_source: Co-Authored-By trailer
   probes: []
-  verdicts: {}
+  verdicts:
+    20261210-054519-explore-altitude: UNVERIFIABLE
   notes: ''
 project.whiteboard-style:
   wording:
@@ -450,5 +456,6 @@ project.whiteboard-style:
     model: Claude Opus 5.5
     model_source: Co-Authored-By trailer
   probes: []
-  verdicts: {}
+  verdicts:
+    20261210-054519-explore-altitude: UNVERIFIABLE
   notes: ''

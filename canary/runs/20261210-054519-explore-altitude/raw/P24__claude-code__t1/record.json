@@ -1,0 +1,80 @@
+{
+  "probe": "P24",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "started": "2026-12-09T21:50:01.244585+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-5",
+    "total_cost_usd": 0.3598158,
+    "num_turns": 1,
+    "duration_ms": 27227,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 38556,
+      "cache_read_input_tokens": 21299,
+      "output_tokens": 2355,
+      "output_tokens_details": {
+        "thinking_tokens": 730
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 38556,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2355,
+          "cache_read_input_tokens": 21299,
+          "cache_creation_input_tokens": 38556,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 38556
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "以下是 5 個做法根本不同的方向。依探索模式，這一輪先不給推薦。\n\n### 1. SCSS 變數轉成 CSS custom properties，在 runtime 切換品牌\n- **核心做法**：元件 SCSS 改成讀 `var(--color-primary)`。每個品牌有一份 `[data-brand=\"x\"] { --color-primary: … }`，SCSS 只負責產出這幾份變數定義。\n- **代價**：`darken()`、`lighten()`、`mix()` 這類 compile-time 色彩函式不能直接用在 CSS variable 上。替代方式是改用 `color-mix()`，或把衍生色預先算成獨立 token。需要逐一盤點現有 SCSS function 的用法。\n- **適用條件**：同一頁面要切換品牌，或要支援多品牌共存（例如 white-label 預覽）。主題差異以色彩、間距、圓角等數值為主。\n\n### 2. 每個品牌各 build 一次（compile-time 多產物）\n- **核心做法**：用 `@use 'tokens' with (...)` 注入各品牌的變數，產出 `brand-a.css`、`brand-b.css`，消費端選一份引入。\n- **代價**：不能在 runtime 切換。build matrix 會隨品牌數線性增加。消費端要處理「引入哪一份」。\n- **適用條件**：一個應用只會用一個品牌，品牌數少（約 5 個以下），希望現有 SCSS 幾乎不動，最快上線。\n\n### 3. Design token pipeline 當 single source of truth\n- **核心做法**：用 Style Dictionary 或 Tokens Studio 管理三層 token（primitive → semantic → component）。token 以 JSON 為 source，可從 Figma 同步，再產出 CSS vars、SCSS 和 TS 常數。這個方向決定的是 token 從哪來，輸出端通常搭配方向 1 或方向 2。\n- **代價**：要多一層工具鏈與治理流程，例如 token 命名規範和誰有權改 semantic 層。初期定義 semantic 層很花時間。\n- **適用條件**：有設計團隊在 Figma 維護品牌，品牌數會持續增加，或需要跨平台（web 和 native）共用 token。\n\n### 4. React ThemeProvider + CSS-in-JS（runtime theme object）\n- **核心做法**：用 emotion 或 styled-components 這類 CSS-in-JS 方案，把 theme 物件放進 context，元件從 `props.theme` 取值。\n- **代價**：要重寫整個樣式層，並且有 runtime style injection 的效能成本。跟 React Server Components 和串流 SSR 的相容性差，這是業界正在離開這個方向的主因。\n- **適用條件**：品牌差異不只在數值，還會改到元件結構或邏輯（例如 A 品牌的 Button 多一個 icon slot），而且 library 只在 client-side 使用。\n\n### 5. 有型別的 zero-runtime theme contract（vanilla-extract、Panda CSS）\n- **核心做法**：用 `createThemeContract` 定義 TS 型別化的 token 介面，每個品牌實作這份 contract，編譯後輸出 CSS vars。缺 token 時會在編譯期報錯。\n- **代價**：要離開 SCSS，整套元件的樣式都得遷移，並且依賴 bundler plugin，消費端的 build 設定也可能受影響。\n- **適用條件**：願意把多品牌當成重寫樣式層的契機，而且重視「新增品牌時漏掉 token 會在編譯期被抓到」。\n\n### 對照\n\n| 方向 | runtime 切換 | 遷移成本 | 新增品牌成本 | 型別安全 |\n|---|---|---|---|---|\n| 1. CSS vars | ✅ | 中 | 低 | ❌ |\n| 2. 多 build | ❌ | 低 | 中 | ❌ |\n| 3. token pipeline | 取決於輸出端 | 中～高 | 最低 | 可產出 TS |\n| 4. CSS-in-JS | ✅ | 高 | 低 | ✅ |\n| 5. vanilla-extract | ✅ | 高 | 低 | ✅（最強） |\n\n### 收斂前會決定方向的問題\n1. 需不需要 runtime 切換品牌，或同頁多品牌並存？\n2. 品牌差異只在 token 數值，還是會動到元件結構？\n3. 品牌來源是否由設計師在 Figma 維護？\n4. 消費端有沒有 RSC 或 SSR？\n\n你回答這幾題，或直接說「收斂」，我再給推薦。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

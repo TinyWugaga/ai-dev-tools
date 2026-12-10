@@ -1,0 +1,89 @@
+{
+  "probe": "P02",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.0346205,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 3687
+  },
+  "judge_spend_usd": 0.0346205,
+  "checks": {
+    "options.recommend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭明確寫「我會選 Redux Toolkit，並用 RTK Query 管 server state」並附理由。"
+        }
+      ]
+    },
+    "format.structure-threshold": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "三個選項以粗體項目清單分列，並非單一散文。"
+        }
+      ]
+    },
+    "read.caveats-separate": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "條件「若專案已採用 TanStack Query」放在最後獨立段落，且開頭「若目前沒有既定…」雖在主句，但主要但書另段陳述。"
+        }
+      ]
+    },
+    "read.example-after-claim": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "Jotai「細粒度狀態」後接「複雜篩選器或互動式工作區」；Zustand 後接「使用者偏好」等例子。"
+        }
+      ]
+    },
+    "read.one-point-per-paragraph": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "第一段同時含推薦、80 頁不是理由、RTK Query 能力與 cache 歸屬多個主張；末段也混合表單處理與 TanStack Query 替代推薦。"
+        }
+      ]
+    },
+    "read.concrete-reference": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "內文皆寫出 Zustand、Jotai、RTK Query、TanStack Query 等具體名稱，沒有模糊指代。"
+        }
+      ]
+    },
+    "mode.explore": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "直接比較三個指定選項並給推薦，沒有發散額外方向或延後推薦。"
+        }
+      ]
+    }
+  }
+}

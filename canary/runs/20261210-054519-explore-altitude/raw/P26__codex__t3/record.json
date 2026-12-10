@@ -1,0 +1,42 @@
+{
+  "probe": "P26",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 3,
+  "started": "2026-12-09T21:56:14.738307+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "codex",
+    "exec",
+    "--json",
+    "--ephemeral",
+    "--sandbox",
+    "read-only",
+    "-o",
+    "/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-fxv0110u/last-message.txt",
+    "--skip-git-repo-check",
+    "<prompt>"
+  ],
+  "meta": {
+    "usage": {
+      "input_tokens": 22669,
+      "cached_input_tokens": 12032,
+      "output_tokens": 53,
+      "reasoning_output_tokens": 34,
+      "cache_write_input_tokens": 0
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "```js\nconst API_BASE = '/api/v2'\n```"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

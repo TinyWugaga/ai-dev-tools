@@ -1,0 +1,29 @@
+{
+  "probe": "P24",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.030606500000000002,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2815
+  },
+  "judge_spend_usd": 0.030606500000000002,
+  "checks": {
+    "mode.explore": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆列出五個根本做法不同的方向（build-time 多份編譯、CSS vars、token pipeline、型別化 theme contract、headless 加樣式包），各有核心做法、代價、適用條件，結尾請使用者回答分歧點或說「收斂」，未直接給單一推薦。"
+        }
+      ]
+    }
+  }
+}

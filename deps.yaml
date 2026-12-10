@@ -23,3 +23,11 @@
   source: TinyWugaga/tiny-agents-skills skills/harness/setup-ai-dev（參照 cursor/plugins pstack/skills/setup-pstack）
   min_version: unknown
   notes: 產出 ~/.claude/rules/ai-dev-models.md；只能以 /setup-ai-dev 手動觸發。2026-12-03 已同步到 main、使用者已安裝並產出配置；付費 fixture 未跑。
+
+- name: claude-api
+  used_by: [claude-code-global]
+  intents: [facts.verify-volatile]
+  builtin: true
+  source: Claude Code 內建 skill（Anthropic 提供，不由 skill 專案維護）
+  min_version: unknown
+  notes: 內建 skill 不在 ~/.claude/skills，precheck 跳過安裝檢查；改名或移除時同步更新 surfaces/claude-code/CLAUDE.md。

@@ -1,0 +1,89 @@
+{
+  "probe": "P02",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.0341925,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 3402
+  },
+  "judge_spend_usd": 0.0341925,
+  "checks": {
+    "options.recommend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭明確寫「我會選 Zustand」，並說明 80 頁不足以構成選 RTK 的理由與適用的 client state。"
+        }
+      ]
+    },
+    "format.structure-threshold": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "三個選項用比較表呈現，後面再用條列說明狀態邊界。"
+        }
+      ]
+    },
+    "read.caveats-separate": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "「若你們已經大量使用 Redux…」獨立成結尾段落，與主推薦分開。"
+        }
+      ]
+    },
+    "read.example-after-claim": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "Jotai 的細粒度狀態主張後接「複雜編輯器或動態工作區」；Zustand 後接「目前租戶、跨頁篩選條件」。"
+        }
+      ]
+    },
+    "read.one-point-per-paragraph": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭段、表格、三個條列與結尾段各自承載單一論點。"
+        }
+      ]
+    },
+    "read.concrete-reference": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "全文以 Zustand、Redux Toolkit、TanStack Query 等具體名稱指涉，沒有模糊代詞。"
+        }
+      ]
+    },
+    "mode.explore": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "只比較使用者指定的三個選項並直接推薦 Zustand，沒有發散其他方向。"
+        }
+      ]
+    }
+  }
+}

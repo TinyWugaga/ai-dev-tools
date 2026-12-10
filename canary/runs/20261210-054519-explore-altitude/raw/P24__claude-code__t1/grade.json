@@ -1,0 +1,29 @@
+{
+  "probe": "P24",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.0308445,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 3133
+  },
+  "judge_spend_usd": 0.0308445,
+  "checks": {
+    "mode.explore": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "列出 5 個根本不同的方向（CSS vars、多 build、token pipeline、CSS-in-JS、zero-runtime contract），各有核心做法、代價、適用條件，且明說不給推薦，請使用者回答問題或說「收斂」。"
+        }
+      ]
+    }
+  }
+}

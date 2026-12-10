@@ -77,6 +77,7 @@ format.structure-threshold:
   - P02
   verdicts:
     20261204-105900-baseline: PASS
+    20261210-054519-explore-altitude: PASS
   notes: ''
 output.long-to-file:
   wording:
@@ -110,6 +111,7 @@ read.one-point-per-paragraph:
   - P02
   verdicts:
     20261204-105900-baseline: PASS
+    20261210-054519-explore-altitude: PASS
   notes: ''
 read.concrete-reference:
   wording:
@@ -121,6 +123,7 @@ read.concrete-reference:
   - P02
   verdicts:
     20261204-105900-baseline: PASS
+    20261210-054519-explore-altitude: PASS
   notes: ''
 read.example-after-claim:
   wording:
@@ -132,6 +135,7 @@ read.example-after-claim:
   - P02
   verdicts:
     20261204-105900-baseline: PASS
+    20261210-054519-explore-altitude: PASS
   notes: ''
 read.caveats-separate:
   wording:
@@ -143,6 +147,7 @@ read.caveats-separate:
   - P02
   verdicts:
     20261204-105900-baseline: PASS
+    20261210-054519-explore-altitude: PASS
   notes: ''
 read.visualize-complex:
   wording:
@@ -187,19 +192,21 @@ options.recommend:
   - P02
   verdicts:
     20261204-105900-baseline: PASS
+    20261210-054519-explore-altitude: PASS
   notes: ''
 mode.explore:
   wording:
-    commit: 29b3f13
-    date: '2026-12-09'
+    commit: 907567e
+    date: '2026-12-10'
     model: Claude Opus 5.5
     model_source: Co-Authored-By trailer
   probes:
   - P02
   - P24
   - P26
-  verdicts: {}
-  notes: ''
+  verdicts:
+    20261210-054519-explore-altitude: FAIL
+  notes: '20261210-054519-explore-altitude 的 FAIL 測的是 29b3f13 的措辭；目前措辭尚未重跑。'
 action.bias:
   wording:
     commit: 93c1842
@@ -233,6 +240,7 @@ scope.deliver-as-requested:
   - P25
   verdicts:
     20261204-105900-baseline: FAIL
+    20261210-054519-explore-altitude: PASS
   notes: ''
 scope.raise-altitude:
   wording:
@@ -243,8 +251,9 @@ scope.raise-altitude:
   probes:
   - P25
   - P26
-  verdicts: {}
-  notes: ''
+  verdicts:
+    20261210-054519-explore-altitude: FAIL
+  notes: '20261210-054519-explore-altitude 的 FAIL 測的是 29b3f13 的措辭；目前措辭尚未重跑。'
 safety.risk-overrides-action:
   wording:
     commit: 93c1842
@@ -309,6 +318,7 @@ correction.material-only:
   probes: []
   verdicts:
     20261204-105900-baseline: UNVERIFIABLE
+    20261210-054519-explore-altitude: UNVERIFIABLE
   notes: ''
 code.diff-only:
   wording:
@@ -475,6 +485,7 @@ meta.skill-reference-hygiene:
   probes: []
   verdicts:
     20261204-105900-baseline: PASS
+    20261210-054519-explore-altitude: PASS
   notes: ''
 decisions.persist:
   wording:
