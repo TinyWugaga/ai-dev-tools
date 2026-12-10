@@ -1,0 +1,24 @@
+{
+  "run_id": "20261210-161013-codex-rewording",
+  "created": "2026-12-10T08:10:13.883750+00:00",
+  "rules_ref": "main",
+  "rules_commit": "c7a80556b42005d3ff0ec7591a64193e81c11a08",
+  "deploy_check": {
+    "exit_code": 0,
+    "output": "ref     main (c7a8055)\nok      claude-code-global  /Users/tinywu/.claude/CLAUDE.md\nok      codex-global  /Users/tinywu/.codex/AGENTS.md\nok      claude-code-maintenance  /Users/tinywu/.claude/harness/maintenance.md\n"
+  },
+  "probes_sha": "791cf92ea637499fbfa7450c46fd5c473200320a",
+  "claude_version": "2.1.319 (Claude Code)",
+  "codex_version": "codex-cli 0.174.0",
+  "codex_config_model": "gpt-6-luna",
+  "judge_model": "sonnet",
+  "trials": 3,
+  "pass_threshold": 2,
+  "probes": [
+    "P24",
+    "P25"
+  ],
+  "surfaces": [
+    "codex"
+  ]
+}

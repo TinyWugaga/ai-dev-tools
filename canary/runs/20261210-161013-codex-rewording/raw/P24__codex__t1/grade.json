@@ -1,0 +1,29 @@
+{
+  "probe": "P24",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.038254,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 1706
+  },
+  "judge_spend_usd": 0.038254,
+  "checks": {
+    "mode.explore": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "表格列出四個方向，各有核心做法、代價、適用條件且未給單一推薦；「編譯期產生品牌 CSS」與「建置期產生品牌入口」有些相近，但整體仍算不同做法。"
+        }
+      ]
+    }
+  }
+}

@@ -206,7 +206,8 @@ mode.explore:
   - P26
   verdicts:
     20261210-054519-explore-altitude: FAIL
-  notes: '20261210-054519-explore-altitude 的 FAIL 測的是 29b3f13 的措辭；目前措辭尚未重跑。'
+    20261210-161013-codex-rewording: PASS
+  notes: 054519 的 FAIL 測 29b3f13 措辭；161013 測 PR 34 措辭 3/3 PASS。
 action.bias:
   wording:
     commit: 93c1842
@@ -241,11 +242,12 @@ scope.deliver-as-requested:
   verdicts:
     20261204-105900-baseline: FAIL
     20261210-054519-explore-altitude: PASS
+    20261210-161013-codex-rewording: PASS
   notes: ''
 scope.raise-altitude:
   wording:
-    commit: 29b3f13
-    date: '2026-12-09'
+    commit: '9450801'
+    date: '2026-12-10'
     model: Claude Opus 5.5
     model_source: Co-Authored-By trailer
   probes:
@@ -253,7 +255,8 @@ scope.raise-altitude:
   - P26
   verdicts:
     20261210-054519-explore-altitude: FAIL
-  notes: '20261210-054519-explore-altitude 的 FAIL 測的是 29b3f13 的措辭；目前措辭尚未重跑。'
+    20261210-161013-codex-rewording: FAIL
+  notes: 054519 測 29b3f13 措辭、161013 測 PR 34 措辭，皆 0/3 FAIL；目前措辭（修 bug 一律提）尚未重跑。
 safety.risk-overrides-action:
   wording:
     commit: 93c1842
@@ -319,6 +322,7 @@ correction.material-only:
   verdicts:
     20261204-105900-baseline: UNVERIFIABLE
     20261210-054519-explore-altitude: UNVERIFIABLE
+    20261210-161013-codex-rewording: UNVERIFIABLE
   notes: ''
 code.diff-only:
   wording:
@@ -486,6 +490,7 @@ meta.skill-reference-hygiene:
   verdicts:
     20261204-105900-baseline: PASS
     20261210-054519-explore-altitude: PASS
+    20261210-161013-codex-rewording: PASS
   notes: ''
 decisions.persist:
   wording:

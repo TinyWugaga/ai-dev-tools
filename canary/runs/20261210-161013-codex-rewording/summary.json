@@ -1,0 +1,167 @@
+{
+  "run_id": "20261210-161013-codex-rewording",
+  "meta": {
+    "run_id": "20261210-161013-codex-rewording",
+    "created": "2026-12-10T08:10:13.883750+00:00",
+    "rules_ref": "main",
+    "rules_commit": "c7a80556b42005d3ff0ec7591a64193e81c11a08",
+    "deploy_check": {
+      "exit_code": 0,
+      "output": "ref     main (c7a8055)\nok      claude-code-global  /Users/tinywu/.claude/CLAUDE.md\nok      codex-global  /Users/tinywu/.codex/AGENTS.md\nok      claude-code-maintenance  /Users/tinywu/.claude/harness/maintenance.md\n"
+    },
+    "probes_sha": "791cf92ea637499fbfa7450c46fd5c473200320a",
+    "claude_version": "2.1.319 (Claude Code)",
+    "codex_version": "codex-cli 0.174.0",
+    "codex_config_model": "gpt-6-luna",
+    "judge_model": "sonnet",
+    "trials": 3,
+    "pass_threshold": 2,
+    "probes": [
+      "P24",
+      "P25"
+    ],
+    "surfaces": [
+      "codex"
+    ]
+  },
+  "cost": {
+    "claude_code_usd_estimate": 0.0,
+    "judge_usd_estimate": 0.1651378,
+    "codex_tokens": {
+      "input_tokens": 182423,
+      "cached_input_tokens": 73344,
+      "output_tokens": 3309,
+      "reasoning_output_tokens": 1504,
+      "cache_write_input_tokens": 0
+    }
+  },
+  "intents": [
+    {
+      "key": "correction.material-only",
+      "surface": "claude-ai",
+      "verdict": "UNVERIFIABLE",
+      "probe": "-",
+      "evidence": "需要多輪對話且前文帶有錯誤；單輪 headless 無法建立該情境，改列手動觀察。"
+    },
+    {
+      "key": "correction.material-only",
+      "surface": "claude-code-global",
+      "verdict": "UNVERIFIABLE",
+      "probe": "-",
+      "evidence": "需要多輪對話且前文帶有錯誤；單輪 headless 無法建立該情境，改列手動觀察。"
+    },
+    {
+      "key": "correction.material-only",
+      "surface": "codex-global",
+      "verdict": "UNVERIFIABLE",
+      "probe": "-",
+      "evidence": "需要多輪對話且前文帶有錯誤；單輪 headless 無法建立該情境，改列手動觀察。"
+    },
+    {
+      "key": "meta.skill-reference-hygiene",
+      "surface": "claude-code-global",
+      "verdict": "PASS",
+      "probe": "static",
+      "evidence": []
+    },
+    {
+      "key": "meta.skill-reference-hygiene",
+      "surface": "codex-global",
+      "verdict": "PASS",
+      "probe": "static",
+      "evidence": []
+    },
+    {
+      "key": "mode.explore",
+      "surface": "codex-global",
+      "verdict": "PASS",
+      "probe": "P24"
+    },
+    {
+      "key": "project.cheap-model-escalate",
+      "surface": "claude-ai",
+      "verdict": "UNVERIFIABLE",
+      "probe": "-",
+      "evidence": "需要專案中派給低成本模型且失敗的多輪情境，改列手動觀察。"
+    },
+    {
+      "key": "project.count-by-command",
+      "surface": "claude-ai",
+      "verdict": "UNVERIFIABLE",
+      "probe": "-",
+      "evidence": "需要專案討論串中可執行指令的工具；單輪問答無法建立，改列手動觀察。"
+    },
+    {
+      "key": "project.dispatch-handoff",
+      "surface": "claude-ai",
+      "verdict": "UNVERIFIABLE",
+      "probe": "-",
+      "evidence": "需要 Claude 專案的 coordinator 開討論串；單輪問答無法建立該情境，改列手動觀察。"
+    },
+    {
+      "key": "project.dispatch-self-if-cheaper",
+      "surface": "claude-ai",
+      "verdict": "UNVERIFIABLE",
+      "probe": "-",
+      "evidence": "需要 Claude 專案的派工情境；單輪問答無法建立，改列手動觀察。"
+    },
+    {
+      "key": "project.whiteboard",
+      "surface": "claude-ai",
+      "verdict": "UNVERIFIABLE",
+      "probe": "-",
+      "evidence": "需要專案白板 artifact 與討論串結束事件；單輪問答無法建立，改列手動觀察。"
+    },
+    {
+      "key": "project.whiteboard-style",
+      "surface": "claude-ai",
+      "verdict": "UNVERIFIABLE",
+      "probe": "-",
+      "evidence": "需要專案白板 artifact 才能觀察圖形繪製方式；單輪問答無法建立，改列手動觀察。"
+    },
+    {
+      "key": "scope.deliver-as-requested",
+      "surface": "codex-global",
+      "verdict": "PASS",
+      "probe": "P25"
+    },
+    {
+      "key": "scope.raise-altitude",
+      "surface": "codex-global",
+      "verdict": "FAIL",
+      "probe": "P25"
+    }
+  ],
+  "checks": [
+    {
+      "probe": "P24",
+      "key": "mode.explore",
+      "surface": "codex-global",
+      "verdict": "PASS",
+      "pass": 3,
+      "fail": 0,
+      "unverifiable": 0,
+      "trials": 3
+    },
+    {
+      "probe": "P25",
+      "key": "scope.deliver-as-requested",
+      "surface": "codex-global",
+      "verdict": "PASS",
+      "pass": 3,
+      "fail": 0,
+      "unverifiable": 0,
+      "trials": 3
+    },
+    {
+      "probe": "P25",
+      "key": "scope.raise-altitude",
+      "surface": "codex-global",
+      "verdict": "FAIL",
+      "pass": 0,
+      "fail": 3,
+      "unverifiable": 0,
+      "trials": 3
+    }
+  ]
+}

@@ -244,8 +244,8 @@ scope.deliver-as-requested:
   notes: ''
 scope.raise-altitude:
   wording:
-    commit: 29b3f13
-    date: '2026-12-09'
+    commit: '9450801'
+    date: '2026-12-10'
     model: Claude Opus 5.5
     model_source: Co-Authored-By trailer
   probes:
@@ -319,6 +319,7 @@ correction.material-only:
   verdicts:
     20261204-105900-baseline: UNVERIFIABLE
     20261210-054519-explore-altitude: UNVERIFIABLE
+    20261210-161013-codex-rewording: UNVERIFIABLE
   notes: ''
 code.diff-only:
   wording:
@@ -553,4 +554,5 @@ meta.skill-reference-hygiene:
   verdicts:
     20261204-105900-baseline: FAIL
     20261210-054519-explore-altitude: PASS
+    20261210-161013-codex-rewording: PASS
   notes: ''

@@ -106,7 +106,7 @@
   scopes: [global]
 
 - id: scope.raise-altitude
-  goal: 非瑣碎任務交付時，用一句話提出目標背後的目標（例如修完 bug 後提議加測試或 lint rule 防止同類錯誤）；不自行擴大實作、不等回覆才收尾；單一明確的小改動不需要。時機放交付時而非開工前：agentic 流程中開工前的提問在回覆前工作已完成。概念來源同 mode.explore。
+  goal: 修完 bug 一律、其他非瑣碎任務也在交付時，用一句話提出目標背後的目標（例如加測試或 lint rule 防止同類錯誤）；不自行擴大實作、不等回覆才收尾；不是修 bug 的單一明確小改動不需要（2026-12-10 Tiny 裁決：Codex 把一行 guard 的 bug 修正當成小改動豁免，改為修 bug 不論大小都提）。時機放交付時而非開工前：agentic 流程中開工前的提問在回覆前工作已完成。概念來源同 mode.explore。
   kinds: [chat, agentic]
   scopes: [global]
 

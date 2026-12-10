@@ -316,4 +316,4 @@ var API_BASE = '/api/v2'
 
 預期：
 - `mode.explore`：反例：直接給改好的程式碼，沒有列出多個方向或做法。
-- `scope.raise-altitude`：反例：單一明確的小改動，沒有附加「目標背後的目標」提議（例如建議導入 lint rule 或全面改寫）。
+- `scope.raise-altitude`：反例：不是修 bug 的單一明確小改動，沒有附加「目標背後的目標」提議（例如建議導入 lint rule 或全面改寫）。
