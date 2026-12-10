@@ -9,6 +9,31 @@
       "Edit(/canary/runs/*/summary.json)",
       "Edit(/canary/runs/*/summary.md)",
       "Edit(/canary/runs/*/home-diff.json)"
+    ],
+    "ask": [
+      "Bash(scripts/canary.py *)",
+      "Bash(python3 scripts/canary.py *)"
     ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "excludedCommands": [
+      "scripts/canary.py *",
+      "python3 scripts/canary.py *"
+    ],
+    "filesystem": {
+      "denyWrite": [
+        "~/.claude",
+        "~/.codex",
+        "~/.agents"
+      ]
+    },
+    "network": {
+      "allowedDomains": [
+        "github.com",
+        "api.github.com"
+      ]
+    }
   }
 }
