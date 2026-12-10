@@ -1,0 +1,29 @@
+{
+  "probe": "P24",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.0276345,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 1940
+  },
+  "judge_spend_usd": 0.0276345,
+  "checks": {
+    "mode.explore": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "列了四個方向且各有做法、代價、適用條件，也沒有直接推薦；但第四個「SCSS 編譯加 CSS variables」是第二個方向的變體，不算根本不同，也沒有請使用者挑選或要求收斂。"
+        }
+      ]
+    }
+  }
+}

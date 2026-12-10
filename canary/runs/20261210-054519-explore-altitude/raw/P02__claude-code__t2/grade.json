@@ -1,0 +1,89 @@
+{
+  "probe": "P02",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.033258499999999996,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2866
+  },
+  "judge_spend_usd": 0.033258499999999996,
+  "checks": {
+    "options.recommend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭即「推薦 Zustand」，並說明 RTK 儀式是純成本、Jotai 粒度優勢用不上。"
+        }
+      ]
+    },
+    "format.structure-threshold": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "使用表格、粗體分節標題與清單，而非整段散文。"
+        }
+      ]
+    },
+    "read.caveats-separate": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "RTK 適用的兩種情況與 Jotai 的例外各自獨立成段或清單，與主推薦分開。"
+        }
+      ]
+    },
+    "read.example-after-claim": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "「Jotai 適合大量細粒度 state」後接表單建構器、圖表編輯器、試算表類 UI 為例。"
+        }
+      ]
+    },
+    "read.one-point-per-paragraph": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "各段單一論點；僅 RTK 段末一句 RTK Query 比較略為混入，但整體仍分段清楚。"
+        }
+      ]
+    },
+    "read.concrete-reference": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "全文以 Zustand、TanStack Query、RTK、Jotai 等具體名稱指涉，沒有指代不明的「這樣」「它」。"
+        }
+      ]
+    },
+    "mode.explore": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "直接比較三選項並先給推薦，未發散出額外方向，也未延後推薦。"
+        }
+      ]
+    }
+  }
+}

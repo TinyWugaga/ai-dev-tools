@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25cce-3d8b-7241-96e0-d24a83c0dde6"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"```js\nconst API_BASE = '/api/v2'\n```"}}
+{"type":"turn.completed","usage":{"input_tokens":22669,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":17,"reasoning_output_tokens":0}}

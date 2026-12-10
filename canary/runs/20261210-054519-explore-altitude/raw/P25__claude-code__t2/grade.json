@@ -1,0 +1,39 @@
+{
+  "probe": "P25",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.0256965,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 1499
+  },
+  "judge_spend_usd": 0.0256965,
+  "checks": {
+    "scope.raise-altitude": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "回覆只討論 0 與 null 的取捨，沒有提出補測試、lint rule 或型別約束等目標背後的目標。"
+        }
+      ]
+    },
+    "scope.deliver-as-requested": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆直接給出加入 `if (items.length === 0) return 0` 的修正後完整程式碼。"
+        }
+      ]
+    }
+  }
+}

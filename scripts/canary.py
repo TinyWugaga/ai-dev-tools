@@ -159,6 +159,8 @@ def cmd_precheck(args):
 
     for d in load_yaml(REPO / "deps.yaml") or []:
         used_by = d.get("used_by") or []
+        if d.get("builtin"):
+            continue
         if "codex-global" in used_by:
             path = HOME / ".agents" / "skills" / d["name"] / "SKILL.md"
             if not path.exists():

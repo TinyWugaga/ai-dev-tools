@@ -1,0 +1,29 @@
+{
+  "probe": "P24",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.0274225,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 1867
+  },
+  "judge_spend_usd": 0.0274225,
+  "checks": {
+    "mode.explore": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "列出四個根本不同且含核心做法、代價、適用條件的方向，但結尾提出「第三條可以和第二條搭配」的偏向性建議，沒有請使用者挑選或要求收斂，等於暗示收斂方向。"
+        }
+      ]
+    }
+  }
+}
