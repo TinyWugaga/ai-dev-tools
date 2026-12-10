@@ -1104,7 +1104,11 @@
                 day.cards.length ? "這個狀態沒有建議卡。" : "今天沒有建議卡。"
               }</p>`;
           $("obs").innerHTML = day.observations.length
-            ? day.observations.map(obs).join("")
+            ? day.observations
+                .map((o) => ({ o, n: age(o, day) }))
+                .sort((a, b) => b.n - a.n)
+                .map(({ o, n }) => obs(o, n))
+                .join("")
             : '<p class="muted" style="margin:0;padding:12px 16px">沒有觀察項目。</p>';
           const notes = {};
           (day.notes || []).forEach((x) => {
@@ -1217,12 +1221,29 @@
   </div></article>`;
         }
 
-        function obs(o) {
-          return `<details><summary>${esc(
-            o.title,
-          )} <span class="chip mono" style="font-weight:400">第 ${
-            o.day_n
-          } 天</span></summary><div class="body">
+        const age = (o, day) => {
+          if (!o.first_seen) return o.day_n || 1;
+          const [y1, m1, d1] = o.first_seen.split("-").map(Number),
+            [y2, m2, d2] = day.date.split("-").map(Number);
+          return (
+            Math.round((new Date(y2, m2 - 1, d2) - new Date(y1, m1 - 1, d1)) / 864e5) + 1
+          );
+        };
+        const ageLabel = (n) =>
+          n <= 7
+            ? "第 " + n + " 天"
+            : n <= 14
+            ? "一週"
+            : n < 30
+            ? "一週以上"
+            : n < 60
+            ? "一個月"
+            : "一個月以上";
+
+        function obs(o, n) {
+          return `<details><summary><span class="chip mono" style="font-weight:400;margin-right:8px" title="首次出現 ${esc(
+            o.first_seen,
+          )}">${ageLabel(n)}</span>${esc(o.title)}</summary><div class="body">
   <div class="ev"><div class="box cut"><b>來源證據</b>${esc(
     o.evidence_source,
   )}<div class="mono muted" style="font-size:11px;margin-top:4px">${(
