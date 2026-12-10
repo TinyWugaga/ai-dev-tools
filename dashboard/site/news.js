@@ -9,6 +9,11 @@ window.radarNews = (() => {
         ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
     );
   const href = (u) => (/^https?:\/\//i.test(u || "") ? esc(u) : "#");
+  const TOPICS = {
+    models: { label: "他廠新模型", default: true },
+    products: { label: "AI 產品與服務動態", default: true },
+    skills: { label: "熱門 skill／plugin", default: true },
+  };
   const VERDICT = { 可以試: "yes", 先觀察: "", 不建議: "no" };
   let news = { topics: {}, days: [] },
     idx = 0,
@@ -205,7 +210,8 @@ window.radarNews = (() => {
 
   return {
     data(d) {
-      news = d.news || { topics: {}, days: [] };
+      news = d.news || { days: [] };
+      if (!news.topics || !Object.keys(news.topics).length) news.topics = TOPICS;
       idx = Math.max(0, news.days.length - 1);
       ready = true;
       setView(view);
