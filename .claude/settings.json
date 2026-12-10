@@ -11,16 +11,20 @@
       "Edit(/canary/runs/*/home-diff.json)"
     ],
     "ask": [
-      "Bash(scripts/canary.py *)",
-      "Bash(python3 scripts/canary.py *)"
+      "Bash(scripts/canary.py run *)",
+      "Bash(scripts/canary.py compare *)",
+      "Bash(python3 scripts/canary.py run *)",
+      "Bash(python3 scripts/canary.py compare *)"
     ]
   },
   "sandbox": {
     "enabled": true,
     "allowUnsandboxedCommands": false,
     "excludedCommands": [
-      "scripts/canary.py *",
-      "python3 scripts/canary.py *"
+      "scripts/canary.py run *",
+      "scripts/canary.py compare *",
+      "python3 scripts/canary.py run *",
+      "python3 scripts/canary.py compare *"
     ],
     "filesystem": {
       "denyWrite": [

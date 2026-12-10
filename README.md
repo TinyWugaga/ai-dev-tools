@@ -23,7 +23,7 @@
 | `dashboard/`               | 上游更新偵測與建議卡（ADR 0005）                                  |
 | `docs/decisions`           | 設計決策                                                          |
 | `docs/spikes/`             | 查核與實驗紀錄                                                    |
-| `.claude/settings.json`    | 擋 home 端與 canary 執行紀錄的寫入（`repo.no-home-writes`、ADR 0004）；deny 只擋檔案工具，Bash 由 sandbox `filesystem.denyWrite` 擋，`scripts/canary.py` 例外並改為每次詢問 |
+| `.claude/settings.json`    | 擋 home 端與 canary 執行紀錄的寫入（`repo.no-home-writes`、ADR 0004）；deny 只擋檔案工具，Bash 由 sandbox `filesystem.denyWrite` 擋，`scripts/canary.py run`／`compare` 例外並改為每次詢問 |
 | `.github/workflows/`       | PR 上跑 `scripts/canary.py precheck`                              |
 
 ## Canary
