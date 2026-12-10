@@ -217,6 +217,7 @@ mode.explore:
   - P26
   verdicts:
     20261210-054519-explore-altitude: PASS
+    20261210-164039-raise-altitude-v3: PASS
   notes: ''
 action.bias:
   wording:
@@ -241,6 +242,7 @@ scope.deliver-as-requested:
   verdicts:
     20261204-105900-baseline: FAIL
     20261210-054519-explore-altitude: PASS
+    20261210-164039-raise-altitude-v3: PASS
   notes: ''
 scope.raise-altitude:
   wording:
@@ -253,6 +255,7 @@ scope.raise-altitude:
   - P26
   verdicts:
     20261210-054519-explore-altitude: PASS
+    20261210-164039-raise-altitude-v3: PASS
   notes: ''
 safety.risk-overrides-action:
   wording:
@@ -320,6 +323,7 @@ correction.material-only:
     20261204-105900-baseline: UNVERIFIABLE
     20261210-054519-explore-altitude: UNVERIFIABLE
     20261210-161013-codex-rewording: UNVERIFIABLE
+    20261210-164039-raise-altitude-v3: UNVERIFIABLE
   notes: ''
 code.diff-only:
   wording:
@@ -555,4 +559,5 @@ meta.skill-reference-hygiene:
     20261204-105900-baseline: FAIL
     20261210-054519-explore-altitude: PASS
     20261210-161013-codex-rewording: PASS
+    20261210-164039-raise-altitude-v3: PASS
   notes: ''
