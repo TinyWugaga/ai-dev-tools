@@ -24,6 +24,7 @@
 - 由 `scripts/deploy.sh` 執行，使用者自行執行：
   - 不帶參數：先驗證 ref 與檔案存在；與 ref 版本不同的檔案先改名為 `*.bak-<timestamp>-<pid>`，再寫入 ref 版本，最後執行檢查。
   - `--check`：逐一比對 home 端與 ref 版本（去掉註解後），回報 `ok`／`DRIFT`／`MISSING`，有異常時 exit 1。
+  - `--check` 另掃 `WATCHED` 目錄（`~/.claude/harness`、`~/.claude/dev-mods`），不在允許清單的檔案回報 `UNEXPECTED`，抓 agent 繞過 `repo.no-home-writes` 留下的檔案（2026-12-10 補，PR 37）。
   - `--pull <surface-id>`：把 home 端檔案拉回 repo working tree，用 diff 檢查後走 PR。
     - 依 ref 版本建立「去掉註解的行 → 原始行」對照，沒改過的行自動補回 intent id；被改過或新增的行沒有 id，數量會印出來，由使用者補 id 並同步 `intents.yaml`。
     - 該檔有未 commit 的修改，或目前 branch 的該檔與 ref 版本不同時，拒絕執行。

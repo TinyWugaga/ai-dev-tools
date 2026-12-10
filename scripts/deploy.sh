@@ -3,7 +3,8 @@
 # 內容取自 $DEPLOY_REF（預設 main）的 commit，不讀 working tree，所以切 branch 或改到一半都不影響部署結果。
 # 寫入 home 端前會去掉行尾的 intent 註解：Claude Code 與 Codex 都會把行尾註解載入 context（ADR 0001）。
 #   scripts/deploy.sh               有差異的檔案先備份成 *.bak-<timestamp>-<pid>，再寫入 ref 版本（去掉註解）
-#   scripts/deploy.sh --check       比對 home 端與 ref 版本（去掉註解）：ok / DRIFT / MISSING，有異常 exit 1
+#   scripts/deploy.sh --check       比對 home 端與 ref 版本（去掉註解）：ok / DRIFT / MISSING；
+#                                   另列 WATCHED 目錄裡不在允許清單的檔案：UNEXPECTED（agent 可能繞過 repo.no-home-writes）；有異常 exit 1
 #   scripts/deploy.sh --pull <id>   把 home 端檔案拉回 repo working tree，沒改過的行自動補回 intent id，之後走 PR
 #   scripts/deploy.sh --claude-ai   印出 ref 版本去掉 intent 註解的 Claude.ai preferences，供手動貼上
 set -euo pipefail
@@ -16,6 +17,13 @@ TARGETS=(
   "claude-code-global|surfaces/claude-code/CLAUDE.md|$HOME/.claude/CLAUDE.md"
   "codex-global|surfaces/codex/AGENTS.md|$HOME/.codex/AGENTS.md"
   "claude-code-maintenance|harness/maintenance.md|$HOME/.claude/harness/maintenance.md"
+)
+
+# 只有 deploy.sh 或使用者會寫入的目錄。格式：目錄|允許的 basename（glob，空白分隔；空字串＝整個目錄都不該有檔案）。
+# deploy 的 *.bak-* 備份一律允許。harness 其他項目見 ADR 0006；mod 改在 claude-mods repo 開發（--plugin-dir）。
+WATCHED=(
+  "$HOME/.claude/harness|maintenance.md lessons.md approved-baselines.jsonl archive"
+  "$HOME/.claude/dev-mods|"
 )
 
 show() { git -C "$REPO" show "$REF:$1"; }
@@ -71,6 +79,30 @@ check() {
       echo "MISSING $id  $dst"
       status=1
     fi
+  done
+  unexpected || status=1
+  return $status
+}
+
+unexpected() {
+  local status=0 entry dir allowed f rel name pat ok
+  for entry in "${WATCHED[@]}"; do
+    IFS='|' read -r dir allowed <<<"$entry"
+    [[ -d "$dir" ]] || continue
+    while IFS= read -r f; do
+      rel="${f#"${dir}"/}"
+      name="${rel%%/*}"
+      ok=0
+      case "$name" in *.bak-*) ok=1 ;; esac
+      for pat in ${allowed}; do
+        # shellcheck disable=SC2053
+        [[ "$name" == ${pat} ]] && ok=1
+      done
+      if [[ $ok == 0 ]]; then
+        echo "UNEXPECTED ${f}"
+        status=1
+      fi
+    done < <(find "$dir" \( -type f -o -type l \) ! -name .DS_Store 2>/dev/null | LC_ALL=C sort)
   done
   return $status
 }
