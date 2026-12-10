@@ -11,8 +11,11 @@
 | `scripts/evidence.py` | 建議卡的 `evidence_current`：規範檔的 `檔案:行號` 與 intent id；`--home` 另外唯讀搜部署檔 |
 | `scripts/build_data.py` | 彙整 `data/reports/` 的健康度表與 `<日期>-cards.json`，寫 `data/site/data.json`，並檢查卡片欄位 |
 | `site/index.html` | dashboard 頁面原始碼（Artifact「AI 更新雷達」）；讀同層 `data.json`，處置狀態存 Artifact db 的 `dispositions/<key>` |
+| `site/news.js` | 「重大消息」頁：讀 `data.json` 的 `news`，訂閱開關存 Artifact db 的 `subscriptions/<topic>` |
 | `site/theme.css` | 淺色與深色配色變數；本機用 `python3 dashboard/scripts/preview.py` 開 http://localhost:8000 預覽，改完重新整理 |
 | `scripts/preview.py` | 本機預覽伺服器：提供 `site/`，`/data.json` 指向 `data/site/data.json`（沒有時先跑 `build_data.py`） |
+| `news.json` | B 層重大消息的主題、RSS feed 與 GitHub 熱門 repo 查詢設定 |
+| `scripts/news.py` | 依訂閱只抓有開的主題，寫 `data/news/<日期>.json`；star 快照與 feed 已看過的連結存 `data/news_state.json`；測試 `scripts/test_news.py` |
 | `TASK.md` | 每日排程的建立方式、prompt 與 S3b 重驗（4c） |
 | `.claude/settings.json` | 唯讀限制：deny 寫入 home 端、sandbox 與來源主機白名單（S3b） |
 | `spikes/` | S2 的測試頁面原始碼 |
@@ -50,3 +53,25 @@
 - `key` 是同一個 target 因同一原因的固定代號（kebab-case）。`build_data.py` 依 `key` 算「第 N 天出現」，處置狀態也掛在 `key` 上。
 - 缺 `evidence_current` 的條目放 `observations`，不放 `cards`；`build_data.py` 遇到違反就印 `warn` 並回 1。
 - 健康度不寫進 cards.json，`build_data.py` 直接讀當天報告的表格。
+
+## 重大消息（B 層）
+
+決策 #2 的 B 層、#3 的訂閱主題：只供閱讀，不產生建議卡，也不寫進 `days`。和決策原文的差別是第一階段不用 LLM 搜尋，改由 `news.py` 抓官方 RSS 與 GitHub search API，結果可重現、可去重。
+
+- 主題（受控詞彙）：`models` 他廠新模型、`products` AI 產品與服務動態、`skills` 熱門 skill／plugin。同一則消息先歸 `models`，其餘有產品動作的歸 `products`；提到台灣的排前面。
+- 訂閱：頁面寫 db `subscriptions/<topic>` = `{topic, enabled, at}`，每日任務讀出後寫 `data/subscriptions.json`。沒訂閱的主題不發任何 request；檔案不存在時用 `news.json` 的 `default`。
+- 熱門 repo：每天存 star 快照，增量 ≥ `min_daily_delta`／日算暴增；近 `new_repo_days` 天建立且 star ≥ `min_new_repo_stars` 算新竄起。第一次執行沒有快照，只會有新 repo。
+- 新增 feed 要同步把主機加進 `.claude/settings.json` 的 `sandbox.network.allowedDomains`。
+- `data.json` 的 `news` 是頂層欄位，`days` 與 `schema_version` 不變。
+
+### verdicts.json
+
+每日任務對 `skills` 中有 `readme` 的項目判讀，寫 `data/news/<日期>-verdicts.json`：
+
+```json
+{"schema_version": 1, "date": "2026-12-10",
+ "verdicts": [{"id": "owner/repo", "verdict": "可以試 | 先觀察 | 不建議",
+               "reasons": ["指出 README 或 signals 的依據"], "overlaps": "重疊的現有 skill 或 null"}]}
+```
+
+`build_data.py` 遇到 verdict 不在三個值內、id 不在當天清單、或缺 reasons 就印 `warn`。

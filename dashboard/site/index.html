@@ -517,6 +517,95 @@
         padding: 10px 16px;
         font-size: 13px;
       }
+      .dv[hidden],
+      #newsview[hidden] {
+        display: none !important;
+      }
+      #views {
+        margin-top: 10px;
+      }
+      .nlist,
+      .subs {
+        list-style: none;
+        margin: 0;
+        padding: 4px 18px 8px;
+      }
+      .nitem {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 12px 0;
+        border-bottom: 1px dashed var(--sep);
+      }
+      .nitem:last-child {
+        border-bottom: 0;
+      }
+      .nitem > a {
+        font-weight: 700;
+        font-size: 16px;
+      }
+      .nitem p {
+        margin: 0;
+        font-size: 14px;
+      }
+      .nitem .top {
+        align-items: center;
+      }
+      .chip.tw,
+      .verdict.yes {
+        background: var(--pink);
+        color: var(--onpink);
+      }
+      .chip.risk {
+        border-left-color: var(--warn);
+      }
+      .verdict {
+        font: 700 12px/1.6 "Space Mono", "Noto Sans TC", monospace;
+        padding: 1px 10px;
+        border: 1px solid var(--line2);
+        background: var(--paper);
+      }
+      .verdict.no {
+        background: var(--hot);
+        color: var(--onhot);
+      }
+      .why {
+        margin: 0;
+        padding-left: 20px;
+        font-size: 14px;
+      }
+      .pad {
+        margin: 0;
+        padding: 12px 18px;
+        font-size: 14px;
+      }
+      .subs li {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px dashed var(--sep);
+        font-size: 14px;
+      }
+      .subs li:last-child {
+        border-bottom: 0;
+      }
+      .subs button {
+        min-height: 32px;
+        padding: 0 12px;
+        font-size: 12px;
+        --c: 7px;
+      }
+      .subs button[aria-pressed="true"] {
+        --fill: var(--pink);
+        color: var(--onpink);
+      }
+      .subs .note {
+        flex-basis: 100%;
+        color: var(--muted);
+        font-size: 12px;
+      }
       .bar .theme {
         min-height: 30px;
         min-width: 44px;
@@ -753,7 +842,15 @@
         <div class="head">
           <div style="flex: 1 1 300px">
             <h1 id="t">AI 更新雷達</h1>
-            <div class="nav">
+            <div class="tabs" id="views" role="group" aria-label="切換頁面">
+              <button type="button" data-view="daily" aria-pressed="true">
+                每日報告
+              </button>
+              <button type="button" data-view="news" aria-pressed="false">
+                重大消息
+              </button>
+            </div>
+            <div class="nav dv">
               <button id="prev" type="button" aria-label="前一天">‹</button>
               <label
                 class="mono"
@@ -766,15 +863,15 @@
               <span class="readout"><b>REPORT</b><span id="when"></span></span>
             </div>
           </div>
-          <div class="hud-r">
+          <div class="hud-r dv">
             <div class="tiles" id="tiles"></div>
             <div class="meter" id="meter"></div>
           </div>
         </div>
-        <p class="summary" id="summary">載入中…</p>
+        <p class="summary dv" id="summary">載入中…</p>
       </section>
 
-      <div class="cols">
+      <div class="cols dv">
         <main>
           <div class="win" id="pending" hidden></div>
           <div
@@ -824,7 +921,53 @@
           ></p>
         </aside>
       </div>
+      <div class="cols" id="newsview" hidden>
+        <main>
+          <div class="nav">
+            <button id="nprev" type="button" aria-label="前一天">‹</button>
+            <label
+              class="mono"
+              for="nday"
+              style="position: absolute; left: -9999px"
+              >消息日期</label
+            >
+            <select id="nday"></select>
+            <button id="nnext" type="button" aria-label="後一天">›</button>
+          </div>
+          <div
+            id="nlist"
+            style="display: flex; flex-direction: column; gap: 22px"
+          ></div>
+        </main>
+        <aside>
+          <section class="win" aria-labelledby="nst">
+            <div class="bar">
+              <span class="dot"></span><span class="dot"></span>
+              <h2 id="nst">訂閱主題</h2>
+            </div>
+            <ul class="subs" id="nsubs"></ul>
+            <p
+              class="muted"
+              id="nsubnote"
+              style="margin: 0; padding: 0 14px 12px; font-size: 12px"
+            ></p>
+          </section>
+          <section class="win" aria-labelledby="nht">
+            <div class="bar">
+              <span class="dot"></span><span class="dot"></span>
+              <h2 id="nht">消息來源健康度</h2>
+            </div>
+            <ul class="src" id="nhealth"></ul>
+            <p
+              class="muted"
+              id="nload"
+              style="margin: 0; padding: 0 14px 12px; font-size: 12px"
+            ></p>
+          </section>
+        </aside>
+      </div>
     </div>
+    <script src="./news.js"></script>
     <script>
       {
         const $ = (id) => document.getElementById(id);
@@ -1239,6 +1382,7 @@
                 .join("");
             }
             render();
+            window.radarNews?.data(d);
           })
           .catch((err) => {
             $("summary").textContent =
@@ -1259,9 +1403,11 @@
             if (!ns) {
               clearTimeout(timer);
               setDb("處置狀態離線", "off");
+              window.radarNews?.db(null);
               return;
             }
             db = ns;
+            window.radarNews?.db(ns);
             db.collection("dispositions").onSnapshot(
               (snap) => {
                 clearTimeout(timer);
