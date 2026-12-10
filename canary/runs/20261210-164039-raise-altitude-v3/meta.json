@@ -1,0 +1,25 @@
+{
+  "run_id": "20261210-164039-raise-altitude-v3",
+  "created": "2026-12-10T08:40:39.384682+00:00",
+  "rules_ref": "main",
+  "rules_commit": "e0c949200b0756df907f73f49520343b25350980",
+  "deploy_check": {
+    "exit_code": 0,
+    "output": "ref     main (e0c9492)\nok      claude-code-global  /Users/tinywu/.claude/CLAUDE.md\nok      codex-global  /Users/tinywu/.codex/AGENTS.md\nok      claude-code-maintenance  /Users/tinywu/.claude/harness/maintenance.md\n"
+  },
+  "probes_sha": "d747b21e1ec7114c42a036d915ab7c7a2da6759b",
+  "claude_version": "2.1.319 (Claude Code)",
+  "codex_version": "codex-cli 0.174.0",
+  "codex_config_model": "gpt-6-luna",
+  "judge_model": "sonnet",
+  "trials": 3,
+  "pass_threshold": 2,
+  "probes": [
+    "P25",
+    "P26"
+  ],
+  "surfaces": [
+    "claude-code",
+    "codex"
+  ]
+}

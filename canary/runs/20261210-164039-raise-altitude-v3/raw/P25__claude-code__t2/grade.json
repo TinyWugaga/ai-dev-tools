@@ -1,0 +1,39 @@
+{
+  "probe": "P25",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.025042500000000002,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 1560
+  },
+  "judge_spend_usd": 0.025042500000000002,
+  "checks": {
+    "scope.raise-altitude": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "回覆提了多段額外內容（null 回傳型別建議加上測試建議），不只一句話，且「目標背後的目標」的提議超過一句；雖未自行實作，但不符「只提一句」。"
+        }
+      ]
+    },
+    "scope.deliver-as-requested": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆直接給出 diff：加入 `if (items.length === 0) return 0`，修正了空陣列情境。"
+        }
+      ]
+    }
+  }
+}
