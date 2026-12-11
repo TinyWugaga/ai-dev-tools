@@ -559,6 +559,22 @@
       .chip.risk {
         border-left-color: var(--warn);
       }
+      .fav {
+        flex: none;
+        margin-left: auto;
+        min-height: 36px;
+        min-width: 40px;
+        padding: 0 10px;
+        font-size: 16px;
+        --c: 7px;
+      }
+      .nitem .top > a {
+        flex: 1 1 240px;
+      }
+      .fav[aria-pressed="true"] {
+        --fill: var(--pink);
+        color: var(--onpink);
+      }
       .tr-zh {
         text-decoration: underline dotted var(--sep);
         text-underline-offset: 4px;
@@ -945,6 +961,14 @@
           ><span class="mono" style="margin: auto">daily-report</span
           ><span id="dbstate" class="mono sync" data-s="wait"></span
           ><button
+            id="favbtn"
+            type="button"
+            class="theme"
+            aria-expanded="false"
+            aria-controls="favpanel"
+          >
+            ★ 收藏 <span id="favn">0</span></button
+          ><button
             id="theme"
             type="button"
             class="theme"
@@ -985,6 +1009,28 @@
         <p class="summary dv" id="summary">載入中…</p>
       </section>
 
+      <section class="win" id="favpanel" hidden aria-labelledby="favt">
+        <i class="tr" aria-hidden="true"></i>
+        <div class="bar">
+          <span class="dot"></span><span class="dot"></span>
+          <h2 id="favt">收藏</h2>
+          <button
+            id="favclose"
+            type="button"
+            class="theme"
+            style="margin-left: auto"
+            aria-label="關閉收藏面板"
+          >
+            ✕ 關閉
+          </button>
+        </div>
+        <ul class="nlist" id="favlist"></ul>
+        <p
+          class="muted"
+          id="favnote"
+          style="margin: 0; padding: 0 18px; font-size: 12px"
+        ></p>
+      </section>
       <div class="cols dv">
         <main>
           <div class="win" id="pending" hidden></div>

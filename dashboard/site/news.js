@@ -1,5 +1,6 @@
 // 重大消息頁（B 層，只供閱讀）：讀 data.json 的 news，訂閱開關存 Artifact db 的 subscriptions/<topic>。
 // 訂閱改動由下一次每日排程讀取生效；排程沒訂閱的主題不會發出任何 request。
+// 收藏存 db 的 favorites/<key>，存的是當下的快照，消息超過 14 天離開 data.json 後仍看得到。
 window.radarNews = (() => {
   const $ = (id) => document.getElementById(id);
   const esc = (s) =>
@@ -19,6 +20,9 @@ window.radarNews = (() => {
     idx = 0,
     db = null,
     subs = {},
+    favs = {},
+    snap = {},
+    favOpen = false,
     ready = false,
     view = "daily";
 
@@ -53,11 +57,23 @@ window.radarNews = (() => {
     render();
   }
 
+  const favKey = (kind, id) => (kind + "_" + id).replace(/[^a-z0-9_-]/gi, "_");
+  const star = (k, label) =>
+    `<button type="button" class="fav" data-fav="${esc(k)}" aria-pressed="${!!favs[k]}" aria-label="${
+      favs[k] ? "取消收藏" : "收藏"
+    }：${esc(label)}" ${db ? "" : "disabled"}>${favs[k] ? "★" : "☆"}</button>`;
+
   function item(i) {
-    return `<li class="nitem"><a href="${href(i.url)}" target="_blank" rel="noopener">${tr(
+    const k = favKey("i", i.id);
+    snap[k] = {
+      key: k, kind: "news", title: i.title, title_zh: i.title_zh || null, url: i.url,
+      summary: i.summary || null, summary_zh: i.summary_zh || null,
+      meta: [i.vendor, i.published ? i.published.slice(0, 10) : null].filter(Boolean).join(" · "),
+    };
+    return `<li class="nitem"><div class="top"><a href="${href(i.url)}" target="_blank" rel="noopener">${tr(
       i.title_zh,
       i.title,
-    )}</a><div class="chips">${chip(i.vendor)}${i.taiwan ? chip("台灣", "tw") : ""}${
+    )}</a>${star(k, i.title_zh || i.title)}</div><div class="chips">${chip(i.vendor)}${i.taiwan ? chip("台灣", "tw") : ""}${
       i.secondary ? chip("媒體轉述") : ""
     }${i.published ? chip(i.published.slice(0, 10)) : ""}</div>${
       i.summary ? `<p class="muted">${tr(i.summary_zh, i.summary)}</p>` : ""
@@ -77,9 +93,15 @@ window.radarNews = (() => {
       s.license || "無 license",
       s.pushed_at ? "push " + s.pushed_at.slice(0, 10) : null,
     ].filter(Boolean);
+    const k = favKey("s", s.id);
+    snap[k] = {
+      key: k, kind: "skill", title: s.id, title_zh: null, url: s.url,
+      summary: s.description || null, summary_zh: s.description_zh || null,
+      meta: ["★ " + s.stars.toLocaleString(), v ? v.verdict : null].filter(Boolean).join(" · "),
+    };
     return `<li class="nitem"><div class="top"><a href="${href(s.url)}" target="_blank" rel="noopener" class="mono">${esc(
       s.id,
-    )}</a>${head}</div><div class="chips">${facts
+    )}</a>${head}${star(k, s.id)}</div><div class="chips">${facts
       .map((f) => chip(f))
       .join("")}${(s.signals || []).map((x) => chip(x, "risk")).join("")}${(s.readme_flags || [])
       .map((x) => chip("README 提到 " + x, "risk"))
@@ -117,7 +139,31 @@ window.radarNews = (() => {
       : "訂閱設定離線（只能在 claude.ai 上切換）。";
   }
 
+  function renderFavs() {
+    const list = Object.values(favs).sort((a, b) => (b.saved_at || "").localeCompare(a.saved_at || ""));
+    $("favn").textContent = list.length;
+    $("favbtn").setAttribute("aria-expanded", String(favOpen));
+    $("favpanel").hidden = !favOpen;
+    if (!favOpen) return;
+    $("favlist").innerHTML = list.length
+      ? list
+          .map(
+            (f) =>
+              `<li class="nitem"><div class="top"><a href="${href(f.url)}" target="_blank" rel="noopener"${
+                f.kind === "skill" ? ' class="mono"' : ""
+              }>${tr(f.title_zh, f.title)}</a>${star(f.key, f.title_zh || f.title)}</div><div class="chips">${chip(
+                f.kind === "skill" ? "skill／plugin" : "消息",
+              )}${f.meta ? chip(f.meta) : ""}${chip("收藏於 " + (f.saved_at || "").slice(0, 10))}</div>${
+                f.summary ? `<p class="muted">${tr(f.summary_zh, f.summary)}</p>` : ""
+              }</li>`,
+          )
+          .join("")
+      : '<p class="muted pad">還沒有收藏。在重大消息的每一則右側點 ☆ 就會收進來。</p>';
+    $("favnote").textContent = db ? "" : "收藏離線（只能在 claude.ai 上收藏與移除）。";
+  }
+
   function render() {
+    renderFavs();
     if (!ready || view !== "news") return;
     renderSubs();
     const d = day();
@@ -200,6 +246,31 @@ window.radarNews = (() => {
     const b = e.target.closest("button");
     if (!b) return;
     if (b.dataset.view) setView(b.dataset.view);
+    else if (b.id === "favbtn" || b.id === "favclose") {
+      favOpen = b.id === "favbtn" ? !favOpen : false;
+      render();
+      if (favOpen) $("favpanel").scrollIntoView({ block: "nearest" });
+    } else if (b.dataset.fav && db) {
+      const k = b.dataset.fav,
+        prev = favs[k],
+        ref = db.doc("favorites/" + k);
+      try {
+        if (prev) {
+          delete favs[k];
+          render();
+          await ref.delete();
+        } else if (snap[k]) {
+          favs[k] = { ...snap[k], saved_at: new Date().toISOString() };
+          render();
+          await ref.set(favs[k]);
+        }
+      } catch (err) {
+        if (prev) favs[k] = prev;
+        else delete favs[k];
+        render();
+        $("favnote").textContent = "收藏儲存失敗，請再試一次。";
+      }
+    }
     else if (b.id === "nprev" && idx > 0) {
       idx--;
       render();
@@ -239,6 +310,17 @@ window.radarNews = (() => {
     db(ns) {
       db = ns;
       if (!ns) return render();
+      ns.collection("favorites").onSnapshot(
+        (s) => {
+          favs = {};
+          s.docs.forEach((d) => {
+            const v = d.data();
+            if (v && v.key) favs[v.key] = v;
+          });
+          render();
+        },
+        () => render(),
+      );
       ns.collection("subscriptions").onSnapshot(
         (snap) => {
           subs = {};
