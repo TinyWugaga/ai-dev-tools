@@ -802,6 +802,114 @@
         border-color: var(--pink);
         background: repeating-linear-gradient(-45deg, var(--pink) 0 2px, transparent 2px 5px);
       }
+      /* 2026-12-12 參考圖元素：VR 視窗框（頂端亮條、左下斜紋、右下三角）、
+         分隔線元件（菱形＋斜紋＋端點圓）、AIRLOCK 銘牌式數據卡 */
+      .bar {
+        color: var(--onbar);
+        background-image: linear-gradient(var(--line), var(--line)),
+          repeating-linear-gradient(
+            -55deg,
+            var(--pink) 0 4px,
+            transparent 4px 9px
+          );
+        background-size: 100% 1px, 108px 9px;
+        background-position: 0 100%, calc(100% - 22px) calc(100% - 5px);
+      }
+      .bar .dot + .dot {
+        outline-color: var(--onbar);
+      }
+      .win > .bar::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 34%;
+        width: 22%;
+        height: 4px;
+        background: var(--pink);
+        box-shadow: 0 0 14px 3px var(--glow);
+        clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 4px 100%);
+      }
+      .win > .bar {
+        position: relative;
+      }
+      .win {
+        padding-bottom: 12px;
+      }
+      .bar button {
+        color: var(--ink);
+      }
+      .win::after {
+        background: repeating-linear-gradient(
+              -55deg,
+              var(--pink) 0 3px,
+              transparent 3px 7px
+            )
+            no-repeat left 26px bottom 5px / 84px 5px,
+          linear-gradient(to bottom right, transparent 50%, var(--trace) 50%)
+            no-repeat right 30px bottom 6px / 12px 12px,
+          var(--fill);
+      }
+      .rule {
+        display: block;
+        height: 12px;
+        background: radial-gradient(
+              circle,
+              var(--win) 3px,
+              var(--line2) 3.5px 5px,
+              transparent 5.5px
+            )
+            no-repeat right center / 12px 12px,
+          repeating-linear-gradient(-55deg, var(--pink) 0 5px, transparent 5px 10px)
+            no-repeat left 64px center / 150px 8px,
+          linear-gradient(var(--line2), var(--line2)) no-repeat left center /
+            calc(100% - 10px) 1.5px;
+      }
+      .rule::before {
+        content: "◇ ◇ ◇";
+        float: left;
+        margin: -6px 0 0;
+        padding-right: 8px;
+        font-size: 11px;
+        line-height: 24px;
+        letter-spacing: 2px;
+        color: var(--line2);
+        background: var(--win);
+      }
+      .summary {
+        border-top: 0;
+      }
+      .tile {
+        padding: 8px 12px 10px;
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 4px;
+      }
+      .tile span {
+        font-size: 36px;
+        line-height: 1;
+        letter-spacing: 0.02em;
+      }
+      .tile b {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 3px 8px;
+        background: var(--line2);
+        color: var(--win);
+        clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+      }
+      .tile b::after {
+        content: "";
+        flex: 1;
+        min-width: 16px;
+        height: 7px;
+        background: repeating-linear-gradient(-55deg, currentColor 0 3px, transparent 3px 7px);
+      }
+      .tile.hot b,
+      .tile.nm b {
+        background: var(--win);
+        color: var(--ink);
+      }
       @media (max-width: 600px) {
         .tiles {
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -873,6 +981,7 @@
             <div class="meter" id="meter"></div>
           </div>
         </div>
+        <i class="rule dv" aria-hidden="true" style="margin: 4px 24px 0"></i>
         <p class="summary dv" id="summary">載入中…</p>
       </section>
 
