@@ -114,7 +114,7 @@ def build_news(today, warnings):
                      "subscriptions": doc.get("subscriptions", {}),
                      "subscriptions_source": doc.get("subscriptions_source"),
                      "skipped_topics": doc.get("skipped_topics", []), "health": doc.get("health", []),
-                     "items": doc.get("items", []),
+                     "items": doc.get("items", []), "dropped_items": doc.get("dropped_items", []),
                      "skills": [dict(s, verdict=verdicts.get(s["id"])) for s in doc.get("skills", [])],
                      "reading_load": doc.get("reading_load")})
     cfg = ROOT / "news.json"

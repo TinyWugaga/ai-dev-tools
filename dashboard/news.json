@@ -11,19 +11,22 @@
   ],
   "model_patterns": [
     "\\b(Gemini|Gemma|Llama|Muse Spark|GPT|Grok|Mistral|Mixtral|Codestral|DeepSeek|Qwen|Phi|Nova)[ -]?\\d",
+    "\\b(Nano Banana|Veo|Imagen|Lyria|Genie|Sora|DALL-E|Kling|Flux|Midjourney)[ -]?(\\d|Pro\\b|Flash\\b|Ultra\\b)",
     "\\bnew (AI )?models?\\b",
     "\\b(model|模型)\\b.*\\b(release|launch|introduc|推出|發布|釋出)",
     "(推出|發布|釋出).{0,12}模型"
   ],
   "product_verbs": [
     "launch", "introduc", "now available", "available in", "rolling out", "roll out", "expand", "coming to",
-    "new feature", "announc", "pricing", "推出", "開放", "上線", "支援", "登場", "擴大", "降價", "漲價"
+    "new feature", "announc", "pricing", "comes to", "brings", "is here", "now in", "arrives", "new", "推出", "開放", "上線", "支援", "登場", "擴大", "降價", "漲價"
   ],
   "taiwan_terms": ["Taiwan", "台灣", "臺灣"],
   "max_items_per_topic": 20,
   "feeds": [
     {"id": "google-ai-blog", "url": "https://blog.google/technology/ai/rss/", "vendor": "Google", "topics": ["models", "products"]},
     {"id": "deepmind-blog", "url": "https://deepmind.google/blog/feed", "vendor": "Google DeepMind", "topics": ["models", "products"]},
+    {"id": "google-gemini-models", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/rss/", "vendor": "Google", "topics": ["models", "products"]},
+    {"id": "google-gemini-app", "url": "https://blog.google/innovation-and-ai/products/gemini-app/rss/", "vendor": "Google", "topics": ["models", "products"]},
     {"id": "meta-newsroom", "url": "https://about.fb.com/news/feed/", "vendor": "Meta", "topics": ["models", "products"], "require_ai": true},
     {"id": "openai-news", "url": "https://openai.com/news/rss.xml", "vendor": "OpenAI", "topics": ["models", "products"]},
     {"id": "ithome", "url": "https://www.ithome.com.tw/rss", "vendor": "iThome", "topics": ["models", "products"], "require_ai": true, "secondary": true}

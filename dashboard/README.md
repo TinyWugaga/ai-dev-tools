@@ -61,6 +61,7 @@
 - 主題（受控詞彙）：`models` 他廠新模型、`products` AI 產品與服務動態、`skills` 熱門 skill／plugin。同一則消息先歸 `models`，其餘有產品動作的歸 `products`；提到台灣的排前面。
 - 訂閱：頁面寫 db `subscriptions/<topic>` = `{topic, enabled, at}`，每日任務讀出後寫 `data/subscriptions.json`。沒訂閱的主題不發任何 request；檔案不存在時用 `news.json` 的 `default`。
 - 熱門 repo：每天存 star 快照，增量 ≥ `min_daily_delta`／日算暴增；近 `new_repo_days` 天建立且 star ≥ `min_new_repo_stars` 算新竄起。第一次執行沒有快照，只會有新 repo。
+- 沒對到主題規則的消息不丟棄紀錄：標題寫進 `dropped_items`（最多 80 則），頁面「已濾掉」清單用來檢查漏判。
 - 新增 feed 要同步把主機加進 `.claude/settings.json` 的 `sandbox.network.allowedDomains`。
 - `data.json` 的 `news` 是頂層欄位，`days` 與 `schema_version` 不變。
 

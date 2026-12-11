@@ -151,6 +151,20 @@ window.radarNews = (() => {
           d.skills.length,
         ),
       );
+    const dropped = d.dropped_items || [];
+    if (dropped.length)
+      parts.push(
+        `<section class="win"><details><summary>已濾掉 ${dropped.length} 則（沒對到主題規則，用來檢查漏判）</summary><ul class="nlist">${dropped
+          .map(
+            (x) =>
+              `<li class="nitem"><a href="${href(x.url)}" target="_blank" rel="noopener">${esc(
+                x.title || x.url,
+              )}</a><div class="chips">${chip(x.source)}${
+                x.published ? chip(x.published.slice(0, 10)) : ""
+              }</div></li>`,
+          )
+          .join("")}</ul></details></section>`,
+      );
     if (d.skipped_topics.length)
       parts.push(
         `<p class="muted">沒訂閱、這天沒抓：${d.skipped_topics
