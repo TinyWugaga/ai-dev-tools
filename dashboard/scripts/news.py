@@ -94,12 +94,12 @@ def parse_feed(body):
 
 
 def classify(entry, feed, enabled, rx):
-    """新模型優先；其餘有產品動作的歸產品動態；都不符合回 None。"""
+    """新模型只看標題（摘要常順帶提到模型名，例如客戶案例）；其餘有產品動作的歸產品動態；都不符合回 None。"""
     text = "%s %s" % (entry["title"], entry["summary"])
     if feed.get("require_ai") and not rx["ai"].search(text):
         return None
     topics = [t for t in feed["topics"] if t in enabled]
-    if "models" in topics and any(p.search(text) for p in rx["models"]):
+    if "models" in topics and any(p.search(entry["title"]) for p in rx["models"]):
         return "models"
     if "products" in topics and rx["products"].search(text):
         return "products"

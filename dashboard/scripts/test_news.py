@@ -74,6 +74,13 @@ class FeedTest(unittest.TestCase):
         self.assertEqual(items, [])
         self.assertEqual(health[0]["status"], "ok")
 
+    def test_model_name_in_summary_only_is_not_a_model_launch(self):
+        body = ("<rss><item><title>Perplexity builds AI search with Codex</title><link>l</link>"
+                "<description>Users complete tasks with GPT-6 Astra.</description>"
+                "<pubDate>Wed, 10 Dec 2026 01:00:00 GMT</pubDate></item></rss>")
+        (items, _, dropped), _ = self.run_feeds({"models", "products"}, body=body)
+        self.assertEqual((items, dropped), ([], 1))
+
     def test_require_ai_drops_non_ai(self):
         feed = {"id": "f", "url": "u", "vendor": "V", "topics": ["products"], "require_ai": True}
         body = "<rss><item><title>新店開幕推出優惠</title><link>l</link><pubDate>Wed, 10 Dec 2026 01:00:00 GMT</pubDate></item></rss>"

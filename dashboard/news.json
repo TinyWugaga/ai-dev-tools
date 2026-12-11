@@ -23,7 +23,7 @@
   "max_items_per_topic": 20,
   "feeds": [
     {"id": "google-ai-blog", "url": "https://blog.google/technology/ai/rss/", "vendor": "Google", "topics": ["models", "products"]},
-    {"id": "deepmind-blog", "url": "https://deepmind.google/blog/rss.xml", "vendor": "Google DeepMind", "topics": ["models", "products"]},
+    {"id": "deepmind-blog", "url": "https://deepmind.google/blog/feed", "vendor": "Google DeepMind", "topics": ["models", "products"]},
     {"id": "meta-newsroom", "url": "https://about.fb.com/news/feed/", "vendor": "Meta", "topics": ["models", "products"], "require_ai": true},
     {"id": "openai-news", "url": "https://openai.com/news/rss.xml", "vendor": "OpenAI", "topics": ["models", "products"]},
     {"id": "ithome", "url": "https://www.ithome.com.tw/rss", "vendor": "iThome", "topics": ["models", "products"], "require_ai": true, "secondary": true}
