@@ -30,6 +30,9 @@
       - 可以試：有 license、近 90 天有 push、沒有上一項的風險，且和 ../deps.yaml 列的 skill 功能不重疊。
       - 其餘一律先觀察（例如沒有 license、剛建立、功能和現有 skill 重疊）。
       每條 reasons 要指出 README 內容或 signals 的具體依據；沒有 readme 欄位的項目不寫 verdict。
+   d. 把 data/news/<今天>.json 裡英文的 items[].title、items[].summary、skills[].description 翻成繁體中文，
+      寫 data/news/<今天>-zh.json：{"schema_version": 1, "date": "<今天>", "items": {"<id>": {"title": "…", "summary": "…"}},
+      "skills": {"<owner/repo>": {"description": "…"}}}。原文已是中文的不寫；產品與模型名保留英文。
 6. 執行 python3 scripts/build_data.py，產生 data/site/data.json；有 warn 行就修 cards.json 或 verdicts.json 再跑一次。
 7. 發布到 Artifact「AI 更新雷達」（slug f3791783-c600-4dcb-bd51-eeec313bf751）：先用 get_artifact 取得 version 與 read，
    再用 publish_files 只送一個檔案 {as: "data.json", path: <data/site/data.json 的絕對路徑>}，base_version 用剛取得的 version，

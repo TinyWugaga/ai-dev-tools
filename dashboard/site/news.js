@@ -26,6 +26,11 @@ window.radarNews = (() => {
     if (localStorage.getItem("radar-view") === "news") view = "news";
   } catch (e) {}
 
+  // 有中文譯文就顯示譯文，原文放 title 讓滑鼠停留時看
+  const tr = (zh, orig) =>
+    zh && zh !== orig
+      ? `<span class="tr-zh" title="${esc(orig)}">${esc(zh)}</span>`
+      : esc(orig);
   const chip = (t, cls = "") => `<span class="chip ${cls}">${esc(t)}</span>`;
   const day = () => news.days[idx];
   const effective = (t) => {
@@ -49,12 +54,13 @@ window.radarNews = (() => {
   }
 
   function item(i) {
-    return `<li class="nitem"><a href="${href(i.url)}" target="_blank" rel="noopener">${esc(
+    return `<li class="nitem"><a href="${href(i.url)}" target="_blank" rel="noopener">${tr(
+      i.title_zh,
       i.title,
     )}</a><div class="chips">${chip(i.vendor)}${i.taiwan ? chip("台灣", "tw") : ""}${
       i.secondary ? chip("媒體轉述") : ""
     }${i.published ? chip(i.published.slice(0, 10)) : ""}</div>${
-      i.summary ? `<p class="muted">${esc(i.summary)}</p>` : ""
+      i.summary ? `<p class="muted">${tr(i.summary_zh, i.summary)}</p>` : ""
     }</li>`;
   }
 
@@ -73,11 +79,11 @@ window.radarNews = (() => {
     ].filter(Boolean);
     return `<li class="nitem"><div class="top"><a href="${href(s.url)}" target="_blank" rel="noopener" class="mono">${esc(
       s.id,
-    )}</a>${head}</div>${s.description ? `<p>${esc(s.description)}</p>` : ""}<div class="chips">${facts
+    )}</a>${head}</div><div class="chips">${facts
       .map((f) => chip(f))
       .join("")}${(s.signals || []).map((x) => chip(x, "risk")).join("")}${(s.readme_flags || [])
       .map((x) => chip("README 提到 " + x, "risk"))
-      .join("")}</div>${
+      .join("")}</div>${s.description ? `<p>${tr(s.description_zh, s.description)}</p>` : ""}${
       v
         ? `<ul class="why">${v.reasons.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>${
             v.overlaps ? `<p class="muted">和現有的重疊：${esc(v.overlaps)}</p>` : ""

@@ -75,4 +75,6 @@
                "reasons": ["指出 README 或 signals 的依據"], "overlaps": "重疊的現有 skill 或 null"}]}
 ```
 
+每日任務另寫 `data/news/<日期>-zh.json`，放英文標題、摘要、repo 描述的繁中翻譯（key 是 item 的 `id` 與 repo 的 `owner/repo`）；頁面顯示譯文，滑鼠停留顯示原文。
+
 `build_data.py` 遇到 verdict 不在三個值內、id 不在當天清單、或缺 reasons 就印 `warn`。
