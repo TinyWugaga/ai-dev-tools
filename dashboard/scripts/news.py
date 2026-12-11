@@ -29,6 +29,7 @@ OUT = DATA / "news"
 SCHEMA_VERSION = 1
 FIRST_RUN_DAYS = 7
 README_TOP = 3
+MAX_DROPPED = 80  # 頁面上的「已濾掉」清單，用來抓漏判
 README_MAX = 12000
 SEARCH_PAUSE = 7  # 未驗證的 search API 每分鐘 10 次
 RISK_TERMS = {
@@ -94,12 +95,12 @@ def parse_feed(body):
 
 
 def classify(entry, feed, enabled, rx):
-    """新模型優先；其餘有產品動作的歸產品動態；都不符合回 None。"""
+    """新模型只看標題（摘要常順帶提到模型名，例如客戶案例）；其餘有產品動作的歸產品動態；都不符合回 None。"""
     text = "%s %s" % (entry["title"], entry["summary"])
     if feed.get("require_ai") and not rx["ai"].search(text):
         return None
     topics = [t for t in feed["topics"] if t in enabled]
-    if "models" in topics and any(p.search(text) for p in rx["models"]):
+    if "models" in topics and any(p.search(entry["title"]) for p in rx["models"]):
         return "models"
     if "products" in topics and rx["products"].search(text):
         return "products"
@@ -114,7 +115,7 @@ def fetch_feeds(cfg, enabled, state, now, fetch=lambda u: get(u, allow_partial=T
     rx = {"ai": term_re(cfg["ai_terms"]), "products": term_re(cfg["product_verbs"]),
           "models": [re.compile(p, re.I) for p in cfg["model_patterns"]]}
     taiwan = term_re(cfg["taiwan_terms"])
-    items, health, dropped = [], [], 0
+    items, health, dropped = [], [], []
     for feed in cfg["feeds"]:
         if not set(feed["topics"]) & enabled:
             continue
@@ -139,7 +140,8 @@ def fetch_feeds(cfg, enabled, state, now, fetch=lambda u: get(u, allow_partial=T
         for e in fresh:
             topic = classify(e, feed, enabled, rx)
             if not topic:
-                dropped += 1
+                dropped.append({"source": feed["id"], "title": e["title"], "url": e["link"],
+                                "published": e["published"]})
                 continue
             kept += 1
             items.append({"id": news_id(feed["id"], e["link"]), "topic": topic, "source": feed["id"],
@@ -288,7 +290,7 @@ def main():
 
     subs, subs_source = load_subs(cfg, args.subs)
     enabled = {k for k, v in subs.items() if v}
-    items, health, dropped = fetch_feeds(cfg, enabled, state, now) if enabled & {"models", "products"} else ([], [], 0)
+    items, health, dropped = fetch_feeds(cfg, enabled, state, now) if enabled & {"models", "products"} else ([], [], [])
     skills, chars = [], 0
     if "skills" in enabled:
         skills, h = fetch_skills(cfg, state, now)
@@ -296,7 +298,8 @@ def main():
         chars = attach_readmes(skills, OUT / "readme" / today)
     doc = {"schema_version": SCHEMA_VERSION, "date": today, "generated_at": now.isoformat(timespec="seconds"),
            "subscriptions": subs, "subscriptions_source": subs_source,
-           "skipped_topics": sorted(set(subs) - enabled), "health": health, "dropped": dropped,
+           "skipped_topics": sorted(set(subs) - enabled), "health": health, "dropped": len(dropped),
+           "dropped_items": dropped[:MAX_DROPPED],
            "items": items, "skills": skills,
            "reading_load": {"chars": chars + sum(len(i["title"]) + len(i["summary"]) for i in items),
                             "note": "每日任務要讀的文字量（README＋消息標題摘要），用來估 token；不是實測用量"}}

@@ -2,7 +2,8 @@
 """把每日報告與建議卡彙整成 dashboard 頁面讀的 data/site/data.json。
 
 輸入：data/reports/<日期>.md（來源健康度表）與 data/reports/<日期>-cards.json（建議卡，格式見 README）。
-另讀 data/news/<日期>.json（news.py）與 <日期>-verdicts.json（每日任務對熱門 skill 的判讀），放在頂層 news。
+另讀 data/news/<日期>.json（news.py）、<日期>-verdicts.json（每日任務對熱門 skill 的判讀）
+與 <日期>-zh.json（英文標題、摘要、描述的繁中翻譯），放在頂層 news。
 輸出：data/site/data.json。只讀寫 dashboard/data/，不碰網路。
 """
 import argparse
@@ -21,7 +22,7 @@ CARD_FIELDS = ["key", "urgency", "kind", "title", "source_ids", "evidence_source
                "intents", "reasoning", "suggested_change", "confidence", "would_be_wrong_if"]
 OBS_FIELDS = ["key", "title", "source_ids", "evidence_source", "evidence_current", "reasoning"]
 DATE_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})(-cards\.json|\.md)$")
-NEWS_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})(-verdicts)?\.json$")
+NEWS_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})(?:-(verdicts|zh))?\.json$")
 NEWS_DAYS = 14
 VERDICTS = ["可以試", "先觀察", "不建議"]
 
@@ -88,7 +89,7 @@ def build_news(today, warnings):
     for p in sorted((DATA / "news").glob("*.json")) if (DATA / "news").is_dir() else []:
         m = NEWS_RE.match(p.name)
         if m:
-            files.setdefault(m.group(1), {})["verdicts" if m.group(2) else "news"] = p
+            files.setdefault(m.group(1), {})[m.group(2) or "news"] = p
     since = (today - dt.timedelta(days=NEWS_DAYS - 1)).isoformat()
     days = []
     for date in sorted(files):
@@ -110,12 +111,20 @@ def build_news(today, warnings):
                     warnings.append("%s：verdict %s 缺 reasons" % (date, v.get("id")))
                 else:
                     verdicts[v["id"]] = v
+        zh = {}
+        if "zh" in files[date]:
+            zh = load_json(files[date]["zh"], warnings, "%s：zh" % date) or {}
+        tr_items, tr_skills = zh.get("items", {}), zh.get("skills", {})
+        items = [dict(i, title_zh=tr_items.get(i["id"], {}).get("title"),
+                      summary_zh=tr_items.get(i["id"], {}).get("summary")) for i in doc.get("items", [])]
         days.append({"date": date, "generated_at": doc.get("generated_at"),
                      "subscriptions": doc.get("subscriptions", {}),
                      "subscriptions_source": doc.get("subscriptions_source"),
                      "skipped_topics": doc.get("skipped_topics", []), "health": doc.get("health", []),
-                     "items": doc.get("items", []),
-                     "skills": [dict(s, verdict=verdicts.get(s["id"])) for s in doc.get("skills", [])],
+                     "items": items, "dropped_items": doc.get("dropped_items", []),
+                     "skills": [dict(s, verdict=verdicts.get(s["id"]),
+                                     description_zh=tr_skills.get(s["id"], {}).get("description"))
+                                for s in doc.get("skills", [])],
                      "reading_load": doc.get("reading_load")})
     cfg = ROOT / "news.json"
     topics = json.loads(cfg.read_text(encoding="utf-8"))["topics"] if cfg.exists() else {}

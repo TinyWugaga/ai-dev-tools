@@ -55,7 +55,7 @@ class FeedTest(unittest.TestCase):
         (items, health, dropped), _ = self.run_feeds({"models", "products"})
         self.assertEqual([i["topic"] for i in items], ["products", "models"])
         self.assertTrue(items[0]["taiwan"])
-        self.assertEqual(dropped, 1)  # sustainability report；九月那則在首跑窗外，不計
+        self.assertEqual(len(dropped), 1)  # sustainability report；九月那則在首跑窗外，不計
         self.assertEqual(health[0]["status"], "baseline")
 
     def test_unsubscribed_topic_not_emitted(self):
@@ -74,11 +74,31 @@ class FeedTest(unittest.TestCase):
         self.assertEqual(items, [])
         self.assertEqual(health[0]["status"], "ok")
 
+    def test_model_name_in_summary_only_is_not_a_model_launch(self):
+        body = ("<rss><item><title>Perplexity builds AI search with Codex</title><link>l</link>"
+                "<description>Users complete tasks with GPT-6 Astra.</description>"
+                "<pubDate>Wed, 10 Dec 2026 01:00:00 GMT</pubDate></item></rss>")
+        (items, _, dropped), _ = self.run_feeds({"models", "products"}, body=body)
+        self.assertEqual((items, len(dropped)), ([], 1))
+
+    def test_product_model_names_and_casual_verbs(self):
+        body = ("<rss><item><title>Nano Banana 3 comes to Search</title><link>a</link>"
+                "<pubDate>Wed, 10 Dec 2026 01:00:00 GMT</pubDate></item>"
+                "<item><title>Gemini app brings image layers</title><link>b</link>"
+                "<pubDate>Wed, 10 Dec 2026 01:00:00 GMT</pubDate></item></rss>")
+        (items, _, dropped), _ = self.run_feeds({"models", "products"}, body=body)
+        self.assertEqual([i["topic"] for i in items], ["models", "products"])
+        self.assertEqual(dropped, [])
+
+    def test_dropped_titles_are_kept_for_audit(self):
+        (_, _, dropped), _ = self.run_feeds({"models", "products"})
+        self.assertEqual([d["title"] for d in dropped], ["Our 2026 sustainability report"])
+
     def test_require_ai_drops_non_ai(self):
         feed = {"id": "f", "url": "u", "vendor": "V", "topics": ["products"], "require_ai": True}
         body = "<rss><item><title>新店開幕推出優惠</title><link>l</link><pubDate>Wed, 10 Dec 2026 01:00:00 GMT</pubDate></item></rss>"
         (items, _, dropped), _ = self.run_feeds({"products"}, body=body, feed=feed)
-        self.assertEqual((items, dropped), ([], 1))
+        self.assertEqual((items, len(dropped)), ([], 1))
 
     def test_ai_term_needs_word_boundary(self):
         self.assertIsNone(news.term_re(CFG["ai_terms"]).search("the main said"))
