@@ -41,8 +41,9 @@ RISK_TERMS = {
 }
 
 
-def term_re(terms):
-    parts = [r"\b%s\b" % re.escape(t) if t.isascii() else re.escape(t) for t in terms]
+def term_re(terms, inflect=False):
+    tail = r"(e|es|s|ed|d|ing)?\b" if inflect else r"\b"
+    parts = [r"\b%s%s" % (re.escape(t), tail) if t.isascii() else re.escape(t) for t in terms]
     return re.compile("|".join(parts), re.I | re.A)
 
 
@@ -104,7 +105,8 @@ def classify(entry, feed, enabled, rx):
     if feed.get("require_ai") and not rx["ai"].search(text):
         return None
     topics = [t for t in feed["topics"] if t in enabled]
-    if "models" in topics and any(p.search(title) for p in rx["models"]):
+    if ("models" in topics and any(p.search(title) for p in rx["models"])
+            and not any(p.search(title) for p in rx["model_exclude"])):
         return "models"
     if "products" in topics and rx["products"].search(text):
         return "products"
@@ -116,8 +118,9 @@ def news_id(*parts):
 
 
 def fetch_feeds(cfg, enabled, state, now, fetch=lambda u: get(u, allow_partial=True)):
-    rx = {"ai": term_re(cfg["ai_terms"]), "products": term_re(cfg["product_verbs"]),
-          "models": [re.compile(p, re.I | re.A) for p in cfg["model_patterns"]]}
+    rx = {"ai": term_re(cfg["ai_terms"]), "products": term_re(cfg["product_verbs"], inflect=True),
+          "models": [re.compile(p, re.I | re.A) for p in cfg["model_patterns"]],
+          "model_exclude": [re.compile(p, re.I | re.A) for p in cfg.get("model_exclude_patterns", [])]}
     taiwan = term_re(cfg["taiwan_terms"])
     items, health, dropped = [], [], []
     for feed in cfg["feeds"]:
