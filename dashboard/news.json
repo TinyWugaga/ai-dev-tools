@@ -9,6 +9,9 @@
     "AI", "Gemini", "Gemma", "ChatGPT", "GPT", "Claude", "Llama", "Meta AI", "Muse", "Copilot", "Grok",
     "Mistral", "DeepSeek", "Qwen", "LLM", "agent", "生成式", "人工智慧", "大模型", "語言模型"
   ],
+  "model_exclude_patterns": [
+    "^(how|why)\\b", "\\b(uses?|used|using|powered by|built (on|with))\\b"
+  ],
   "model_patterns": [
     "\\b(Gemini|Gemma|Llama|Muse Spark|GPT|Grok|Mistral|Mixtral|Codestral|DeepSeek|Qwen|Phi|Nova)[ -]?\\d",
     "\\b(Nano Banana|Veo|Imagen|Lyria|Genie|Sora|DALL-E|Kling|Flux|Midjourney)[ -]?(\\d|Pro\\b|Flash\\b|Ultra\\b)",
@@ -24,7 +27,7 @@
   "max_items_per_topic": 20,
   "feeds": [
     {"id": "google-ai-blog", "url": "https://blog.google/technology/ai/rss/", "vendor": "Google", "topics": ["models", "products"]},
-    {"id": "deepmind-blog", "url": "https://deepmind.google/blog/feed", "vendor": "Google DeepMind", "topics": ["models", "products"]},
+    {"id": "google-deepmind", "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/rss/", "vendor": "Google DeepMind", "topics": ["models", "products"]},
     {"id": "google-gemini-models", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/rss/", "vendor": "Google", "topics": ["models", "products"]},
     {"id": "google-gemini-app", "url": "https://blog.google/innovation-and-ai/products/gemini-app/rss/", "vendor": "Google", "topics": ["models", "products"]},
     {"id": "meta-newsroom", "url": "https://about.fb.com/news/feed/", "vendor": "Meta", "topics": ["models", "products"], "require_ai": true},

@@ -90,6 +90,15 @@ class FeedTest(unittest.TestCase):
         self.assertEqual([i["topic"] for i in items], ["models", "products"])
         self.assertEqual(dropped, [])
 
+    def test_customer_story_with_model_name_is_not_a_model_launch(self):
+        body = ("<rss><item><title>How Mozilla used GPT-6 Cyber to harden Firefox</title><link>a</link>"
+                "<pubDate>Wed, 10 Dec 2026 01:00:00 GMT</pubDate></item>"
+                "<item><title>Acme launches support agent powered by Gemini 4</title><link>b</link>"
+                "<pubDate>Wed, 10 Dec 2026 01:00:00 GMT</pubDate></item></rss>")
+        (items, _, dropped), _ = self.run_feeds({"models", "products"}, body=body)
+        self.assertEqual([i["topic"] for i in items], ["products"])
+        self.assertEqual([d["title"] for d in dropped], ["How Mozilla used GPT-6 Cyber to harden Firefox"])
+
     def test_dropped_titles_are_kept_for_audit(self):
         (_, _, dropped), _ = self.run_feeds({"models", "products"})
         self.assertEqual([d["title"] for d in dropped], ["Our 2026 sustainability report"])
@@ -102,6 +111,11 @@ class FeedTest(unittest.TestCase):
 
     def test_ai_term_needs_word_boundary(self):
         self.assertIsNone(news.term_re(CFG["ai_terms"]).search("the main said"))
+
+    def test_product_verb_stems_match_inflections(self):
+        rx = news.term_re(CFG["product_verbs"], inflect=True)
+        for t in ["Introducing Gemini Live", "OpenAI launches Atlas", "Meta announced Muse", "Rolling out today"]:
+            self.assertIsNotNone(rx.search(t), t)
 
     def test_ai_term_next_to_cjk(self):
         self.assertIsNotNone(news.term_re(CFG["ai_terms"]).search("推出開放權重AI模型"))
