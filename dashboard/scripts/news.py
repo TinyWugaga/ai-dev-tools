@@ -43,7 +43,10 @@ RISK_TERMS = {
 
 def term_re(terms):
     parts = [r"\b%s\b" % re.escape(t) if t.isascii() else re.escape(t) for t in terms]
-    return re.compile("|".join(parts), re.I)
+    return re.compile("|".join(parts), re.I | re.A)
+
+
+DASHES = str.maketrans({"\u2010": "-", "\u2011": "-", "\u2013": "-", "\u2014": "-", "\u00a0": " "})
 
 
 def strip_tags(s):
@@ -96,11 +99,12 @@ def parse_feed(body):
 
 def classify(entry, feed, enabled, rx):
     """新模型只看標題（摘要常順帶提到模型名，例如客戶案例）；其餘有產品動作的歸產品動態；都不符合回 None。"""
-    text = "%s %s" % (entry["title"], entry["summary"])
+    title = entry["title"].translate(DASHES)
+    text = "%s %s" % (title, entry["summary"].translate(DASHES))
     if feed.get("require_ai") and not rx["ai"].search(text):
         return None
     topics = [t for t in feed["topics"] if t in enabled]
-    if "models" in topics and any(p.search(entry["title"]) for p in rx["models"]):
+    if "models" in topics and any(p.search(title) for p in rx["models"]):
         return "models"
     if "products" in topics and rx["products"].search(text):
         return "products"
@@ -113,7 +117,7 @@ def news_id(*parts):
 
 def fetch_feeds(cfg, enabled, state, now, fetch=lambda u: get(u, allow_partial=True)):
     rx = {"ai": term_re(cfg["ai_terms"]), "products": term_re(cfg["product_verbs"]),
-          "models": [re.compile(p, re.I) for p in cfg["model_patterns"]]}
+          "models": [re.compile(p, re.I | re.A) for p in cfg["model_patterns"]]}
     taiwan = term_re(cfg["taiwan_terms"])
     items, health, dropped = [], [], []
     for feed in cfg["feeds"]:

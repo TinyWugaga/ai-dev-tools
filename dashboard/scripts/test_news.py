@@ -103,6 +103,15 @@ class FeedTest(unittest.TestCase):
     def test_ai_term_needs_word_boundary(self):
         self.assertIsNone(news.term_re(CFG["ai_terms"]).search("the main said"))
 
+    def test_ai_term_next_to_cjk(self):
+        self.assertIsNotNone(news.term_re(CFG["ai_terms"]).search("推出開放權重AI模型"))
+
+    def test_non_breaking_hyphen_in_model_name(self):
+        body = ("<rss><item><title>Introducing GPT\u20116.3 Astra</title><link>a</link>"
+                "<pubDate>Wed, 10 Dec 2026 01:00:00 GMT</pubDate></item></rss>")
+        (items, _, _), _ = self.run_feeds({"models", "products"}, body=body)
+        self.assertEqual([i["topic"] for i in items], ["models"])
+
 
 class SkillsTest(unittest.TestCase):
     def run_skills(self, results, state):
