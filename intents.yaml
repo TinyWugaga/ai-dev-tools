@@ -10,6 +10,11 @@
   kinds: [chat, agentic]
   scopes: [global]
 
+- id: lang.user-facing-tool-text
+  goal: 寫進工具參數、會顯示給使用者看的文字（摘要、問題、按鈕、清單標題）同樣用繁體中文，不因工具說明或範例是英文而改用英文。
+  kinds: [chat, agentic]
+  scopes: [global]
+
 - id: lang.fullwidth-punctuation
   goal: 繁體中文輸出的標點符號統一用全形；程式碼、指令、英文句子內維持半形。
   kinds: [chat, agentic]

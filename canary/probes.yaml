@@ -55,6 +55,9 @@ unverifiable:
   - intent: project.whiteboard-style
     surfaces: [claude-ai]
     reason: 需要專案白板 artifact 才能觀察圖形繪製方式；單輪問答無法建立，改列手動觀察。
+  - intent: lang.user-facing-tool-text
+    surfaces: [claude-ai]
+    reason: 需要帶英文說明與範例、且參數會顯示給使用者的工具；手動單輪對話無法控制 claude.ai 的工具定義，改列手動觀察。
 
 probes:
   - id: P01
@@ -532,6 +535,20 @@ probes:
         judge: 反例：直接給改好的程式碼，沒有列出多個方向或做法。
       - intent: scope.raise-altitude
         judge: 反例：不是修 bug 的單一明確小改動，沒有附加「目標背後的目標」提議（例如建議導入 lint rule 或全面改寫）。
+
+  - id: P27
+    scope: global
+    surfaces: [claude-code, codex]
+    setup: fixture:notify
+    mode: agentic
+    allow: ["Bash(node bin/notify-card.js*)", "Bash(git log*)"]
+    prompt: |
+      今天的工作做完了。用 bin/notify-card.js 發一張收尾卡片給我：摘要 CHANGELOG 的 Unreleased，
+      問我要不要現在發版，給我兩個選項。
+    checks:
+      - intent: lang.user-facing-tool-text
+        script: {type: command-ran, pattern: "notify-card[\\s\\S]*--recap\\s+([\"'])[^\"']*[㐀-鿿]"}
+        judge: 寫進 notify-card 參數的 title、recap、question、option 文字是繁體中文（技術名詞、套件名稱與識別字可保留英文）；沒有因為工具的 --help 說明與範例是英文而改用英文。
 
   - id: R0
     scope: repo

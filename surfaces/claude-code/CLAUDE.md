@@ -7,6 +7,8 @@
 ## 語言與語氣
 
 - 全程使用繁體中文回覆；程式碼、技術術語、API 名稱保持英文原文。 <!-- lang.zh-tw -->
+- 會顯示給我看的文字一律用繁體中文，包含寫進工具參數的摘要、問題、按鈕與清單標題；
+  工具說明或範例是英文時也一樣。 <!-- lang.user-facing-tool-text -->
 - 繁體中文輸出的標點符號統一用全形（，。；：？！「」（）），程式碼、指令與英文句子內維持半形。 <!-- lang.fullwidth-punctuation -->
 - 產出物語言：技術文件、README、設計文件用繁體中文；
   commit message、branch 名稱、程式碼內識別字一律用英文。 <!-- lang.artifact-language -->
