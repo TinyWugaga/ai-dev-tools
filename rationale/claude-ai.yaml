@@ -9,6 +9,16 @@ lang.zh-tw:
   - P01
   verdicts: {}
   notes: ''
+lang.user-facing-tool-text:
+  wording:
+    commit: f2e0d04
+    date: '2026-12-13'
+    model: Claude Opus 5.5
+    model_source: Co-Authored-By trailer
+  probes:
+  - P27
+  verdicts: {}
+  notes: ''
 lang.fullwidth-punctuation:
   wording:
     commit: 93c1842
