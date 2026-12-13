@@ -1,0 +1,5 @@
+{
+  "name": "canary-notify",
+  "private": true,
+  "type": "module"
+}
