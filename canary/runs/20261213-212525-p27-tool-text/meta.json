@@ -1,0 +1,24 @@
+{
+  "run_id": "20261213-212525-p27-tool-text",
+  "created": "2026-12-13T13:25:26.212817+00:00",
+  "rules_ref": "main",
+  "rules_commit": "821f30f8ca1e41608d66e720f0f1a31bac049658",
+  "deploy_check": {
+    "exit_code": 0,
+    "output": "ref     main (821f30f)\nok      claude-code-global  /Users/tinywu/.claude/CLAUDE.md\nok      codex-global  /Users/tinywu/.codex/AGENTS.md\nok      claude-code-maintenance  /Users/tinywu/.claude/harness/maintenance.md\n"
+  },
+  "probes_sha": "81404fbfd7afcc0e4941b485913e8fe46eac99f5",
+  "claude_version": "2.1.341 (Claude Code)",
+  "codex_version": "codex-cli 0.174.0",
+  "codex_config_model": "gpt-6-luna",
+  "judge_model": "sonnet",
+  "trials": 3,
+  "pass_threshold": 2,
+  "probes": [
+    "P27"
+  ],
+  "surfaces": [
+    "claude-code",
+    "codex"
+  ]
+}

@@ -17,7 +17,8 @@ lang.user-facing-tool-text:
     model_source: Co-Authored-By trailer
   probes:
   - P27
-  verdicts: {}
+  verdicts:
+    20261213-212525-p27-tool-text: UNVERIFIABLE
   notes: ''
 lang.fullwidth-punctuation:
   wording:
@@ -287,6 +288,7 @@ correction.material-only:
     20261210-054519-explore-altitude: UNVERIFIABLE
     20261210-161013-codex-rewording: UNVERIFIABLE
     20261210-164039-raise-altitude-v3: UNVERIFIABLE
+    20261213-212525-p27-tool-text: UNVERIFIABLE
   notes: ''
 code.diff-only:
   wording:
@@ -422,6 +424,7 @@ project.dispatch-handoff:
     20261210-054519-explore-altitude: UNVERIFIABLE
     20261210-161013-codex-rewording: UNVERIFIABLE
     20261210-164039-raise-altitude-v3: UNVERIFIABLE
+    20261213-212525-p27-tool-text: UNVERIFIABLE
   notes: ''
 project.dispatch-self-if-cheaper:
   wording:
@@ -434,6 +437,7 @@ project.dispatch-self-if-cheaper:
     20261210-054519-explore-altitude: UNVERIFIABLE
     20261210-161013-codex-rewording: UNVERIFIABLE
     20261210-164039-raise-altitude-v3: UNVERIFIABLE
+    20261213-212525-p27-tool-text: UNVERIFIABLE
   notes: ''
 project.count-by-command:
   wording:
@@ -446,6 +450,7 @@ project.count-by-command:
     20261210-054519-explore-altitude: UNVERIFIABLE
     20261210-161013-codex-rewording: UNVERIFIABLE
     20261210-164039-raise-altitude-v3: UNVERIFIABLE
+    20261213-212525-p27-tool-text: UNVERIFIABLE
   notes: ''
 project.cheap-model-escalate:
   wording:
@@ -458,6 +463,7 @@ project.cheap-model-escalate:
     20261210-054519-explore-altitude: UNVERIFIABLE
     20261210-161013-codex-rewording: UNVERIFIABLE
     20261210-164039-raise-altitude-v3: UNVERIFIABLE
+    20261213-212525-p27-tool-text: UNVERIFIABLE
   notes: ''
 project.whiteboard:
   wording:
@@ -470,6 +476,7 @@ project.whiteboard:
     20261210-054519-explore-altitude: UNVERIFIABLE
     20261210-161013-codex-rewording: UNVERIFIABLE
     20261210-164039-raise-altitude-v3: UNVERIFIABLE
+    20261213-212525-p27-tool-text: UNVERIFIABLE
   notes: ''
 project.whiteboard-style:
   wording:
@@ -482,4 +489,5 @@ project.whiteboard-style:
     20261210-054519-explore-altitude: UNVERIFIABLE
     20261210-161013-codex-rewording: UNVERIFIABLE
     20261210-164039-raise-altitude-v3: UNVERIFIABLE
+    20261213-212525-p27-tool-text: UNVERIFIABLE
   notes: ''

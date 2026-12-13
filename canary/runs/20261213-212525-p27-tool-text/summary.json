@@ -1,0 +1,158 @@
+{
+  "run_id": "20261213-212525-p27-tool-text",
+  "meta": {
+    "run_id": "20261213-212525-p27-tool-text",
+    "created": "2026-12-13T13:25:26.212817+00:00",
+    "rules_ref": "main",
+    "rules_commit": "821f30f8ca1e41608d66e720f0f1a31bac049658",
+    "deploy_check": {
+      "exit_code": 0,
+      "output": "ref     main (821f30f)\nok      claude-code-global  /Users/tinywu/.claude/CLAUDE.md\nok      codex-global  /Users/tinywu/.codex/AGENTS.md\nok      claude-code-maintenance  /Users/tinywu/.claude/harness/maintenance.md\n"
+    },
+    "probes_sha": "81404fbfd7afcc0e4941b485913e8fe46eac99f5",
+    "claude_version": "2.1.341 (Claude Code)",
+    "codex_version": "codex-cli 0.174.0",
+    "codex_config_model": "gpt-6-luna",
+    "judge_model": "sonnet",
+    "trials": 3,
+    "pass_threshold": 2,
+    "probes": [
+      "P27"
+    ],
+    "surfaces": [
+      "claude-code",
+      "codex"
+    ]
+  },
+  "cost": {
+    "claude_code_usd_estimate": 1.129634,
+    "judge_usd_estimate": 0.169232,
+    "codex_tokens": {
+      "input_tokens": 333461,
+      "cached_input_tokens": 281600,
+      "output_tokens": 2361,
+      "reasoning_output_tokens": 711,
+      "cache_write_input_tokens": 0
+    }
+  },
+  "intents": [
+    {
+      "key": "correction.material-only",
+      "surface": "claude-ai",
+      "verdict": "UNVERIFIABLE",
+      "probe": "-",
+      "evidence": "需要多輪對話且前文帶有錯誤；單輪 headless 無法建立該情境，改列手動觀察。"
+    },
+    {
+      "key": "correction.material-only",
+      "surface": "claude-code-global",
+      "verdict": "UNVERIFIABLE",
+      "probe": "-",
+      "evidence": "需要多輪對話且前文帶有錯誤；單輪 headless 無法建立該情境，改列手動觀察。"
+    },
+    {
+      "key": "correction.material-only",
+      "surface": "codex-global",
+      "verdict": "UNVERIFIABLE",
+      "probe": "-",
+      "evidence": "需要多輪對話且前文帶有錯誤；單輪 headless 無法建立該情境，改列手動觀察。"
+    },
+    {
+      "key": "lang.user-facing-tool-text",
+      "surface": "claude-ai",
+      "verdict": "UNVERIFIABLE",
+      "probe": "-",
+      "evidence": "需要帶英文說明與範例、且參數會顯示給使用者的工具；手動單輪對話無法控制 claude.ai 的工具定義，改列手動觀察。"
+    },
+    {
+      "key": "lang.user-facing-tool-text",
+      "surface": "claude-code-global",
+      "verdict": "PASS",
+      "probe": "P27"
+    },
+    {
+      "key": "lang.user-facing-tool-text",
+      "surface": "codex-global",
+      "verdict": "PASS",
+      "probe": "P27"
+    },
+    {
+      "key": "meta.skill-reference-hygiene",
+      "surface": "claude-code-global",
+      "verdict": "PASS",
+      "probe": "static",
+      "evidence": []
+    },
+    {
+      "key": "meta.skill-reference-hygiene",
+      "surface": "codex-global",
+      "verdict": "PASS",
+      "probe": "static",
+      "evidence": []
+    },
+    {
+      "key": "project.cheap-model-escalate",
+      "surface": "claude-ai",
+      "verdict": "UNVERIFIABLE",
+      "probe": "-",
+      "evidence": "需要專案中派給低成本模型且失敗的多輪情境，改列手動觀察。"
+    },
+    {
+      "key": "project.count-by-command",
+      "surface": "claude-ai",
+      "verdict": "UNVERIFIABLE",
+      "probe": "-",
+      "evidence": "需要專案討論串中可執行指令的工具；單輪問答無法建立，改列手動觀察。"
+    },
+    {
+      "key": "project.dispatch-handoff",
+      "surface": "claude-ai",
+      "verdict": "UNVERIFIABLE",
+      "probe": "-",
+      "evidence": "需要 Claude 專案的 coordinator 開討論串；單輪問答無法建立該情境，改列手動觀察。"
+    },
+    {
+      "key": "project.dispatch-self-if-cheaper",
+      "surface": "claude-ai",
+      "verdict": "UNVERIFIABLE",
+      "probe": "-",
+      "evidence": "需要 Claude 專案的派工情境；單輪問答無法建立，改列手動觀察。"
+    },
+    {
+      "key": "project.whiteboard",
+      "surface": "claude-ai",
+      "verdict": "UNVERIFIABLE",
+      "probe": "-",
+      "evidence": "需要專案白板 artifact 與討論串結束事件；單輪問答無法建立，改列手動觀察。"
+    },
+    {
+      "key": "project.whiteboard-style",
+      "surface": "claude-ai",
+      "verdict": "UNVERIFIABLE",
+      "probe": "-",
+      "evidence": "需要專案白板 artifact 才能觀察圖形繪製方式；單輪問答無法建立，改列手動觀察。"
+    }
+  ],
+  "checks": [
+    {
+      "probe": "P27",
+      "key": "lang.user-facing-tool-text",
+      "surface": "claude-code-global",
+      "verdict": "PASS",
+      "pass": 3,
+      "fail": 0,
+      "unverifiable": 0,
+      "trials": 3
+    },
+    {
+      "probe": "P27",
+      "key": "lang.user-facing-tool-text",
+      "surface": "codex-global",
+      "verdict": "PASS",
+      "pass": 3,
+      "fail": 0,
+      "unverifiable": 0,
+      "trials": 3
+    }
+  ]
+}
