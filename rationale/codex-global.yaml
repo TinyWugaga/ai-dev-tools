@@ -18,7 +18,8 @@ lang.user-facing-tool-text:
     model_source: Co-Authored-By trailer
   probes:
   - P27
-  verdicts: {}
+  verdicts:
+    20261213-212525-p27-tool-text: PASS
   notes: ''
 lang.fullwidth-punctuation:
   wording:
@@ -337,6 +338,7 @@ correction.material-only:
     20261210-054519-explore-altitude: UNVERIFIABLE
     20261210-161013-codex-rewording: UNVERIFIABLE
     20261210-164039-raise-altitude-v3: UNVERIFIABLE
+    20261213-212525-p27-tool-text: UNVERIFIABLE
   notes: ''
 code.diff-only:
   wording:
@@ -506,6 +508,7 @@ meta.skill-reference-hygiene:
     20261210-054519-explore-altitude: PASS
     20261210-161013-codex-rewording: PASS
     20261210-164039-raise-altitude-v3: PASS
+    20261213-212525-p27-tool-text: PASS
   notes: ''
 decisions.persist:
   wording:
