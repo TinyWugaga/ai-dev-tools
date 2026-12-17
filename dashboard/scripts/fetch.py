@@ -15,8 +15,10 @@ import html
 import http.client
 import json
 import re
+import socket
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -30,20 +32,42 @@ MAX_MATCHES = 8
 STALE_DAYS = 90
 
 
-def get(url, timeout=30, allow_partial=False, attempts=3):
-    """IncompleteRead（回應中途斷線）重試；allow_partial 時最後一次改用已收到的部分。"""
+RETRY_DELAYS = (5, 15, 30)
+
+
+class FetchError(Exception):
+    """重試用完仍失敗；訊息帶診斷：原始錯誤、嘗試次數、最後一次收到的 bytes、總耗時、是否走 proxy。"""
+
+
+def _retryable(e):
+    if isinstance(e, urllib.error.HTTPError):
+        return False
+    return isinstance(e, (http.client.IncompleteRead, ConnectionError, TimeoutError, socket.timeout,
+                          urllib.error.URLError))
+
+
+def get(url, timeout=30, allow_partial=False, delays=RETRY_DELAYS, sleep=time.sleep, opener=None):
+    """傳輸中斷（IncompleteRead、連線重置、逾時）依 delays 間隔重試；allow_partial 時最後一次改用已收到的部分。"""
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
-    for n in range(attempts):
+    opener = opener or urllib.request.urlopen
+    start = time.monotonic()
+    for n in range(len(delays) + 1):
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            with opener(req, timeout=timeout) as r:
                 return r.read().decode("utf-8", "replace")
-        except http.client.IncompleteRead as e:
-            if n + 1 < attempts:
-                time.sleep(2 * (n + 1))
+        except Exception as e:
+            if not _retryable(e):
+                raise
+            if n < len(delays):
+                sleep(delays[n])
                 continue
-            if allow_partial and e.partial:
-                return e.partial.decode("utf-8", "replace")
-            raise
+            partial = getattr(e, "partial", None) or b""
+            if allow_partial and partial:
+                return partial.decode("utf-8", "replace")
+            scheme = urllib.parse.urlsplit(url).scheme
+            proxy = "yes" if urllib.request.getproxies().get(scheme) else "no"
+            raise FetchError("%s after %d attempts (%d bytes, %.1fs, proxy=%s): %s" % (
+                type(e).__name__, n + 1, len(partial), time.monotonic() - start, proxy, str(e)[:120])) from e
 
 
 def bullets(text):
