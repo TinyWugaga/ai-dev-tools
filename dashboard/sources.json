@@ -33,7 +33,7 @@
     {
       "id": "claude-models",
       "kind": "model_ids",
-      "url": "https://platform.claude.com/docs/en/about-claude/models/overview.md",
+      "url": "https://platform.claude.com/docs/en/models/overview.md",
       "surfaces": ["claude-ai", "claude-code-global", "claude-code-repo"]
     },
     {
