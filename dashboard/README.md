@@ -7,7 +7,7 @@
 | 路徑 | 用途 |
 | --- | --- |
 | `sources.json` | A 層來源與相關關鍵字 |
-| `scripts/fetch.py` | 抓取、diff，寫 `data/items.jsonl`、`data/state.json`、`data/reports/<日期>.md`；同一天只跑一次（`--force` 重跑） |
+| `scripts/fetch.py` | 抓取、diff，寫 `data/items.jsonl`、`data/state.json`、`data/reports/<日期>.md`；同一天只跑一次（`--force` 重跑）；傳輸中斷間隔 5／15／30 秒重試，失敗時錯誤欄記嘗試次數、bytes、耗時與是否走 proxy；測試 `scripts/test_fetch.py` |
 | `scripts/evidence.py` | 建議卡的 `evidence_current`：規範檔的 `檔案:行號` 與 intent id；`--home` 另外唯讀搜部署檔 |
 | `scripts/build_data.py` | 彙整 `data/reports/` 的健康度表與 `<日期>-cards.json`，寫 `data/site/data.json`，並檢查卡片欄位 |
 | `site/index.html` | dashboard 頁面原始碼（Artifact「AI 更新雷達」）；讀同層 `data.json`，處置狀態存 Artifact db 的 `dispositions/<key>` |
