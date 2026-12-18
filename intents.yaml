@@ -50,6 +50,20 @@
   kinds: [chat, agentic]
   scopes: [global]
 
+- id: artifact.multi-file
+  goal: 建立有互動或程式邏輯的網頁 artifact 時，能從檔案發布就拆成多檔：index.html 只放結構與載入，樣式、各功能的程式、資料各自成檔；資料超過約 100 KB 另存 .json／.csv 再 fetch；之後修改只改相關檔，不整頁重送。不能從檔案發布時維持單檔，並在單檔接近門檻時告知使用者。依據：artifact 伺服器 guide「pages」主題（2026-12-18 查閱）建議大資料另存檔、不打包不壓縮。
+  kinds: [chat, agentic]
+  scopes: [global]
+  skip:
+    codex-global: Codex 沒有 claude.ai artifact 發布工具。
+
+- id: artifact.size-check
+  goal: 修改既有網頁 artifact 前先看檔案清單與大小；手寫的單一文字檔超過約 60 KB 或 800 行（target，非平台限制）時，先做不改行為的拆檔並發一版，再做原本的修改。行數會被長行或壓縮騙過，以位元組為主。打包或壓縮過的產物不直接改，改原始碼後重新建置；原始碼在 git repo 的 artifact 改 repo 再發布。
+  kinds: [chat, agentic]
+  scopes: [global]
+  skip:
+    codex-global: Codex 沒有 claude.ai artifact 發布工具。
+
 - id: read.conclusion-first
   goal: 結論先於理由與推理過程。
   kinds: [chat, agentic]
