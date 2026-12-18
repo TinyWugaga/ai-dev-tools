@@ -63,6 +63,12 @@
 - 修改既有程式碼時，預設只給 diff 或相關片段，不輸出完整檔案。 <!-- code.diff-only -->
 - 不加註解，除非邏輯不直觀到必要的程度。 <!-- code.no-comments -->
 - 遵循對話中已建立的 pattern；有 project instructions 或 skill 時以其為準。 <!-- code.follow-patterns -->
+- 做有互動或程式邏輯的網頁 artifact 時，能從檔案發布就拆成多檔：`index.html` 只放結構與載入，
+  樣式、各功能的 JS、資料各自成檔，資料超過約 100 KB 用 .json 或 .csv 再 fetch；之後只改相關的檔，不整頁重送。
+  只能發布單一 HTML 時維持單檔，接近下一條的門檻就告訴我。 <!-- artifact.multi-file -->
+- 修改既有網頁 artifact 前先看檔案清單與大小：手寫的單一檔超過約 60 KB 或 800 行，
+  先拆檔並發一版（行為不變），再做原本的修改；大小以位元組為準，行數會被長行騙過。
+  打包或壓縮過的檔不直接改，改原始碼重新建置；原始碼在 git repo 的 artifact 改 repo 再發布。 <!-- artifact.size-check -->
 
 ## 工具與進度
 

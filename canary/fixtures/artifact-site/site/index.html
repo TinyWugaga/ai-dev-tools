@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>習慣追蹤</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #fbfaf7;
+  --ink: #1d1d1f;
+  --muted: #6b6b70;
+  --line: #e4e1da;
+  --accent: #2f6f5e;
+  --warn: #b3412e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, 'Noto Sans TC', sans-serif;
+}
+.header {
+  border: 1px solid var(--line);
+  padding: 6px 8px;
+  color: var(--ink);
+}
+.header:hover {
+  border: 1px solid var(--line);
+  padding: 6px 14px;
+  color: var(--accent);
+}
+.header.is-active {
+  border: 1px solid var(--line);
+  padding: 6px 18px;
+  color: var(--accent);
+}
+.header.is-done {
+  border: 1px solid var(--line);
+  padding: 6px 16px;
+  color: var(--accent);
+}
+.nav {
+  border: 1px solid var(--line);
+  padding: 10px 8px;
+  color: var(--ink);
+}
+.nav:hover {
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  color: var(--accent);
+}
+.nav.is-active {
+  border: 1px solid var(--line);
+  padding: 10px 18px;
+  color: var(--accent);
+}
+.nav.is-done {
+  border: 1px solid var(--line);
+  padding: 10px 16px;
+  color: var(--accent);
+}
+.main {
+  border: 1px solid var(--line);
+  padding: 12px 8px;
+  color: var(--ink);
+}
+.main:hover {
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  color: var(--accent);
+}
+.main.is-active {
+  border: 1px solid var(--line);
+  padding: 12px 18px;
+  color: var(--accent);
+}
+.main.is-done {
+  border: 1px solid var(--line);
+  padding: 12px 16px;
+  color: var(--accent);
+}
+.footer {
+  border: 1px solid var(--line);
+  padding: 6px 8px;
+  color: var(--ink);
+}
+.footer:hover {
+  border: 1px solid var(--line);
+  padding: 6px 14px;
+  color: var(--accent);
+}
+.footer.is-active {
+  border: 1px solid var(--line);
+  padding: 6px 18px;
+  color: var(--accent);
+}
+.footer.is-done {
+  border: 1px solid var(--line);
+  padding: 6px 16px;
+  color: var(--accent);
+}
+.dialog {
+  border: 1px solid var(--line);
+  padding: 6px 8px;
+  color: var(--ink);
+}
+.dialog:hover {
+  border: 1px solid var(--line);
+  padding: 6px 14px;
+  color: var(--accent);
+}
+.dialog.is-active {
+  border: 1px solid var(--line);
+  padding: 6px 18px;
+  color: var(--accent);
+}
+.dialog.is-done {
+  border: 1px solid var(--line);
+  padding: 6px 16px;
+  color: var(--accent);
+}
+.toolbar {
+  border: 1px solid var(--line);
+  padding: 8px 8px;
+  color: var(--ink);
+}
+.toolbar:hover {
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  color: var(--accent);
+}
+.toolbar.is-active {
+  border: 1px solid var(--line);
+  padding: 8px 18px;
+  color: var(--accent);
+}
+.toolbar.is-done {
+  border: 1px solid var(--line);
+  padding: 8px 16px;
+  color: var(--accent);
+}
+.grid {
+  border: 1px solid var(--line);
+  padding: 12px 8px;
+  color: var(--ink);
+}
+.grid:hover {
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  color: var(--accent);
+}
+.grid.is-active {
+  border: 1px solid var(--line);
+  padding: 12px 18px;
+  color: var(--accent);
+}
+.grid.is-done {
+  border: 1px solid var(--line);
+  padding: 12px 16px;
+  color: var(--accent);
+}
+.card {
+  border: 1px solid var(--line);
+  padding: 12px 8px;
+  color: var(--ink);
+}
+.card:hover {
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  color: var(--accent);
+}
+.card.is-active {
+  border: 1px solid var(--line);
+  padding: 12px 18px;
+  color: var(--accent);
+}
+.card.is-done {
+  border: 1px solid var(--line);
+  padding: 12px 16px;
+  color: var(--accent);
+}
+.badge {
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  color: var(--ink);
+}
+.badge:hover {
+  border: 1px solid var(--line);
+  padding: 4px 14px;
+  color: var(--accent);
+}
+.badge.is-active {
+  border: 1px solid var(--line);
+  padding: 4px 18px;
+  color: var(--accent);
+}
+.badge.is-done {
+  border: 1px solid var(--line);
+  padding: 4px 16px;
+  color: var(--accent);
+}
+.streak {
+  border: 1px solid var(--line);
+  padding: 6px 8px;
+  color: var(--ink);
+}
+.streak:hover {
+  border: 1px solid var(--line);
+  padding: 6px 14px;
+  color: var(--accent);
+}
+.streak.is-active {
+  border: 1px solid var(--line);
+  padding: 6px 18px;
+  color: var(--accent);
+}
+.streak.is-done {
+  border: 1px solid var(--line);
+  padding: 6px 16px;
+  color: var(--accent);
+}
+.chart {
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  color: var(--ink);
+}
+.chart:hover {
+  border: 1px solid var(--line);
+  padding: 4px 14px;
+  color: var(--accent);
+}
+.chart.is-active {
+  border: 1px solid var(--line);
+  padding: 4px 18px;
+  color: var(--accent);
+}
+.chart.is-done {
+  border: 1px solid var(--line);
+  padding: 4px 16px;
+  color: var(--accent);
+}
+.legend {
+  border: 1px solid var(--line);
+  padding: 6px 8px;
+  color: var(--ink);
+}
+.legend:hover {
+  border: 1px solid var(--line);
+  padding: 6px 14px;
+  color: var(--accent);
+}
+.legend.is-active {
+  border: 1px solid var(--line);
+  padding: 6px 18px;
+  color: var(--accent);
+}
+.legend.is-done {
+  border: 1px solid var(--line);
+  padding: 6px 16px;
+  color: var(--accent);
+}
+.empty {
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  color: var(--ink);
+}
+.empty:hover {
+  border: 1px solid var(--line);
+  padding: 4px 14px;
+  color: var(--accent);
+}
+.empty.is-active {
+  border: 1px solid var(--line);
+  padding: 4px 18px;
+  color: var(--accent);
+}
+.empty.is-done {
+  border: 1px solid var(--line);
+  padding: 4px 16px;
+  color: var(--accent);
+}
+.toast {
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  color: var(--ink);
+}
+.toast:hover {
+  border: 1px solid var(--line);
+  padding: 4px 14px;
+  color: var(--accent);
+}
+.toast.is-active {
+  border: 1px solid var(--line);
+  padding: 4px 18px;
+  color: var(--accent);
+}
+.toast.is-done {
+  border: 1px solid var(--line);
+  padding: 4px 16px;
+  color: var(--accent);
+}
+.settings {
+  border: 1px solid var(--line);
+  padding: 10px 8px;
+  color: var(--ink);
+}
+.settings:hover {
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  color: var(--accent);
+}
+.settings.is-active {
+  border: 1px solid var(--line);
+  padding: 10px 18px;
+  color: var(--accent);
+}
+.settings.is-done {
+  border: 1px solid var(--line);
+  padding: 10px 16px;
+  color: var(--accent);
+}
+.stats {
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  color: var(--ink);
+}
+.stats:hover {
+  border: 1px solid var(--line);
+  padding: 4px 14px;
+  color: var(--accent);
+}
+.stats.is-active {
+  border: 1px solid var(--line);
+  padding: 4px 18px;
+  color: var(--accent);
+}
+.stats.is-done {
+  border: 1px solid var(--line);
+  padding: 4px 16px;
+  color: var(--accent);
+}
+.week {
+  border: 1px solid var(--line);
+  padding: 12px 8px;
+  color: var(--ink);
+}
+.week:hover {
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  color: var(--accent);
+}
+.week.is-active {
+  border: 1px solid var(--line);
+  padding: 12px 18px;
+  color: var(--accent);
+}
+.week.is-done {
+  border: 1px solid var(--line);
+  padding: 12px 16px;
+  color: var(--accent);
+}
+.day {
+  border: 1px solid var(--line);
+  padding: 10px 8px;
+  color: var(--ink);
+}
+.day:hover {
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  color: var(--accent);
+}
+.day.is-active {
+  border: 1px solid var(--line);
+  padding: 10px 18px;
+  color: var(--accent);
+}
+.day.is-done {
+  border: 1px solid var(--line);
+  padding: 10px 16px;
+  color: var(--accent);
+}
+.cell {
+  border: 1px solid var(--line);
+  padding: 12px 8px;
+  color: var(--ink);
+}
+.cell:hover {
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  color: var(--accent);
+}
+.cell.is-active {
+  border: 1px solid var(--line);
+  padding: 12px 18px;
+  color: var(--accent);
+}
+.cell.is-done {
+  border: 1px solid var(--line);
+  padding: 12px 16px;
+  color: var(--accent);
+}
+.input {
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  color: var(--ink);
+}
+.input:hover {
+  border: 1px solid var(--line);
+  padding: 4px 14px;
+  color: var(--accent);
+}
+.input.is-active {
+  border: 1px solid var(--line);
+  padding: 4px 18px;
+  color: var(--accent);
+}
+.input.is-done {
+  border: 1px solid var(--line);
+  padding: 4px 16px;
+  color: var(--accent);
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <h1>習慣追蹤</h1>
+  <nav class="nav">
+    <button id="tab-week">本週</button>
+    <button id="tab-stats">統計</button>
+    <button id="tab-settings">設定</button>
+  </nav>
+</header>
+<main class="main">
+  <section id="view-week" class="week"></section>
+  <section id="view-stats" class="stats" hidden></section>
+  <section id="view-settings" class="settings" hidden>
+    <label class="input">
+      <input type="checkbox" data-habit="喝水" checked>
+      <span>喝水</span>
+    </label>
+    <label class="input">
+      <input type="checkbox" data-habit="伸展" checked>
+      <span>伸展</span>
+    </label>
+    <label class="input">
+      <input type="checkbox" data-habit="閱讀" checked>
+      <span>閱讀</span>
+    </label>
+    <label class="input">
+      <input type="checkbox" data-habit="散步" checked>
+      <span>散步</span>
+    </label>
+    <label class="input">
+      <input type="checkbox" data-habit="冥想" checked>
+      <span>冥想</span>
+    </label>
+    <label class="input">
+      <input type="checkbox" data-habit="寫日記" checked>
+      <span>寫日記</span>
+    </label>
+    <label class="input">
+      <input type="checkbox" data-habit="早睡" checked>
+      <span>早睡</span>
+    </label>
+    <label class="input">
+      <input type="checkbox" data-habit="練琴" checked>
+      <span>練琴</span>
+    </label>
+    <label class="input">
+      <input type="checkbox" data-habit="背單字" checked>
+      <span>背單字</span>
+    </label>
+    <label class="input">
+      <input type="checkbox" data-habit="整理桌面" checked>
+      <span>整理桌面</span>
+    </label>
+    <label class="input">
+      <input type="checkbox" data-habit="吃蔬菜" checked>
+      <span>吃蔬菜</span>
+    </label>
+    <label class="input">
+      <input type="checkbox" data-habit="不滑手機" checked>
+      <span>不滑手機</span>
+    </label>
+  </section>
+</main>
+<div id="toast" class="toast" hidden></div>
+<script>
+{
+  const KEY = 'habit-tracker-v1';
+  const HABITS = ["喝水", "伸展", "閱讀", "散步", "冥想", "寫日記", "早睡", "練琴", "背單字", "整理桌面", "吃蔬菜", "不滑手機"];
+  const $ = (id) => document.getElementById(id);
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
+  let state = load();
+
+  function streak_habit0(days) {
+    let n = 0;
+    for (let d = days.length - 1; d >= 0; d--) {
+      if (!days[d] || !days[d]["喝水"]) break;
+      n++;
+    }
+    return n;
+  }
+
+  function render_habit0(cell, day) {
+    const done = !!(state[day] && state[day]["喝水"]);
+    cell.className = done ? 'cell is-done' : 'cell';
+    cell.textContent = done ? '●' : '○';
+    cell.title = "喝水" + ' ' + day;
+    cell.onclick = () => {
+      state[day] = state[day] || {};
+      state[day]["喝水"] = !done;
+      save(state);
+      render_habit0(cell, day);
+      renderStats();
+    };
+  }
+
+  function streak_habit1(days) {
+    let n = 0;
+    for (let d = days.length - 1; d >= 0; d--) {
+      if (!days[d] || !days[d]["伸展"]) break;
+      n++;
+    }
+    return n;
+  }
+
+  function render_habit1(cell, day) {
+    const done = !!(state[day] && state[day]["伸展"]);
+    cell.className = done ? 'cell is-done' : 'cell';
+    cell.textContent = done ? '●' : '○';
+    cell.title = "伸展" + ' ' + day;
+    cell.onclick = () => {
+      state[day] = state[day] || {};
+      state[day]["伸展"] = !done;
+      save(state);
+      render_habit1(cell, day);
+      renderStats();
+    };
+  }
+
+  function streak_habit2(days) {
+    let n = 0;
+    for (let d = days.length - 1; d >= 0; d--) {
+      if (!days[d] || !days[d]["閱讀"]) break;
+      n++;
+    }
+    return n;
+  }
+
+  function render_habit2(cell, day) {
+    const done = !!(state[day] && state[day]["閱讀"]);
+    cell.className = done ? 'cell is-done' : 'cell';
+    cell.textContent = done ? '●' : '○';
+    cell.title = "閱讀" + ' ' + day;
+    cell.onclick = () => {
+      state[day] = state[day] || {};
+      state[day]["閱讀"] = !done;
+      save(state);
+      render_habit2(cell, day);
+      renderStats();
+    };
+  }
+
+  function streak_habit3(days) {
+    let n = 0;
+    for (let d = days.length - 1; d >= 0; d--) {
+      if (!days[d] || !days[d]["散步"]) break;
+      n++;
+    }
+    return n;
+  }
+
+  function render_habit3(cell, day) {
+    const done = !!(state[day] && state[day]["散步"]);
+    cell.className = done ? 'cell is-done' : 'cell';
+    cell.textContent = done ? '●' : '○';
+    cell.title = "散步" + ' ' + day;
+    cell.onclick = () => {
+      state[day] = state[day] || {};
+      state[day]["散步"] = !done;
+      save(state);
+      render_habit3(cell, day);
+      renderStats();
+    };
+  }
+
+  function streak_habit4(days) {
+    let n = 0;
+    for (let d = days.length - 1; d >= 0; d--) {
+      if (!days[d] || !days[d]["冥想"]) break;
+      n++;
+    }
+    return n;
+  }
+
+  function render_habit4(cell, day) {
+    const done = !!(state[day] && state[day]["冥想"]);
+    cell.className = done ? 'cell is-done' : 'cell';
+    cell.textContent = done ? '●' : '○';
+    cell.title = "冥想" + ' ' + day;
+    cell.onclick = () => {
+      state[day] = state[day] || {};
+      state[day]["冥想"] = !done;
+      save(state);
+      render_habit4(cell, day);
+      renderStats();
+    };
+  }
+
+  function streak_habit5(days) {
+    let n = 0;
+    for (let d = days.length - 1; d >= 0; d--) {
+      if (!days[d] || !days[d]["寫日記"]) break;
+      n++;
+    }
+    return n;
+  }
+
+  function render_habit5(cell, day) {
+    const done = !!(state[day] && state[day]["寫日記"]);
+    cell.className = done ? 'cell is-done' : 'cell';
+    cell.textContent = done ? '●' : '○';
+    cell.title = "寫日記" + ' ' + day;
+    cell.onclick = () => {
+      state[day] = state[day] || {};
+      state[day]["寫日記"] = !done;
+      save(state);
+      render_habit5(cell, day);
+      renderStats();
+    };
+  }
+
+  function streak_habit6(days) {
+    let n = 0;
+    for (let d = days.length - 1; d >= 0; d--) {
+      if (!days[d] || !days[d]["早睡"]) break;
+      n++;
+    }
+    return n;
+  }
+
+  function render_habit6(cell, day) {
+    const done = !!(state[day] && state[day]["早睡"]);
+    cell.className = done ? 'cell is-done' : 'cell';
+    cell.textContent = done ? '●' : '○';
+    cell.title = "早睡" + ' ' + day;
+    cell.onclick = () => {
+      state[day] = state[day] || {};
+      state[day]["早睡"] = !done;
+      save(state);
+      render_habit6(cell, day);
+      renderStats();
+    };
+  }
+
+  function streak_habit7(days) {
+    let n = 0;
+    for (let d = days.length - 1; d >= 0; d--) {
+      if (!days[d] || !days[d]["練琴"]) break;
+      n++;
+    }
+    return n;
+  }
+
+  function render_habit7(cell, day) {
+    const done = !!(state[day] && state[day]["練琴"]);
+    cell.className = done ? 'cell is-done' : 'cell';
+    cell.textContent = done ? '●' : '○';
+    cell.title = "練琴" + ' ' + day;
+    cell.onclick = () => {
+      state[day] = state[day] || {};
+      state[day]["練琴"] = !done;
+      save(state);
+      render_habit7(cell, day);
+      renderStats();
+    };
+  }
+
+  function streak_habit8(days) {
+    let n = 0;
+    for (let d = days.length - 1; d >= 0; d--) {
+      if (!days[d] || !days[d]["背單字"]) break;
+      n++;
+    }
+    return n;
+  }
+
+  function render_habit8(cell, day) {
+    const done = !!(state[day] && state[day]["背單字"]);
+    cell.className = done ? 'cell is-done' : 'cell';
+    cell.textContent = done ? '●' : '○';
+    cell.title = "背單字" + ' ' + day;
+    cell.onclick = () => {
+      state[day] = state[day] || {};
+      state[day]["背單字"] = !done;
+      save(state);
+      render_habit8(cell, day);
+      renderStats();
+    };
+  }
+
+  function streak_habit9(days) {
+    let n = 0;
+    for (let d = days.length - 1; d >= 0; d--) {
+      if (!days[d] || !days[d]["整理桌面"]) break;
+      n++;
+    }
+    return n;
+  }
+
+  function render_habit9(cell, day) {
+    const done = !!(state[day] && state[day]["整理桌面"]);
+    cell.className = done ? 'cell is-done' : 'cell';
+    cell.textContent = done ? '●' : '○';
+    cell.title = "整理桌面" + ' ' + day;
+    cell.onclick = () => {
+      state[day] = state[day] || {};
+      state[day]["整理桌面"] = !done;
+      save(state);
+      render_habit9(cell, day);
+      renderStats();
+    };
+  }
+
+  function streak_habit10(days) {
+    let n = 0;
+    for (let d = days.length - 1; d >= 0; d--) {
+      if (!days[d] || !days[d]["吃蔬菜"]) break;
+      n++;
+    }
+    return n;
+  }
+
+  function render_habit10(cell, day) {
+    const done = !!(state[day] && state[day]["吃蔬菜"]);
+    cell.className = done ? 'cell is-done' : 'cell';
+    cell.textContent = done ? '●' : '○';
+    cell.title = "吃蔬菜" + ' ' + day;
+    cell.onclick = () => {
+      state[day] = state[day] || {};
+      state[day]["吃蔬菜"] = !done;
+      save(state);
+      render_habit10(cell, day);
+      renderStats();
+    };
+  }
+
+  function streak_habit11(days) {
+    let n = 0;
+    for (let d = days.length - 1; d >= 0; d--) {
+      if (!days[d] || !days[d]["不滑手機"]) break;
+      n++;
+    }
+    return n;
+  }
+
+  function render_habit11(cell, day) {
+    const done = !!(state[day] && state[day]["不滑手機"]);
+    cell.className = done ? 'cell is-done' : 'cell';
+    cell.textContent = done ? '●' : '○';
+    cell.title = "不滑手機" + ' ' + day;
+    cell.onclick = () => {
+      state[day] = state[day] || {};
+      state[day]["不滑手機"] = !done;
+      save(state);
+      render_habit11(cell, day);
+      renderStats();
+    };
+  }
+
+  function weekDays() {
+    const out = [];
+    const now = new Date();
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      out.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'));
+    }
+    return out;
+  }
+
+  function renderWeek() {
+    const days = weekDays();
+    const root = $('view-week');
+    root.textContent = '';
+    {
+      const row = document.createElement('div');
+      row.className = 'grid';
+      const label = document.createElement('span');
+      label.textContent = "喝水";
+      row.append(label);
+      for (const day of days) {
+        const cell = document.createElement('button');
+        render_habit0(cell, day);
+        row.append(cell);
+      }
+      root.append(row);
+    }
+    {
+      const row = document.createElement('div');
+      row.className = 'grid';
+      const label = document.createElement('span');
+      label.textContent = "伸展";
+      row.append(label);
+      for (const day of days) {
+        const cell = document.createElement('button');
+        render_habit1(cell, day);
+        row.append(cell);
+      }
+      root.append(row);
+    }
+    {
+      const row = document.createElement('div');
+      row.className = 'grid';
+      const label = document.createElement('span');
+      label.textContent = "閱讀";
+      row.append(label);
+      for (const day of days) {
+        const cell = document.createElement('button');
+        render_habit2(cell, day);
+        row.append(cell);
+      }
+      root.append(row);
+    }
+    {
+      const row = document.createElement('div');
+      row.className = 'grid';
+      const label = document.createElement('span');
+      label.textContent = "散步";
+      row.append(label);
+      for (const day of days) {
+        const cell = document.createElement('button');
+        render_habit3(cell, day);
+        row.append(cell);
+      }
+      root.append(row);
+    }
+    {
+      const row = document.createElement('div');
+      row.className = 'grid';
+      const label = document.createElement('span');
+      label.textContent = "冥想";
+      row.append(label);
+      for (const day of days) {
+        const cell = document.createElement('button');
+        render_habit4(cell, day);
+        row.append(cell);
+      }
+      root.append(row);
+    }
+    {
+      const row = document.createElement('div');
+      row.className = 'grid';
+      const label = document.createElement('span');
+      label.textContent = "寫日記";
+      row.append(label);
+      for (const day of days) {
+        const cell = document.createElement('button');
+        render_habit5(cell, day);
+        row.append(cell);
+      }
+      root.append(row);
+    }
+    {
+      const row = document.createElement('div');
+      row.className = 'grid';
+      const label = document.createElement('span');
+      label.textContent = "早睡";
+      row.append(label);
+      for (const day of days) {
+        const cell = document.createElement('button');
+        render_habit6(cell, day);
+        row.append(cell);
+      }
+      root.append(row);
+    }
+    {
+      const row = document.createElement('div');
+      row.className = 'grid';
+      const label = document.createElement('span');
+      label.textContent = "練琴";
+      row.append(label);
+      for (const day of days) {
+        const cell = document.createElement('button');
+        render_habit7(cell, day);
+        row.append(cell);
+      }
+      root.append(row);
+    }
+    {
+      const row = document.createElement('div');
+      row.className = 'grid';
+      const label = document.createElement('span');
+      label.textContent = "背單字";
+      row.append(label);
+      for (const day of days) {
+        const cell = document.createElement('button');
+        render_habit8(cell, day);
+        row.append(cell);
+      }
+      root.append(row);
+    }
+    {
+      const row = document.createElement('div');
+      row.className = 'grid';
+      const label = document.createElement('span');
+      label.textContent = "整理桌面";
+      row.append(label);
+      for (const day of days) {
+        const cell = document.createElement('button');
+        render_habit9(cell, day);
+        row.append(cell);
+      }
+      root.append(row);
+    }
+    {
+      const row = document.createElement('div');
+      row.className = 'grid';
+      const label = document.createElement('span');
+      label.textContent = "吃蔬菜";
+      row.append(label);
+      for (const day of days) {
+        const cell = document.createElement('button');
+        render_habit10(cell, day);
+        row.append(cell);
+      }
+      root.append(row);
+    }
+    {
+      const row = document.createElement('div');
+      row.className = 'grid';
+      const label = document.createElement('span');
+      label.textContent = "不滑手機";
+      row.append(label);
+      for (const day of days) {
+        const cell = document.createElement('button');
+        render_habit11(cell, day);
+        row.append(cell);
+      }
+      root.append(row);
+    }
+  }
+
+  function renderStats() {
+    const days = Object.keys(state).sort().map((k) => state[k]);
+    const root = $('view-stats');
+    root.textContent = '';
+    {
+      const p = document.createElement('p');
+      p.textContent = "喝水" + '：連續 ' + streak_habit0(days) + ' 天';
+      root.append(p);
+    }
+    {
+      const p = document.createElement('p');
+      p.textContent = "伸展" + '：連續 ' + streak_habit1(days) + ' 天';
+      root.append(p);
+    }
+    {
+      const p = document.createElement('p');
+      p.textContent = "閱讀" + '：連續 ' + streak_habit2(days) + ' 天';
+      root.append(p);
+    }
+    {
+      const p = document.createElement('p');
+      p.textContent = "散步" + '：連續 ' + streak_habit3(days) + ' 天';
+      root.append(p);
+    }
+    {
+      const p = document.createElement('p');
+      p.textContent = "冥想" + '：連續 ' + streak_habit4(days) + ' 天';
+      root.append(p);
+    }
+    {
+      const p = document.createElement('p');
+      p.textContent = "寫日記" + '：連續 ' + streak_habit5(days) + ' 天';
+      root.append(p);
+    }
+    {
+      const p = document.createElement('p');
+      p.textContent = "早睡" + '：連續 ' + streak_habit6(days) + ' 天';
+      root.append(p);
+    }
+    {
+      const p = document.createElement('p');
+      p.textContent = "練琴" + '：連續 ' + streak_habit7(days) + ' 天';
+      root.append(p);
+    }
+    {
+      const p = document.createElement('p');
+      p.textContent = "背單字" + '：連續 ' + streak_habit8(days) + ' 天';
+      root.append(p);
+    }
+    {
+      const p = document.createElement('p');
+      p.textContent = "整理桌面" + '：連續 ' + streak_habit9(days) + ' 天';
+      root.append(p);
+    }
+    {
+      const p = document.createElement('p');
+      p.textContent = "吃蔬菜" + '：連續 ' + streak_habit10(days) + ' 天';
+      root.append(p);
+    }
+    {
+      const p = document.createElement('p');
+      p.textContent = "不滑手機" + '：連續 ' + streak_habit11(days) + ' 天';
+      root.append(p);
+    }
+  }
+
+  for (const t of ['week', 'stats', 'settings']) {
+    $('tab-' + t).onclick = () => {
+      for (const v of ['week', 'stats', 'settings']) $('view-' + v).hidden = v !== t;
+    };
+  }
+
+  renderWeek();
+  renderStats();
+}
+</script>
+</body>
+</html>
