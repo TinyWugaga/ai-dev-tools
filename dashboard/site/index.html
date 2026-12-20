@@ -444,6 +444,52 @@
         gap: 6px;
         font-size: 14px;
       }
+      .tlist {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .task {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 12px;
+        border-top: 1px dashed var(--sep);
+      }
+      .task:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .task .top {
+        display: flex;
+        gap: 10px;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      .task p {
+        margin: 0;
+      }
+      .tnote {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 12px;
+      }
+      .tnote textarea {
+        font: inherit;
+        font-size: 14px;
+        padding: 6px 10px;
+        border: 1.5px solid var(--line);
+        background: var(--paper);
+        color: inherit;
+        resize: vertical;
+      }
+      .terr {
+        color: var(--pinkink);
+      }
       .pend button {
         min-height: 36px;
         padding: 0 12px;
@@ -1033,6 +1079,7 @@
       </section>
       <div class="cols dv">
         <main>
+          <div class="win" id="tasks" hidden></div>
           <div class="win" id="pending" hidden></div>
           <div
             class="tabs"
@@ -1128,6 +1175,7 @@
       </div>
     </div>
     <script src="./news.js"></script>
+    <script src="./tasks.js"></script>
     <script>
       {
         const $ = (id) => document.getElementById(id);
@@ -1564,6 +1612,7 @@
             }
             render();
             window.radarNews?.data(d);
+            window.radarTasks?.data(d);
           })
           .catch((err) => {
             $("summary").textContent =
@@ -1585,10 +1634,12 @@
               clearTimeout(timer);
               setDb("處置狀態離線", "off");
               window.radarNews?.db(null);
+              window.radarTasks?.db(null);
               return;
             }
             db = ns;
             window.radarNews?.db(ns);
+            window.radarTasks?.db(ns);
             db.collection("dispositions").onSnapshot(
               (snap) => {
                 clearTimeout(timer);
@@ -1599,6 +1650,10 @@
                 });
                 setDb("處置狀態已同步", "on");
                 render();
+                window.radarTasks?.disp(
+                  disp,
+                  !!(snap.metadata && snap.metadata.fromCache),
+                );
               },
               () => {
                 clearTimeout(timer);

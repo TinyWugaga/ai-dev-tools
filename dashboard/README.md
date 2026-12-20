@@ -1,6 +1,6 @@
 # ai-update-dashboard
 
-階段 4 的偵測層：每天抓 A 層官方來源、和前一次比對，產出附雙邊證據的建議卡。規範的修改仍由使用者在 ai-dev-tools 開 PR（ADR 0005）。
+階段 4 的偵測層：每天抓 A 層官方來源、和前一次比對，產出附雙邊證據的建議卡。規範的修改走 ai-dev-tools 的 PR（ADR 0005）；採納的卡會轉成待辦，使用者接受後才由 AI 開 draft PR（ADR 0007）。
 
 設計見 [docs/decisions/ai-update-dashboard-grill.md](docs/decisions/ai-update-dashboard-grill.md)（2026-12-06 從 `~/Desktop/Apps/ai-update-dashboard` 搬入，內容未改）。
 
@@ -11,6 +11,7 @@
 | `scripts/evidence.py` | 建議卡的 `evidence_current`：規範檔的 `檔案:行號` 與 intent id；`--home` 另外唯讀搜部署檔 |
 | `scripts/build_data.py` | 彙整 `data/reports/` 的健康度表與 `<日期>-cards.json`，寫 `data/site/data.json`，並檢查卡片欄位 |
 | `site/index.html` | dashboard 頁面原始碼（Artifact「AI 更新雷達」）；讀同層 `data.json`，處置狀態存 Artifact db 的 `dispositions/<key>` |
+| `site/tasks.js` | 「待辦任務」區：採納的卡自動建 Artifact db 的 `tasks/<key>`，使用者接受、退回或補充指示；狀態流見 ADR 0007 |
 | `site/news.js` | 「重大消息」頁：讀 `data.json` 的 `news`，訂閱開關存 Artifact db 的 `subscriptions/<topic>` |
 | `site/theme.css` | 淺色與深色配色變數；本機用 `python3 dashboard/scripts/preview.py` 開 http://localhost:8000 預覽，改完重新整理 |
 | `scripts/preview.py` | 本機預覽伺服器：提供 `site/`，`/data.json` 指向 `data/site/data.json`（沒有時先跑 `build_data.py`） |
