@@ -15,14 +15,14 @@
 
 - 不修改 `~/.claude/` 或任何 skill、plugin 檔案，只給建議與說明。
 - 第一版不涵蓋前端技術棧（React、Vue、Vite 等），只看 AI 工具鏈。
-- 不自動開 PR，也不自動套用 diff。
+- 不自動開 PR，也不自動套用 diff。（2026-12-20 修訂：使用者在「待辦任務」逐件接受後，可由雲端執行排程開 draft PR，見 ADR 0007；偵測排程仍不開 PR。）
 - 不保證清單外資訊零遺漏。
 
 ## 硬約束
 
 - **人力與時間**：一人持續迭代的 side project，沒有截止日。
 - **唯讀**：只讀 `~/.claude/` 的 `CLAUDE.md`、`rules/`、`skills/`、`plugins/`。排除 `settings*.json` 的 env 區塊與憑證類檔案，例如 `.credentials*`。
-- **CLAUDE.md 的管理方式**：由 ai-dev-tools repo 的 `deploy.sh` 部署；dashboard 只建議，實際修改由使用者回到該 repo 處理。
+- **CLAUDE.md 的管理方式**：由 ai-dev-tools repo 的 `deploy.sh` 部署；dashboard 只建議，實際修改由使用者回到該 repo 處理。使用者接受待辦後可交由 AI 開 draft PR，merge 仍由使用者處理（ADR 0007）。
 - **呈現**：用 Artifact，維持私有。
 - **成本**：用 Claude 訂閱額度，不另外申請 API key。
 
