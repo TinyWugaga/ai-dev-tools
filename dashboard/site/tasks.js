@@ -153,8 +153,14 @@ window.radarTasks = (() => {
     }</li>`;
   }
 
+  const head = (title, extra) =>
+    `<i class="tr" aria-hidden="true"></i><div class="bar"><span class="dot"></span><span class="dot"></span><h2>${title}</h2>${
+      extra ? `<span class="mono" style="margin-left:auto;font-size:12px">${extra}</span>` : ""
+    }</div>`;
+
   function render() {
-    const box = $("tasks");
+    const box = $("tasks"),
+      done = $("taskdone");
     if (!box) return;
     if (box.contains(document.activeElement) && document.activeElement.tagName === "TEXTAREA") {
       dirty = true;
@@ -166,20 +172,24 @@ window.radarTasks = (() => {
     );
     const open = all.filter((t) => OPEN.includes(t.state)),
       closed = all.filter((t) => !OPEN.includes(t.state));
-    box.hidden = !db || !all.length;
-    if (box.hidden) return;
     const count = (s) => all.filter((t) => t.state === s).length;
-    box.innerHTML = `<i class="tr" aria-hidden="true"></i><div class="bar"><span class="dot"></span><span class="dot"></span><h2>待辦任務</h2><span class="mono" style="margin-left:auto;font-size:12px">待確認 ${count(
-      "draft",
-    )} · 已接受 ${count("accepted")} · PR 待審 ${count("pr_open")}</span></div><div class="pend"><p class="muted" style="margin:0">採納的卡會自動出現在這裡。按「接受」後，執行排程會開 draft PR；merge、部署與付費驗證仍由你處理。</p><ul class="tlist">${open
-      .map(item)
-      .join("")}</ul>${
-      closed.length
-        ? `<details><summary>已結束 ${closed.length}</summary><ul class="tlist">${closed
-            .map(item)
-            .join("")}</ul></details>`
-        : ""
-    }<p id="tasknote" class="muted" style="margin:0" role="status"></p></div>`;
+    const n = $("taskn");
+    if (n) n.textContent = count("draft") ? String(count("draft")) : "";
+    const body = !db
+      ? '<p class="muted" style="margin:0">待辦離線：只有在 claude.ai 上才讀得到。</p>'
+      : open.length
+      ? `<ul class="tlist">${open.map(item).join("")}</ul>`
+      : '<p class="muted" style="margin:0">目前沒有進行中的待辦。在每日報告採納建議卡，這裡就會出現。</p>';
+    box.innerHTML = `${head(
+      "待辦任務",
+      `待確認 ${count("draft")} · 已接受 ${count("accepted")} · PR 待審 ${count("pr_open")}`,
+    )}<div class="pend"><p class="muted" style="margin:0">採納的卡會自動出現在這裡。按「接受」後，執行排程會開 draft PR；merge、部署與付費驗證仍由你處理。</p>${body}<p id="tasknote" class="muted" style="margin:0" role="status"></p></div>`;
+    done.hidden = !closed.length;
+    done.innerHTML = closed.length
+      ? `${head("已結束的任務", `已完成 ${count("done")} · 已退回 ${count("rejected")}`)}<div class="pend"><ul class="tlist">${closed
+          .map(item)
+          .join("")}</ul></div>`
+      : "";
   }
 
   async function act(a, k) {
@@ -218,7 +228,7 @@ window.radarTasks = (() => {
   document.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-task]");
     if (b) act(b.dataset.task, b.dataset.k);
-    else if (dirty && !e.target.closest("#tasks")) render();
+    else if (dirty && !e.target.closest("#tasks, #taskdone")) render();
   });
   document.addEventListener("input", (e) => {
     if (e.target.dataset && e.target.dataset.note !== undefined) notes[e.target.dataset.note] = e.target.value;

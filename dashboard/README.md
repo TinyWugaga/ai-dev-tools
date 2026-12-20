@@ -11,7 +11,7 @@
 | `scripts/evidence.py` | 建議卡的 `evidence_current`：規範檔的 `檔案:行號` 與 intent id；`--home` 另外唯讀搜部署檔 |
 | `scripts/build_data.py` | 彙整 `data/reports/` 的健康度表與 `<日期>-cards.json`，寫 `data/site/data.json`，並檢查卡片欄位 |
 | `site/index.html` | dashboard 頁面原始碼（Artifact「AI 更新雷達」）；讀同層 `data.json`，處置狀態存 Artifact db 的 `dispositions/<key>` |
-| `site/tasks.js` | 「待辦任務」區：採納的卡自動建 Artifact db 的 `tasks/<key>`，使用者接受、退回或補充指示；狀態流見 ADR 0007 |
+| `site/tasks.js` | 「待辦任務」分頁（進行中與已結束分成兩區）：採納的卡自動建 Artifact db 的 `tasks/<key>`，使用者接受、退回或補充指示；狀態流見 ADR 0007 |
 | `site/news.js` | 「重大消息」頁：讀 `data.json` 的 `news`，訂閱開關存 Artifact db 的 `subscriptions/<topic>` |
 | `site/theme.css` | 淺色與深色配色變數；本機用 `python3 dashboard/scripts/preview.py` 開 http://localhost:8000 預覽，改完重新整理 |
 | `scripts/preview.py` | 本機預覽伺服器：提供 `site/`，`/data.json` 指向 `data/site/data.json`（沒有時先跑 `build_data.py`） |

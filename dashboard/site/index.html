@@ -455,7 +455,7 @@
       .task {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 12px;
         padding-top: 12px;
         border-top: 1px dashed var(--sep);
       }
@@ -471,6 +471,9 @@
       }
       .task p {
         margin: 0;
+      }
+      .task details > * + * {
+        margin-top: 12px;
       }
       .tnote {
         display: flex;
@@ -564,7 +567,8 @@
         font-size: 13px;
       }
       .dv[hidden],
-      #newsview[hidden] {
+      #newsview[hidden],
+      #taskview[hidden] {
         display: none !important;
       }
       #views {
@@ -1032,6 +1036,9 @@
               <button type="button" data-view="news" aria-pressed="false">
                 重大消息
               </button>
+              <button type="button" data-view="tasks" aria-pressed="false">
+                待辦任務 <span id="taskn" class="mono"></span>
+              </button>
             </div>
             <div class="nav dv">
               <button id="prev" type="button" aria-label="前一天">‹</button>
@@ -1079,7 +1086,6 @@
       </section>
       <div class="cols dv">
         <main>
-          <div class="win" id="tasks" hidden></div>
           <div class="win" id="pending" hidden></div>
           <div
             class="tabs"
@@ -1127,6 +1133,12 @@
             style="margin: 0; font-size: 12px; color: var(--onbg)"
           ></p>
         </aside>
+      </div>
+      <div class="cols" id="taskview" hidden>
+        <main>
+          <section class="win" id="tasks"></section>
+          <section class="win" id="taskdone" hidden></section>
+        </main>
       </div>
       <div class="cols" id="newsview" hidden>
         <main>

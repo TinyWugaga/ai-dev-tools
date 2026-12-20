@@ -27,7 +27,8 @@ window.radarNews = (() => {
     view = "daily";
 
   try {
-    if (localStorage.getItem("radar-view") === "news") view = "news";
+    const saved = localStorage.getItem("radar-view");
+    if (saved === "news" || saved === "tasks") view = saved;
   } catch (e) {}
 
   // 有中文譯文就顯示譯文，原文放 title 讓滑鼠停留時看
@@ -51,6 +52,7 @@ window.radarNews = (() => {
     } catch (e) {}
     document.querySelectorAll(".dv").forEach((el) => (el.hidden = v !== "daily"));
     $("newsview").hidden = v !== "news";
+    $("taskview").hidden = v !== "tasks";
     document
       .querySelectorAll("#views button")
       .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
