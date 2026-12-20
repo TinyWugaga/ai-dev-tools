@@ -1,6 +1,6 @@
 # ADR 0007：採納的建議卡轉成待辦，使用者逐件接受後由 AI 開 draft PR
 
-- 狀態：已採用（2026-12-20，第一階段）
+- 狀態：已採用（2026-12-20）。第一階段 PR 47／48；第二階段 S5 通過（2026-12-20）；第三階段排程 prompt 見 `dashboard/RUNNER.md`
 - 來源：設計文件 https://claude.ai/artifact/QUZZv2wpd4JmzjRpgptHxv ；修訂 `dashboard/docs/decisions/ai-update-dashboard-grill.md` 的非目標「不自動開 PR」與硬約束「dashboard 只建議」
 
 ## 背景
@@ -18,7 +18,7 @@ dashboard 的「採納」只寫 `dispositions/<key>`，之後沒有任何後續�
 ## 分階段
 
 1. 頁面「待辦任務」區與 `tasks` collection（本 ADR 生效範圍）。
-2. 一次性 spike S5：雲端排程能否讀 `tasks`、回寫狀態、開 draft PR。
+2. 一次性 spike S5：雲端排程能否讀 `tasks`、回寫狀態、開 draft PR。（2026-12-20 通過：新 session 排程有 db 工具，`db_get`／`db_write` 帶 `ifVersion` 正常，push 與 draft PR 成功；auto mode 第一次會擋 `git push`，原樣重送即過；PR 作者是使用者本人，不能 request review。）
 3. 正式執行排程與 PR 狀態同步。
 
 ## 後果

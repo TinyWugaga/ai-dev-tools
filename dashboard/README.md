@@ -17,6 +17,7 @@
 | `scripts/preview.py` | 本機預覽伺服器：提供 `site/`，`/data.json` 指向 `data/site/data.json`（沒有時先跑 `build_data.py`） |
 | `news.json` | B 層重大消息的主題、RSS feed 與 GitHub 熱門 repo 查詢設定 |
 | `scripts/news.py` | 依訂閱只抓有開的主題，寫 `data/news/<日期>.json`；star 快照與 feed 已看過的連結存 `data/news_state.json`；測試 `scripts/test_news.py` |
+| `RUNNER.md` | 待辦執行排程（雲端，每天 12:00）的設定與 prompt：處理 `accepted` 的待辦、開 draft PR、同步 PR 狀態（ADR 0007） |
 | `TASK.md` | 每日排程的建立方式、prompt 與 S3b 重驗（4c） |
 | `.claude/settings.json` | 唯讀限制：deny 寫入 home 端、sandbox 與來源主機白名單（S3b） |
 | `spikes/` | S2 的測試頁面原始碼 |
