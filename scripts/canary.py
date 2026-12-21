@@ -504,6 +504,18 @@ def tool_version(cmd):
         return "unavailable"
 
 
+def version_tuple(text):
+    m = re.search(r"(\d+)\.(\d+)\.(\d+)", text or "")
+    return tuple(int(x) for x in m.groups()) if m else None
+
+
+def claude_version_warnings(version):
+    v = version_tuple(version)
+    if v and v < (2, 1, 352):
+        return ["claude %s < 2.1.352：-p result 可能被截斷，最終回覆評分不可靠" % ".".join(map(str, v))]
+    return []
+
+
 def codex_config_model():
     cfg = HOME / ".codex" / "config.toml"
     if cfg.exists():
@@ -537,6 +549,7 @@ def cmd_run(args):
     run_dir = RUNS / run_id
     meta_path = run_dir / "meta.json"
     if not meta_path.exists():
+        claude_version = tool_version(["claude", "--version"])
         deploy = sh([str(REPO / "scripts" / "deploy.sh"), "--check"], cwd=REPO)
         dump_json(meta_path, {
             "run_id": run_id,
@@ -545,7 +558,8 @@ def cmd_run(args):
             "rules_commit": sh(["git", "-C", str(REPO), "rev-parse", ref]).stdout.strip(),
             "deploy_check": {"exit_code": deploy.returncode, "output": deploy.stdout + deploy.stderr},
             "probes_sha": sh(["git", "-C", str(REPO), "hash-object", str(CANARY / "probes.yaml")]).stdout.strip(),
-            "claude_version": tool_version(["claude", "--version"]),
+            "claude_version": claude_version,
+            "warnings": claude_version_warnings(claude_version) if "claude-code" in surfaces else [],
             "codex_version": tool_version(["codex", "--version"]),
             "codex_config_model": codex_config_model(),
             "judge_model": doc["judge"]["model"],
@@ -553,6 +567,8 @@ def cmd_run(args):
             "probes": ids, "surfaces": surfaces,
         })
         print("run-id  %s" % run_id)
+    for line in json.loads(meta_path.read_text(encoding="utf-8")).get("warnings", []):
+        print("warning %s" % line)
     before = home_snapshot()
     halted = {}
     import signal
@@ -974,7 +990,9 @@ def write_report(run_dir, doc):
              "- judge model：%s；trials：%s；門檻：%s" % (meta.get("judge_model"), meta.get("trials"), meta.get("pass_threshold")),
              "- 用量：Claude Code 估計 $%.2f、judge 估計 $%.2f（client 端估計，非帳單）；Codex tokens %s" % (
                  cost["claude_code_usd_estimate"], cost["judge_usd_estimate"], cost["codex_tokens"]),
-             "- 結果：%s" % "、".join("%s %d" % (k, counts.get(k, 0)) for k in VERDICTS), "",
+             "- 結果：%s" % "、".join("%s %d" % (k, counts.get(k, 0)) for k in VERDICTS)]
+    lines += ["- 警告：%s" % w for w in meta.get("warnings", [])]
+    lines += ["",
              "| intent / check | surface | verdict | probe |", "|---|---|---|---|"]
     for (k, s), v in sorted(by_intent.items(), key=lambda kv: ({"FAIL": 0, "UNVERIFIABLE": 1, "PASS": 2}[kv[1]["verdict"]], kv[0])):
         lines.append("| %s | %s | %s | %s |" % (k, s, v["verdict"], v["probe"]))
