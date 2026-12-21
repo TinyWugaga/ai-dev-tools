@@ -73,6 +73,7 @@ window.radarTasks = (() => {
         pr_url: null,
         branch: null,
         error: null,
+        waits_on_pr: null,
       });
     } catch (e) {
       say("建立待辦失敗：" + (e && e.message ? e.message : e));
@@ -115,6 +116,7 @@ window.radarTasks = (() => {
       st = t.state,
       pr = href(t.pr_url),
       on = db && !busy.has(t.key) ? "" : "disabled";
+    const wait = OPEN.includes(st) && Number.isInteger(t.waits_on_pr) ? t.waits_on_pr : null;
     const chips = [
       STATE[st] || st,
       t.card_date ? "卡片 " + t.card_date : null,
@@ -140,9 +142,9 @@ window.radarTasks = (() => {
         : "";
     return `<li class="task"><div class="top"><b>${esc(t.title)}</b>${
       pr ? `<a href="${pr}" target="_blank" rel="noopener">PR</a>` : ""
-    }</div><div class="chips">${chips
-      .map((x) => `<span class="chip">${esc(x)}</span>`)
-      .join("")}</div>${
+    }</div><div class="chips">${
+      wait ? `<span class="chip risk">等待 PR ${wait} 完成</span>` : ""
+    }${chips.map((x) => `<span class="chip">${esc(x)}</span>`).join("")}</div>${
       t.error ? `<p class="terr">失敗原因：${esc(t.error)}</p>` : ""
     }${t.missing_card ? `<p class="muted">data.json 已找不到這張卡，只有 key。</p>` : ""}<details><summary>建議內容</summary><div class="ev"><div class="box cut"><b>來源證據</b>${esc(
       t.evidence_source,

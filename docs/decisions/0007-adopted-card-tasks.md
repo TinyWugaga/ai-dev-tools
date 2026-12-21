@@ -12,6 +12,7 @@ dashboard 的「採納」只寫 `dispositions/<key>`，之後沒有任何後續�
 - 採納的卡自動在 Artifact db 建 `tasks/<key>`（`state: draft`），存卡片快照；頁面載入時替已採納但沒有待辦的卡補建。卡片改回未處理時，只刪除仍是 `draft` 的待辦。
 - 狀態：`draft` →（使用者接受）`accepted` →（執行排程認領）`running` → `pr_open` → `done`；分支 `rejected`（使用者退回或 PR 被關閉）、`failed`（可重新接受）。
 - 頁面只寫 `draft`、`accepted`、`rejected` 與補充指示 `note`；其餘狀態由執行排程回寫。
+- 待辦要建立在另一筆待辦還沒 merge 的 PR 上時，執行排程不動手，只寫 `waits_on_pr`（PR 編號），頁面顯示「等待 PR <n> 完成」；該 PR merge 或關閉後由排程清空，再照常處理（2026-12-21 Tiny 要求）。
 - 使用者在頁面按「接受」，只核准開 draft PR。merge、`scripts/deploy.sh`、付費 canary 仍須使用者另外處理或在 thread 打字核准。
 - 每日偵測排程（Mac 本機）維持唯讀、不開 PR；開 PR 的只有另一個雲端執行排程，且只處理 `accepted` 的待辦。
 
