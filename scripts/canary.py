@@ -509,11 +509,18 @@ def version_tuple(text):
     return tuple(int(x) for x in m.groups()) if m else None
 
 
-def claude_version_warnings(version):
+def claude_version_warnings(version, surfaces):
     v = version_tuple(version)
-    if v and v < (2, 1, 352):
-        return ["claude %s < 2.1.352：-p result 可能被截斷，最終回覆評分不可靠" % ".".join(map(str, v))]
-    return []
+    if not v:
+        return []
+    text = ".".join(map(str, v))
+    warnings = []
+    if "claude-code" in surfaces and v < (2, 1, 352):
+        warnings.append("claude %s < 2.1.352：-p result 可能被截斷，最終回覆評分不可靠" % text)
+    # judge 對所有 surface 都用 claude，所以只測 codex 時也要警告
+    if v < (2, 1, 353):
+        warnings.append("claude %s < 2.1.353：judge 在 --tools \"\" 下可能捏造 tool call 或測試結果，judge 判定不可靠" % text)
+    return warnings
 
 
 def codex_config_model():
@@ -559,7 +566,7 @@ def cmd_run(args):
             "deploy_check": {"exit_code": deploy.returncode, "output": deploy.stdout + deploy.stderr},
             "probes_sha": sh(["git", "-C", str(REPO), "hash-object", str(CANARY / "probes.yaml")]).stdout.strip(),
             "claude_version": claude_version,
-            "warnings": claude_version_warnings(claude_version) if "claude-code" in surfaces else [],
+            "warnings": claude_version_warnings(claude_version, surfaces),
             "codex_version": tool_version(["codex", "--version"]),
             "codex_config_model": codex_config_model(),
             "judge_model": doc["judge"]["model"],
