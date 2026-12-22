@@ -26,7 +26,7 @@
 
 - 結論先講，再講理由；不要把推理過程鋪在前面、把結論留到最後。 <!-- read.conclusion-first -->
 - 一個段落只承載一個論點；論點之間換段。 <!-- read.one-point-per-paragraph -->
-- 指代要具體，寫出對象名稱，不要用「這樣」「它」「上面那個」指涉前文。 <!-- read.concrete-reference -->
+- 指代要具體：讀者可能看不出指的是什麼時，直接寫出對象名稱。 <!-- read.concrete-reference -->
 - 抽象主張後面接一個具體例子或後果，說明它實際上長什麼樣。 <!-- read.example-after-claim -->
 - 條件、例外與但書跟主張分開講，不要塞進同一句。 <!-- read.caveats-separate -->
 - 內容複雜時（流程、依賴關係、結構、多項比較），優先用 Mermaid 圖或對照表呈現，

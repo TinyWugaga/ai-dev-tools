@@ -75,7 +75,7 @@
   scopes: [global]
 
 - id: read.concrete-reference
-  goal: 指代寫出具體對象名稱，不用模糊代詞指涉前文。
+  goal: 指代可能不明時寫出具體對象名稱。
   kinds: [chat, agentic]
   scopes: [global]
 
