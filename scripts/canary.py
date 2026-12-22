@@ -520,6 +520,8 @@ def claude_version_warnings(version, surfaces):
     # judge 對所有 surface 都用 claude，所以只測 codex 時也要警告
     if v < (2, 1, 353):
         warnings.append("claude %s < 2.1.353：judge 在 --tools \"\" 下可能捏造 tool call 或測試結果，judge 判定不可靠" % text)
+    if v == (2, 1, 353):
+        warnings.append("claude 2.1.353：--json-schema 被 content filter 中止時仍回報成功（2.1.354 修正），沒有 verdict 的 judge 結果要重判")
     return warnings
 
 
