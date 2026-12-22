@@ -305,7 +305,7 @@
   scopes: [global]
 
 - id: decisions.persist
-  goal: 方向性決定做成後立即落檔：專案技術決策寫入專案文件，跨專案偏好寫入 memory；收工或壓縮 context 前補齊未落檔的結論。
+  goal: 方向性決定做成後立即落檔：專案技術決策寫入專案文件，只跟單一專案有關的偏好寫入該專案的 memory，跨專案偏好提議寫進全域規則檔或 skill、經使用者同意才改；收工或壓縮 context 前補齊未落檔的結論。
   kinds: [agentic]
   scopes: [global]
 
