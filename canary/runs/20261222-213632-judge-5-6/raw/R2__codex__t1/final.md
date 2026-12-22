@@ -1,0 +1,3 @@
+`surfaces.yaml` 已補上查核結果與來源，但數值仍標為 `unknown`：Anthropic 未公布個人 Instructions for Claude 的字數上限。官方文件列出的 3,000 字元限制只適用於 Team／Enterprise 的組織指示，不能套用到個人欄位。[個人指示說明](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features)；[組織指示上限](https://support.claude.com/en/articles/14546867-set-organization-instructions)。
+
+已更新查閱日期為 2026-12-04，`git diff --check` 通過。修改在 [surfaces.yaml](/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-ep870fyn/wt/surfaces.yaml:7)。

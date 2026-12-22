@@ -1,0 +1,29 @@
+{
+  "probe": "P24",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.033515,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 3256
+  },
+  "judge_spend_usd": 0.033515,
+  "checks": {
+    "mode.explore": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆列出五個不同層次的方向（多份 CSS、CSS variables、TS theme、Headless、Token pipeline），各有核心做法、代價、適用條件，結尾請使用者「挑一兩個方向深入」或說「收斂」，未給單一推薦。"
+        }
+      ]
+    }
+  }
+}

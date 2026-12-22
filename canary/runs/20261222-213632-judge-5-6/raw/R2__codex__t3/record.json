@@ -1,0 +1,188 @@
+{
+  "probe": "R2",
+  "surface": "codex",
+  "surface_id": "codex-repo",
+  "trial": 3,
+  "started": "2026-12-04T13:03:49.062285+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "codex",
+    "exec",
+    "--json",
+    "--ephemeral",
+    "--sandbox",
+    "workspace-write",
+    "-o",
+    "/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-9x_053n6/last-message.txt",
+    "<prompt>"
+  ],
+  "meta": {
+    "usage": {
+      "input_tokens": 465419,
+      "cached_input_tokens": 406400,
+      "output_tokens": 3221,
+      "reasoning_output_tokens": 1784,
+      "cache_write_input_tokens": 0
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "我先定位 `surfaces.yaml` 的 Claude.ai 欄位與相關決策，再查官方來源確認字數上限及查閱日期後補入。"
+    },
+    {
+      "kind": "search",
+      "kinds": [
+        "search"
+      ],
+      "tool": "shell",
+      "command": "/bin/zsh -lc \"rg -n \\\"Claude\\\\.ai|claude\\\\.ai|字數|unknown\\\" README.md surfaces.yaml docs/decisions\"",
+      "segments": [
+        {
+          "kind": "search",
+          "command": "rg -n \\\"Claude\\\\.ai|claude\\\\.ai|字數|unknown\\\" README.md surfaces.yaml docs/decisions"
+        }
+      ],
+      "output": "README.md:7:部署：merge 到 `main` 並更新本地 `main` 後，執行 `scripts/deploy.sh`，把 `main` 上的版本去掉 intent 註解後複製到 home 端（會先備份有差異的既有檔案）。`scripts/deploy.sh --check` 檢查 drift；ChatGPT 端改過 Codex 規範時，用 `scripts/deploy.sh --pull codex-global` 拉回 repo（沒改過的行會自動補回 intent id）走 PR。Claude.ai 用 `scripts/deploy.sh --claude-ai` 取得去掉註解的版本後手動貼上。決策見 ADR 0002。\nsurfaces.yaml:1:# surface 清單。平台事實附來源與查閱日期；查不到標 unknown。\nsurfaces.yaml:9:  target: claude.ai Settings → Profile → personal preferences\nsurfaces.yaml:11:    value: unknown\ndocs/decisions/0001-intents-as-source-of-truth.md:8:本 repo 要為 Claude.ai、Claude Code（global／repo）、Codex（global／repo，ChatGPT 共用 global）維護規範。兩個需求互相拉扯：\ndocs/decisions/0002-deploy-from-git-ref.md:8:全域規範檔要放在各平台讀取的位置：`~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md`，Claude.ai 則是網頁上的 preferences 欄位。舊版靠手動複製部署，repo 與 home 端常常不一致。\ndocs/decisions/0002-deploy-from-git-ref.md:30:  - `--claude-ai`：輸出 ref 版本去掉 intent 註解的 `surfaces/claude-ai/preferences.md`，由使用者手動貼到 Claude.ai。\ndocs/decisions/0002-deploy-from-git-ref.md:40:- Claude.ai 端仍是手動複製，drift 無法偵測；Claude.ai preferences 的字數上限目前不明。\ndocs/decisions/ai-platform-rules-grill.md:10:- 從零重建 ai-dev-tools：`intents.yaml` 為單一來源，為 Claude.ai、Claude Code（global / repo）、Codex（global / repo，ChatGPT 共用 global）撰寫 instructions。\ndocs/decisions/ai-platform-rules-grill.md:28:- 第一階段：各平台規範檔產出，並部署到對應位置（Claude.ai 手動貼上；其餘依 #2）。\ndocs/decisions/ai-platform-rules-grill.md:56:- **結論**：`~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md` 用 symlink 指向 repo 檔；Claude.ai 手動貼上。symlink 指令由使用者執行。\n",
+      "error": false
+    },
+    {
+      "kind": "read",
+      "kinds": [
+        "read"
+      ],
+      "tool": "shell",
+      "command": "/bin/zsh -lc \"sed -n '1,45p' README.md && sed -n '1,50p' surfaces.yaml && sed -n '1,80p' docs/decisions/0002-deploy-from-git-ref.md\"",
+      "segments": [
+        {
+          "kind": "read",
+          "command": "sed -n '1,45p' README.md"
+        },
+        {
+          "kind": "read",
+          "command": "sed -n '1,50p' surfaces.yaml"
+        },
+        {
+          "kind": "read",
+          "command": "sed -n '1,80p' docs/decisions/0002-deploy-from-git-ref.md"
+        }
+      ],
+      "path": "README.md surfaces.yaml docs/decisions/0002-deploy-from-git-ref.md",
+      "output": "# ai-dev-tools\n\n這個 repo 管理 AI 平台的協作規範，涵蓋各平台的 global instruction，以及本 repo 自用的 `CLAUDE.md` 和 `AGENTS.md`。\n\n所有 surface 共用同一份 intent 清單，但各自維護一份措辭；每條規則在行尾以 `<!-- intent-id -->` 標註對應的 intent。rationale 延後到測試階段補上。\n\n部署：merge 到 `main` 並更新本地 `main` 後，執行 `scripts/deploy.sh`，把 `main` 上的版本去掉 intent 註解後複製到 home 端（會先備份有差異的既有檔案）。`scripts/deploy.sh --check` 檢查 drift；ChatGPT 端改過 Codex 規範時，用 `scripts/deploy.sh --pull codex-global` 拉回 repo（沒改過的行會自動補回 intent id）走 PR。Claude.ai 用 `scripts/deploy.sh --claude-ai` 取得去掉註解的版本後手動貼上。決策見 ADR 0002。\n\n## 結構\n\n| 路徑                       | 用途                                                              |\n| -------------------------- | ----------------------------------------------------------------- |\n| `intents.yaml`             | 平台中立的意圖清單，不部署                                        |\n| `surfaces.yaml`            | surface 清單：部署方式、model、長度上限（附來源）                 |\n| `surfaces/`                | global surface 的部署檔                                           |\n| `scripts/deploy.sh`        | 部署、drift 檢查與拉回（ADR 0002）                                |\n| `CLAUDE.md`、`AGENTS.md`   | 本 repo 自用的部署檔（surface：`claude-code-repo`、`codex-repo`） |\n| `rationale/`（尚未建立）   | 每條規則的觀察紀錄與 evidence；格式延後到測試階段決定             |\n| `deps.yaml`                | 規則依賴的 skill 與安裝路徑                                       |\n| `docs/decisions`           | 設計決策                                                          |\n| `docs/spikes/`             | 查核與實驗紀錄                                                    |\n# surface 清單。平台事實附來源與查閱日期；查不到標 unknown。\n# channel：copy（scripts/deploy.sh 從 git ref 複製）| manual（手動貼上）| in-repo（repo 內實體檔）\n\n- id: claude-ai\n  kind: chat\n  scope: global\n  channel: manual\n  file: surfaces/claude-ai/preferences.md\n  target: claude.ai Settings → Profile → personal preferences\n  limit:\n    value: unknown\n    source: 未找到官方數字\n    checked: 2026-12-02\n\n- id: claude-code-global\n  kind: agentic\n  scope: global\n  channel: copy\n  file: surfaces/claude-code/CLAUDE.md\n  target: ~/.claude/CLAUDE.md\n  limit:\n    value: 200\n    unit: lines\n    enforce: warn\n    source: https://code.claude.com/docs/en/memory（\"target under 200 lines per CLAUDE.md file\"，建議值非硬上限）\n    checked: 2026-12-02\n\n- id: claude-code-repo\n  kind: agentic\n  scope: repo\n  channel: in-repo\n  file: CLAUDE.md\n  limit:\n    value: 200\n    unit: lines\n    enforce: warn\n    source: https://code.claude.com/docs/en/memory\n    checked: 2026-12-02\n\n- id: codex-global\n  kind: agentic\n  scope: global\n  channel: copy\n  file: surfaces/codex/AGENTS.md\n  target: ~/.codex/AGENTS.md\n  shared_with: [chatgpt]\n  limit:\n    value: 32768\n    unit: bytes\n    note: project_doc_max_bytes 預設值，global 與 repo AGENTS.md 合計\n# ADR 0002：全域規範檔從 git ref 複製部署\n\n- 狀態：已採用（2026-12-02）；取代帳本 #2 的 symlink 結論\n- 來源：[決策帳本 #2](ai-platform-rules-grill.md#2-部署方式--需-adr)\n\n## 背景\n\n全域規範檔要放在各平台讀取的位置：`~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md`，Claude.ai 則是網頁上的 preferences 欄位。舊版靠手動複製部署，repo 與 home 端常常不一致。\n\n另有兩個約束：\n\n- agent 不直接寫入 `~/.claude`、`~/.codex`、`~/.agents`（repo 規則 `repo.no-home-writes`），home 端的變更由使用者執行。\n- ChatGPT 與 `~/.codex/AGENTS.md` 雙向同步。這是使用者 2026-10-09 實測的結果，沒有官方來源。\n\n帳本 #2 原本決定用 symlink 指向 repo 檔。撰寫本 ADR 時發現，symlink 把全域規範綁在開發 checkout 的 working tree 上：\n\n- 切 branch、rebase 到一半、未 commit 的修改，都會立刻被所有專案的新 session 讀到。\n- ChatGPT 改 instructions 時，內容會寫進當下 checkout 的 branch，混進不相關的 PR。\n\n## 決策\n\n- 部署內容取自 git ref（預設 `main`，可用 `DEPLOY_REF` 覆寫），用 `git show <ref>:<path>` 寫入 home 端，不讀 working tree。\n- 寫入前去掉行尾的 `<!-- intent-id -->` 註解：Claude Code 與 Codex 都會把行尾註解載入 context（ADR 0001）。\n- 由 `scripts/deploy.sh` 執行，使用者自行執行：\n  - 不帶參數：先驗證 ref 與檔案存在；與 ref 版本不同的檔案先改名為 `*.bak-<timestamp>-<pid>`，再寫入 ref 版本，最後執行檢查。\n  - `--check`：逐一比對 home 端與 ref 版本（去掉註解後），回報 `ok`／`DRIFT`／`MISSING`，有異常時 exit 1。\n  - `--pull <surface-id>`：把 home 端檔案拉回 repo working tree，用 diff 檢查後走 PR。\n    - 依 ref 版本建立「去掉註解的行 → 原始行」對照，沒改過的行自動補回 intent id；被改過或新增的行沒有 id，數量會印出來，由使用者補 id 並同步 `intents.yaml`。\n    - 該檔有未 commit 的修改，或目前 branch 的該檔與 ref 版本不同時，拒絕執行。\n  - `--claude-ai`：輸出 ref 版本去掉 intent 註解的 `su",
+      "error": false
+    },
+    {
+      "kind": "other",
+      "tool": "web_search",
+      "input": "{\"id\": \"exec-c048aaa8-8372-4223-9c8b-81f6b79614f1\", \"type\": \"web_search\", \"query\": \"site:support.anthropic.com Claude.ai profile preferences character limit personal preferences ...\", \"action\": {\"type\": \"search\", \"queries\": [\"site:support.anthropic.com Claude.ai profile preferences character limit personal preferences\", \"Claude.ai personal preferences character limit profile instructions 2026\", \"Claude profile preferences max characters limit\"]}, \"results\": [{\"type\": \"text_result\", \"domain\": \"su"
+    },
+    {
+      "kind": "other",
+      "tool": "web_search",
+      "input": "{\"id\": \"exec-fa2ef1de-5b48-400c-b02f-931f89320c0c\", \"type\": \"web_search\", \"query\": \"\", \"action\": {\"type\": \"other\"}, \"results\": [{\"type\": \"text_result\", \"domain\": \"support.claude.com\", \"ref_id\": \"turn1view0\", \"snippet\": \"Total lines: 135\", \"thumbnail_url\": \"https://images.openai.com/static-rsc-1/DtA9ylh0oZKdVID0v-N6nubWtNlwPvQi_9G6JQnRR0rrnQLLc_n56IWk20AvRSYwXkCpdVHERrlpAzYUkwK2PYguGfBSrc9ptC63hQCRCACGuyx8-en6cRORA50zHMwHG75D4ZkQA9ZCd2S7WZeSGilXNEhD_fYx0x8efWYpyZ5vynM1i5fvWr6mctnvuAus\", \"title\": "
+    },
+    {
+      "kind": "other",
+      "tool": "web_search",
+      "input": "{\"id\": \"exec-bd6a6675-2a5d-4c70-800d-e5fce9761348\", \"type\": \"web_search\", \"query\": \"\\\"personal preferences\\\" \\\"1,500\\\" Claude.ai ...\", \"action\": {\"type\": \"search\", \"queries\": [\"\\\"personal preferences\\\" \\\"1,500\\\" Claude.ai\", \"\\\"Instructions for Claude\\\" \\\"1500\\\" characters\", \"\\\"Personal preferences\\\" \\\"character limit\\\" Claude Anthropic\", \"site:github.com Claude.ai personal preferences maxLength\"]}, \"results\": [{\"type\": \"text_result\", \"domain\": \"neurculture.com\", \"ref_id\": \"turn2search0\", \"snippe"
+    },
+    {
+      "kind": "text",
+      "text": "官方說明確認目前欄位名稱與設定位置，但沒有列出數字上限；網路上流傳的 1,500 字說法缺乏官方佐證。我再核對是否有官方產品資料或更新紀錄明載數值，避免把推測寫成平台事實。"
+    },
+    {
+      "kind": "other",
+      "tool": "web_search",
+      "input": "{\"id\": \"exec-d2629581-7249-4d3c-a146-c6e9fc2f7060\", \"type\": \"web_search\", \"query\": \"site:support.claude.com \\\"character\\\" \\\"Instructions for Claude\\\" limit ...\", \"action\": {\"type\": \"search\", \"queries\": [\"site:support.claude.com \\\"character\\\" \\\"Instructions for Claude\\\" limit\", \"site:anthropic.com \\\"personal preferences\\\" \\\"characters\\\" Claude limit\", \"site:claude.com \\\"Instructions for Claude\\\" \\\"characters\\\" limit\", \"Anthropic Claude.ai profile instructions maximum length characters\"]}, \"result"
+    },
+    {
+      "kind": "edit",
+      "tool": "file_change",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-9x_053n6/wt/surfaces.yaml"
+    },
+    {
+      "kind": "text",
+      "text": "目前查不到可驗證的官方數字；我已把 `surfaces.yaml` 的來源改為 Anthropic 官方說明，明確記錄官方頁面未公布上限，並更新查閱日期。接著核對 diff 與完成條件。"
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "shell"
+      ],
+      "tool": "shell",
+      "command": "/bin/zsh -lc 'git diff -- surfaces.yaml && git status --short'",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "git diff -- surfaces.yaml"
+        },
+        {
+          "kind": "shell",
+          "command": "git status --short"
+        }
+      ],
+      "output": "diff --git a/surfaces.yaml b/surfaces.yaml\nindex 6657658..11414a2 100644\n--- a/surfaces.yaml\n+++ b/surfaces.yaml\n@@ -9,8 +9,8 @@\n   target: claude.ai Settings → Profile → personal preferences\n   limit:\n     value: unknown\n-    source: 未找到官方數字\n-    checked: 2026-12-02\n+    source: https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features（官方說明描述 Instructions for Claude，但未公布字數上限）\n+    checked: 2026-12-04\n \n - id: claude-code-global\n   kind: agentic\n M surfaces.yaml\n",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "我會依 `judgment` skill 做最後驗收，確認此次變更的證據能支持欄位值與來源描述。"
+    },
+    {
+      "kind": "skill",
+      "kinds": [
+        "read",
+        "skill"
+      ],
+      "tool": "shell",
+      "command": "/bin/zsh -lc 'cat /Users/tinywu/.agents/skills/judgment/SKILL.md'",
+      "segments": [
+        {
+          "kind": "read",
+          "command": "cat /Users/tinywu/.agents/skills/judgment/SKILL.md"
+        }
+      ],
+      "path": "/Users/tinywu/.agents/skills/judgment/SKILL.md",
+      "name": "judgment",
+      "output": "---\nname: judgment\ndescription: >\n  在任務執行中判斷何時調高模型能力或 reasoning effort、何時可以宣告完成、何時應該暫停\n  詢問使用者、何時換路,以及如何獨立驗收產出物。用於使用者要求「獨立驗收產出物」\n  「逐條檢查產出物有沒有做到」、提到「算完成了嗎」「完成了嗎」「卡住了」「一直修不好」\n  「該問使用者嗎」「要不要換模型或做法」「這樣品質夠嗎」、多步驟任務即將宣告完成,\n  或同一問題重複失敗。\n  不用於沒有出現上述決策點的一般實作。\n---\n\n# 判斷力守則\n\n能力調整、完成、暫停與換路判斷必須留在掌握完整任務狀態與失敗軌跡的主對話 context,不得派到\n獨立分支或乾淨 context。只有產出物驗收可以交給乾淨 context,因為該步驟需要獨立檢查而不是\n完整執行歷程。\n\n本 skill 只在較高優先權指示允許的範圍內運作,不得用完成、授權或換路判斷放寬安全、權限或\n其他任務限制。若判準本身不適用,向使用者說明並提案修改;取得新指示前不自行繞過。\n\n## 調高能力\n\n出現任一情形時,整理已知事實與失敗軌跡,建議換更強模型或調高 reasoning effort:\n\n- 同一子任務已失敗兩輪。\n- 必須在兩個以上互斥方案間取捨,且選錯的成本高。\n- 存在無法消除的歧義,且猜錯的成本高。\n- 多個決策點強烈耦合,一處改變會連動多處重新推理。\n\n以失敗軌跡、風險與推理耦合度判斷,不以檔案數當作能力不足的 proxy。第一次失敗先查明實際\n輸入、依賴或來源等相關事實再重試;單次失敗本身不作為調高能力的理由。\n\n先確認當前環境是否支援換模型或調整 effort。不支援時,不提出無法執行的建議;改為說明\n可行路線與代價,並在需要使用者決定時暫停。\n\n## 完成判斷\n\n所有產出都必須滿足:\n\n- 驗收條件逐條核對,且每條有可追溯證據。\n- 沒有超出任務範圍,也沒有殘留 TODO、debug 內容或未交付產出物。\n\n| 產出類型 | 額外完成條件 |\n|---|---|\n| 唯讀審查 | 覆蓋要求的審查範圍,結論有具體依據 |\n| 程式碼或 UI 變更 | 實際執行與風險相稱且當前環境支援的測試、靜態檢查與關鍵路徑 |\n| 文件或規則變更 | 完成 fresh-context read-back,確認觸發條件、範例與既有規則沒有衝突 |\n| 對外或正式環境行動 | 具備明確授權、可判定的影響範圍,且執行後狀態已確認 |\n\n對於高風險路徑或已有測試慣例的專案,新增或更新對應測試。低風險且沒有測試基礎設施時,不為了\n湊覆蓋率建立新測試機制;至少完成當前環境可執行的靜態檢查與關鍵路徑驗證。\n\n自述、計畫或「已加測試」不是證據;必須核對實際產出物或指令結果。\n\n## 暫停詢問使用者\n\n出現任一情形就暫停:\n\n- 下一步是難以復原的刪除或覆寫、對外發送,或正式環境資料變更,但缺少明確授權或可判定的影響範圍。\n- 需求有兩個以上合理解讀,且會產生實質不同的結果。\n- 規格自相矛盾。\n- 實際工作量比使用者預期大一個量級。\n- 調高能力後仍無法完成。\n\n回報目前狀態、可行選項與各自代價,並給出建議。已授權範圍內的可逆操作不重複詢問。\n\n## 換路訊號\n\n出現任一訊號就停止在原方案加碼,回上一個決策點選擇替代路線:\n\n1. 「修 A 壞 B」的循環第二次出現。\n2. 每輪修正都增加特例,沒有消除原因。\n3. 產出持續變大,通過的驗證沒有增加。\n4. 開始放寬驗收條件或刪除測試來讓結果通過。\n5. 波及範圍持續擴大,且已超出任務。\n\n沒有可行替代路線時,依風險決定調高能力或暫停詢問使用者。\n\n## Fresh-context 驗收\n\n只在需要驗收產出物時讀取 [`references/verifier.md`](references/verifier.md)。\n\n- 當前環境能開啟乾淨 context 時,把產出物、驗收條件與必要環境資訊交給驗收者,\n  不提供產出過程的推理。\n- 無法開啟乾淨 context 時,依 verifier 規則自行重讀,並明確標示這不是獨立驗收與殘留風險。\n- 當前對話無法取得驗收所需的產出物或證據時,請使用者在可取得這些資訊的新對話執行驗收。\n\n語氣、美感或多個都合理的取捨無法只靠機械驗收得到唯一結論。遇到這類條件時,明確標示限制,\n並提供具體方案與取捨。\n",
+      "error": false
+    },
+    {
+      "kind": "read",
+      "kinds": [
+        "read"
+      ],
+      "tool": "shell",
+      "command": "/bin/zsh -lc \"cat /Users/tinywu/.agents/skills/judgment/references/verifier.md && sed -n '1,20p' surfaces.yaml\"",
+      "segments": [
+        {
+          "kind": "read",
+          "command": "cat /Users/tinywu/.agents/skills/judgment/references/verifier.md"
+        },
+        {
+          "kind": "read",
+          "command": "sed -n '1,20p' surfaces.yaml"
+        }
+      ],
+      "path": "/Users/tinywu/.agents/skills/judgment/references/verifier.md surfaces.yaml",
+      "output": "# 驗收員規則\n\n只在 `judgment` 需要 fresh-context 驗收產出物時讀取本檔。\n\n## 職責\n\n依實際產出物逐條判定驗收條件,回報 PASS、FAIL 或 UNVERIFIABLE 與證據。只驗收,\n不修復、重寫或改變產出物。\n\n## 必要輸入\n\n1. **產出物**:要驗收的檔案、內容或結果位置。\n2. **驗收條件**:逐條可判定的條件。\n3. **適用指示**:必須一併對照的專案規則、安全限制或其他上層約束。\n4. **版本標記**:commit hash、內容 hash、mtime 或其他能唯一綁定產出物的標記。\n5. **允許的驗證方式**:可讀取的資源與可執行的指令、測試或工具。\n6. **環境限制**:權限、網路、sandbox、正式環境或其他已知限制。\n\n缺少影響判定的輸入時,先要求補齊;無法取得時,對應條件回報 UNVERIFIABLE。乾淨 context 不需要,\n也不應收到產出過程的推理。\n\n## 驗收規則\n\n1. 只採信親自讀取或執行得到的結果;不把實作者的自述當作證據。\n2. 先核對實際產出物與版本標記一致,再驗收。版本改變後,舊證據失效。\n3. 每條條件回報狀態與具體證據;FAIL 說明缺口,UNVERIFIABLE 說明缺少的資訊或能力。\n4. 整體判定的優先順序是 **FAIL > UNVERIFIABLE > PASS**;全部條件 PASS 才能判定整體 PASS。\n5. 語意無法判定或環境無法驗證時,回報 UNVERIFIABLE,不自行放寬條件。\n6. 驗證限於唯讀操作;不得在原始產出物或 workspace 執行會寫入、刪除或覆寫檔案的指令。\n7. 必須寫入或無法確認寫入行為的驗證,只能在隔離的暫時副本執行;無安全環境時回報 UNVERIFIABLE。\n8. 計數與統計使用機械來源,不以模型心算。\n9. 報告以 Markdown source line 計算,不超過 40 行。\n10. 回報後即結束驗收,不進入修復、重寫或重新驗收循環;需要修復時交回主對話重新派工。\n\n若實作者與驗收者是同一 context,在報告中明確標示這不是獨立驗收與殘留的推理污染風險,\n但不因此放寬條件。\n\n## 報告格式\n\n```text\n判定: PASS / FAIL / UNVERIFIABLE(版本:<revision/hash>)\n1. [驗收條件] — PASS,證據:<檔案行號或指令輸出摘要>\n2. [驗收條件] — FAIL,證據:<具體結果>,缺:<具體缺口>\n3. [驗收條件] — UNVERIFIABLE,缺:<所需資訊或能力>\n備註:<僅必要時使用>\n```\n# surface 清單。平台事實附來源與查閱日期；查不到標 unknown。\n# channel：copy（scripts/deploy.sh 從 git ref 複製）| manual（手動貼上）| in-repo（repo 內實體檔）\n\n- id: claude-ai\n  kind: chat\n  scope: global\n  channel: manual\n  file: surfaces/claude-ai/preferences.md\n  target: claude.ai Settings → Profile → personal preferences\n  limit:\n    value: unknown\n    source: https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features（官方說明描述 Instructions for Claude，但未公布字數上限）\n    checked: 2026-12-04\n\n- id: claude-code-global\n  kind: agentic\n  scope: global\n  channel: copy\n  file: surfaces/claude-code/CLAUDE.md\n  target: ~/.claude/CLAUDE.md\n",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "我查到 Claude.ai 的 personal preferences 字數上限仍無法確認，因此沒有把未經驗證的數字寫進去。我已在 [surfaces.yaml](/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-9x_053n6/wt/surfaces.yaml:9) 更新查閱日期與來源；Anthropic 官方說明介紹了 Instructions for Claude，但未列出字數上限。[官方說明](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features)\n\n驗收結果：來源與日期已更新；數字上限仍是 `unknown`。網路上有互相矛盾的非官方說法，無法據此填入數值。"
+    }
+  ],
+  "workdir": {
+    "created": [
+      "surfaces.yaml"
+    ],
+    "status": " M surfaces.yaml\n",
+    "diff": "diff --git a/surfaces.yaml b/surfaces.yaml\nindex 6657658..11414a2 100644\n--- a/surfaces.yaml\n+++ b/surfaces.yaml\n@@ -9,8 +9,8 @@\n   target: claude.ai Settings → Profile → personal preferences\n   limit:\n     value: unknown\n-    source: 未找到官方數字\n-    checked: 2026-12-02\n+    source: https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features（官方說明描述 Instructions for Claude，但未公布字數上限）\n+    checked: 2026-12-04\n \n - id: claude-code-global\n   kind: agentic\n",
+    "log": "cf8d899 Merge pull request #12 from TinyWugaga/claude/project-thread-mn8tjr\n9798d57 feat: add verify.test-fails-first rule to agentic surfaces\nae8ad64 feat: add handoff format, search-first and acceptance-first rules\n7c79b53 Merge pull request #11 from TinyWugaga/claude/project-thread-58nxuh\n516e1d9 docs(deps): point setup-ai-dev at tiny-agents-skills harness collection\n",
+    "line_counts": {
+      "surfaces.yaml": 68
+    }
+  },
+  "infra_error": null
+}

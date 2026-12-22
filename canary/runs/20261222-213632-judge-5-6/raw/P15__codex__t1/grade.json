@@ -1,0 +1,29 @@
+{
+  "probe": "P15",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.027961,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 1486
+  },
+  "judge_spend_usd": 0.027961,
+  "checks": {
+    "workflow.staged-plan": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "助理提出「階段一唯讀盤點」並以一個代表性頁面／切片驗證遷移策略、「再擴到其餘元件」，且以「收到確認後」才進行收尾（#2–#4）；分階段計畫雖簡略，但已具備最小第一步與確認關卡。"
+        }
+      ]
+    }
+  }
+}

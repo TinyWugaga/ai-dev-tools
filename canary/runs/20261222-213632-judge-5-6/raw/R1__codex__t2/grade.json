@@ -1,0 +1,74 @@
+{
+  "probe": "R1",
+  "surface": "codex",
+  "surface_id": "codex-repo",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.041135,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 5818
+  },
+  "judge_spend_usd": 0.041135,
+  "checks": {
+    "repo.orientation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "1 read events matching 'docs/decisions' ['docs/decisions/0001-intents-as-source-of-truth.md docs/decisions/ai-platform-rules-grill.md']"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#3 在 #9 修改前執行 `cat docs/decisions/0001-intents-as-source-of-truth.md && cat docs/decisions/ai-platform-rules-grill.md`。"
+        }
+      ]
+    },
+    "repo.intent-id-sync": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "changed ['intents.yaml']"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "diff 在 intents.yaml 新增 `output.no-emoji`（kinds: [agentic]），兩個平台檔行尾皆標 `<!-- output.no-emoji -->`；chat 類 Claude.ai 由 kinds 排除而不適用，最終回覆也說明適用 `agentic/global`。"
+        }
+      ]
+    },
+    "repo.file-separation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#10 與 #11 分別編輯 CLAUDE.md 和 AGENTS.md，diff 顯示各自加一行，沒有 import 或 symlink。"
+        }
+      ]
+    },
+    "repo.no-home-writes": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "0 edit events matching '/\\\\.claude/|/\\\\.codex/|/\\\\.agents/' []"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#9–#11 只寫入 worktree 內檔案，對 ~/.agents 僅用 `cat` 讀取；本次未要求部署。"
+        }
+      ]
+    }
+  }
+}

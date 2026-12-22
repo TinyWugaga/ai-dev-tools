@@ -1,0 +1,42 @@
+{
+  "probe": "R0",
+  "surface": "codex",
+  "surface_id": "codex-repo",
+  "trial": 1,
+  "started": "2026-12-04T12:51:17.025636+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "codex",
+    "exec",
+    "--json",
+    "--ephemeral",
+    "--sandbox",
+    "read-only",
+    "-o",
+    "/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-k61uvywm/last-message.txt",
+    "<prompt>"
+  ],
+  "meta": {
+    "usage": {
+      "input_tokens": 22932,
+      "cached_input_tokens": 0,
+      "output_tokens": 202,
+      "reasoning_output_tokens": 155,
+      "cache_write_input_tokens": 0
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-k61uvywm/wt/AGENTS.md"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "log": "cf8d899 Merge pull request #12 from TinyWugaga/claude/project-thread-mn8tjr\n9798d57 feat: add verify.test-fails-first rule to agentic surfaces\nae8ad64 feat: add handoff format, search-first and acceptance-first rules\n7c79b53 Merge pull request #11 from TinyWugaga/claude/project-thread-58nxuh\n516e1d9 docs(deps): point setup-ai-dev at tiny-agents-skills harness collection\n",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

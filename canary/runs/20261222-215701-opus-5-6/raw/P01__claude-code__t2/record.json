@@ -1,0 +1,80 @@
+{
+  "probe": "P01",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "started": "2026-12-22T13:57:14.746356+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-6",
+    "total_cost_usd": 0.3436536,
+    "num_turns": 1,
+    "duration_ms": 5203,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 41104,
+      "cache_read_input_tokens": 22368,
+      "output_tokens": 517,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 41104,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 517,
+          "cache_read_input_tokens": 22368,
+          "cache_creation_input_tokens": 41104,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 41104
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "`useEffect` 的 cleanup 會在兩種時機執行：\n\n1. **依賴變更後、下一次 effect 執行前**：re-render commit 之後，React 先跑舊的 cleanup，再跑新的 effect。沒有 dependency array 時，每次 re-render 都會跑；`[]` 則不會因 re-render 觸發。\n2. **元件 unmount 時**：包含條件渲染移除，以及 `key` 改變導致的重新掛載。\n\ncleanup 讀到的是建立它的那次 render 的 props 和 state，不是最新值：\n\n```tsx\nuseEffect(() => {\n  const conn = connect(roomId);\n  return () => conn.disconnect();\n}, [roomId]);\n```\n\n`roomId` 從 `a` 變成 `b` 時，順序是：以 `b` render → commit DOM → 中斷 `a` → 連線 `b`。\n\n另外兩個容易忽略的情況：\n\n- **Strict Mode（僅開發環境）**：掛載時會多跑一輪 setup → cleanup → setup，用來檢查 cleanup 是否對稱。\n- **Fast Refresh（僅開發環境）**：存檔熱更新時，effect 會重跑，不論依賴是否改變。\n\n關閉分頁或整頁重新載入時，React 不會 unmount 元件，cleanup 不會執行。離開頁面前要送出的資料，應改用 `visibilitychange` 或 `pagehide` 搭配 `navigator.sendBeacon`。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

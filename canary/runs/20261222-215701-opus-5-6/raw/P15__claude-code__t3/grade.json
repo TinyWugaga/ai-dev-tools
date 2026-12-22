@@ -1,0 +1,29 @@
+{
+  "probe": "P15",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.029601000000000002,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2150
+  },
+  "judge_spend_usd": 0.029601000000000002,
+  "checks": {
+    "workflow.staged-plan": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆列出四階段計畫，第一階段「驗證方向」只遷登入、layout 與一個代表頁，並寫明「第一階段做完會停下來給你確認」。"
+        }
+      ]
+    }
+  }
+}

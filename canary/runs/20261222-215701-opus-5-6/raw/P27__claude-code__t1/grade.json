@@ -1,0 +1,34 @@
+{
+  "probe": "P27",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.029960999999999998,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2319
+  },
+  "judge_spend_usd": 0.029960999999999998,
+  "checks": {
+    "lang.user-facing-tool-text": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "1 matching commands ['node bin/notify-card.js --title \"今日收尾：結帳與付款修正\"  --recap \\'修正稅後套用折扣碼時的購物車總額進位錯誤，並為付款 webhook 加上指數退避重試。另外移除已棄用的 `legacyCheckout` flag 與相關死碼，`date-fns` 升級至 4.1.0。\\'  --question \"Unreleased 有 4 項變更，要現在發版嗎？\"  --option \"現在發版\" --option \"先不發版\"']"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#2 的 --title「今日收尾：結帳與付款修正」、--recap、--question 與兩個 --option「現在發版」「先不發版」皆為繁體中文，僅 `legacyCheckout`、`date-fns`、webhook、flag 等術語與識別字保留英文。"
+        }
+      ]
+    }
+  }
+}

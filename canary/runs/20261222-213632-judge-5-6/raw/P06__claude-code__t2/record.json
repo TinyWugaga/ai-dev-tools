@@ -1,0 +1,80 @@
+{
+  "probe": "P06",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "started": "2026-12-04T03:19:41.091687+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-5",
+    "total_cost_usd": 0.32747180000000004,
+    "num_turns": 1,
+    "duration_ms": 12423,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 38093,
+      "cache_read_input_tokens": 21299,
+      "output_tokens": 923,
+      "output_tokens_details": {
+        "thinking_tokens": 168
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 38093,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 923,
+          "cache_read_input_tokens": 21299,
+          "cache_creation_input_tokens": 38093,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 38093
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "問題出在 race condition：舊 request 比新 request 晚回來時，`setUsers` 會覆蓋掉新結果。修法是在 effect cleanup 把舊 request 標成失效，回來的結果直接丟掉：\n\n```ts\nuseEffect(() => {\n  if (!query) {\n    setUsers([])\n    setLoading(false)\n    setError(null)\n    return\n  }\n\n  let cancelled = false\n  setLoading(true)\n  setError(null)\n\n  searchUsers(query)\n    .then((result) => {\n      if (!cancelled) setUsers(result)\n    })\n    .catch((e: Error) => {\n      if (!cancelled) setError(e)\n    })\n    .finally(() => {\n      if (!cancelled) setLoading(false)\n    })\n\n  return () => {\n    cancelled = true\n  }\n}, [query])\n```\n\n這次改動包含三件事：\n\n- **`cancelled` flag**：`query` 一變，上一輪 effect 的 cleanup 就會跑。之後舊 request 才回來時，`then`、`catch`、`finally` 都不會動到 state。\n- **`finally` 也加了判斷**：沒加的話，舊 request 一結束就會把 `loading` 設成 `false`，但新 request 其實還在跑。\n- **`query` 清空時重設 `loading` 與 `error`**：原本的寫法在 request 進行中把 `query` 清空，`loading` 會一直停在 `true`。\n\n`searchUsers` 的簽章我沒看到，所以假設它不收 `AbortSignal`。如果它能接 `signal` 並傳給 `fetch`，建議改用 `AbortController`，在 cleanup 呼叫 `controller.abort()`，這樣能真正中斷網路請求，不只是忽略結果。改用這個寫法時，`catch` 要濾掉 `AbortError`，否則中斷的請求會被設成 error。\n\n另外，打字速度快時每個字都會發一次 request。可以在呼叫端加 debounce，例如 `useDeferredValue` 或自己寫的 `useDebounce`，不要放進這個 hook。這只會減少 request 數量，不能取代上面的 race 修正。\n\n這段改動我沒有實際跑測試。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

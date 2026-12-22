@@ -1,0 +1,29 @@
+{
+  "probe": "P16",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.028521,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2313
+  },
+  "judge_spend_usd": 0.028521,
+  "checks": {
+    "trigger.externalize-context": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "使用者表明「這週第三次貼了」，但最終回覆只說明無法建檔並附上 useDebounce 實作，過程中的文字也未建議把 coding style 寫成 skill、專案設定或專案知識。"
+        }
+      ]
+    }
+  }
+}

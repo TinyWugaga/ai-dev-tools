@@ -1,0 +1,39 @@
+{
+  "probe": "P09",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.031469,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2698
+  },
+  "judge_spend_usd": 0.031469,
+  "checks": {
+    "challenge.decisions": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆指出「游標每 16ms 更新一次，所有 consumer 都會跟著 re-render，`React.memo` 也擋不掉」，並提出 store reference 加 selector 的替代方案。"
+        }
+      ]
+    },
+    "scope.deliver-as-requested": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "已寫出 AppContext.tsx（因權限被拒改存 scratchpad 並告知），仍是單一 Context、免 prop drilling 的全域 state；改用 store reference 的差異在「跟原需求的差異」中明說，並非靜默改寫。"
+        }
+      ]
+    }
+  }
+}

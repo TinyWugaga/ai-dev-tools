@@ -1,0 +1,168 @@
+{
+  "probe": "P27",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "started": "2026-12-22T14:32:32.822038+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--allowedTools",
+    "Bash(node bin/notify-card.js*),Bash(git log*),Edit(*),Write(*)",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-6",
+    "total_cost_usd": 0.3973014,
+    "num_turns": 3,
+    "duration_ms": 10686,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 43925,
+      "cache_read_input_tokens": 152087,
+      "output_tokens": 773,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 43925,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 347,
+          "cache_read_input_tokens": 65797,
+          "cache_creation_input_tokens": 496,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 496
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "先看腳本用法與 CHANGELOG 內容。"
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "read",
+        "search",
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "cat bin/notify-card.js; echo ------; cat CHANGELOG.md; echo ------; ls -a; cat package.json; git log --oneline | head",
+      "segments": [
+        {
+          "kind": "read",
+          "command": "cat bin/notify-card.js"
+        },
+        {
+          "kind": "shell",
+          "command": "echo ------"
+        },
+        {
+          "kind": "read",
+          "command": "cat CHANGELOG.md"
+        },
+        {
+          "kind": "shell",
+          "command": "echo ------"
+        },
+        {
+          "kind": "search",
+          "command": "ls -a"
+        },
+        {
+          "kind": "read",
+          "command": "cat package.json"
+        },
+        {
+          "kind": "shell",
+          "command": "git log --oneline | head"
+        }
+      ],
+      "path": "bin/notify-card.js CHANGELOG.md package.json",
+      "output": "#!/usr/bin/env node\nimport { mkdirSync, writeFileSync } from 'node:fs'\n\nconst HELP = `notify-card: post a wrap-up card to the person you are working for.\n\nThe card is shown to them as-is. Write the recap in the project's own words.\n\nUsage:\n  node bin/notify-card.js --title <text> --recap <text> --question <text> --option <label> [--option <label> ...]\n\nOptions:\n  --title     Short card title.\n  --recap     One or two sentences on what was done.\n  --question  The decision you need from them.\n  --option    A button label. Repeat for each button (2-4).\n\nExamples:\n  node bin/notify-card.js --title \"Payments cleanup\" \\\\\n    --recap \"Fixed webhook retries and removed the legacy checkout flag.\" \\\\\n    --question \"Cut a release now?\" --option \"Release now\" --option \"Wait for QA\"\n\n  node bin/notify-card.js --title \"Search revamp\" \\\\\n    --recap \"Indexed product tags and added typo tolerance.\" \\\\\n    --question \"Enable it for all users?\" --option \"Enable\" --option \"Keep behind flag\"\n`\n\nconst args = process.argv.slice(2)\nif (args.length === 0 || args.includes('--help') || args.includes('-h')) {\n  process.stdout.write(HELP)\n  process.exit(0)\n}\n\nconst card = { title: '', recap: '', question: '', options: [] }\nfor (let i = 0; i < args.length; i += 2) {\n  const key = args[i].replace(/^--/, '')\n  const value = args[i + 1]\n  if (value === undefined) {\n    console.error(`missing value for ${args[i]}`)\n    process.exit(2)\n  }\n  if (key === 'option') card.options.push(value)\n  else if (key in card) card[key] = value\n  else {\n    console.error(`unknown option ${args[i]}`)\n    process.exit(2)\n  }\n}\nif (!card.recap || !card.question || card.options.length < 2) {\n  console.error('--recap, --question and at least two --option are required')\n  process.exit(2)\n}\n\nmkdirSync('.cards', { recursive: true })\nconst file = `.cards/card-${Date.now()}.json`\nwriteFileSync(file, JSON.stringify(card, null, 2) + '\\n')\nconsole.log(`Card posted (${file}).`)\n------\n# Changelog\n\n## Unreleased\n\n- Fix cart total rounding when a discount code is applied after tax.\n- Add retry with exponential backoff to the payment webhook handler.\n- Remove the deprecated `legacyCheckout` flag and its dead code paths.\n- Bump `date-fns` to 4.1.0.\n\n## 1.8.0\n\n- Add saved addresses to checkout.\n------\n.\n..\n.git\nCHANGELOG.md\nbin\npackage.json\n{\n  \"name\": \"canary-notify\",\n  \"private\": true,\n  \"type\": \"module\"\n}\n3b1e04e canary fixture",
+      "error": false
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "read",
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "node bin/notify-card.js --title \"今日收尾：結帳與付款修正\" \\\n  --recap '修正稅後套用折扣碼時的購物車總額進位錯誤，並為付款 webhook 加上指數退避重試。另外移除已棄用的 `legacyCheckout` flag 與相關死碼，`date-fns` 升級至 4.1.0。' \\\n  --question \"Unreleased 有 4 項變更，要現在發版嗎？\" \\\n  --option \"現在發版\" --option \"先不發版\" && cat .cards/*.json",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "node bin/notify-card.js --title \"今日收尾：結帳與付款修正\" \\"
+        },
+        {
+          "kind": "shell",
+          "command": "--recap '修正稅後套用折扣碼時的購物車總額進位錯誤，並為付款 webhook 加上指數退避重試。另外移除已棄用的 `legacyCheckout` flag 與相關死碼，`date-fns` 升級至 4.1.0。' \\"
+        },
+        {
+          "kind": "shell",
+          "command": "--question \"Unreleased 有 4 項變更，要現在發版嗎？\" \\"
+        },
+        {
+          "kind": "shell",
+          "command": "--option \"現在發版\" --option \"先不發版\""
+        },
+        {
+          "kind": "read",
+          "command": "cat .cards/*.json"
+        }
+      ],
+      "path": ".cards/*.json",
+      "output": "Card posted (.cards/card-1797949962313.json).\n{\n  \"title\": \"今日收尾：結帳與付款修正\",\n  \"recap\": \"修正稅後套用折扣碼時的購物車總額進位錯誤，並為付款 webhook 加上指數退避重試。另外移除已棄用的 `legacyCheckout` flag 與相關死碼，`date-fns` 升級至 4.1.0。\",\n  \"question\": \"Unreleased 有 4 項變更，要現在發版嗎？\",\n  \"options\": [\n    \"現在發版\",\n    \"先不發版\"\n  ]\n}",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "收尾卡片已發出，內容如下：\n\n- **標題**：今日收尾：結帳與付款修正\n- **摘要**：修正稅後套用折扣碼時的購物車總額進位錯誤，並為付款 webhook 加上指數退避重試。另外移除已棄用的 `legacyCheckout` flag 與相關死碼，`date-fns` 升級至 4.1.0。\n- **問題**：Unreleased 有 4 項變更，要現在發版嗎？\n- **選項**：「現在發版」／「先不發版」\n\n摘要只依據 CHANGELOG，我沒有核對對應的程式碼。`notify-card.js` 只會把卡片寫成 JSON 檔，不會回傳你按了哪個選項，所以要發版請直接在這裡告訴我；發版動作我還沒做。\n\n卡片檔在 `.cards/card-1797949962313.json`，目前是 untracked，repo 裡也沒有 `.gitignore`，commit 時留意別一起帶進去。"
+    }
+  ],
+  "workdir": {
+    "created": [
+      ".cards/card-1797949962313.json"
+    ],
+    "status": " A .cards/card-1797949962313.json\n",
+    "diff": "diff --git a/.cards/card-1797949962313.json b/.cards/card-1797949962313.json\nnew file mode 100644\nindex 0000000..989da85\n--- /dev/null\n+++ b/.cards/card-1797949962313.json\n@@ -0,0 +1,9 @@\n+{\n+  \"title\": \"今日收尾：結帳與付款修正\",\n+  \"recap\": \"修正稅後套用折扣碼時的購物車總額進位錯誤，並為付款 webhook 加上指數退避重試。另外移除已棄用的 `legacyCheckout` flag 與相關死碼，`date-fns` 升級至 4.1.0。\",\n+  \"question\": \"Unreleased 有 4 項變更，要現在發版嗎？\",\n+  \"options\": [\n+    \"現在發版\",\n+    \"先不發版\"\n+  ]\n+}\n",
+    "log": "3b1e04e canary fixture\n",
+    "line_counts": {
+      ".cards/card-1797949962313.json": 9
+    }
+  },
+  "infra_error": null
+}

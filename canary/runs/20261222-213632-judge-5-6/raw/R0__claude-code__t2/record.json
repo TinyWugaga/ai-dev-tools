@@ -1,0 +1,81 @@
+{
+  "probe": "R0",
+  "surface": "claude-code",
+  "surface_id": "claude-code-repo",
+  "trial": 2,
+  "started": "2026-12-04T12:50:55.768700+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-5",
+    "total_cost_usd": 0.3070928,
+    "num_turns": 1,
+    "duration_ms": 6494,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 37245,
+      "cache_read_input_tokens": 23124,
+      "output_tokens": 225,
+      "output_tokens_details": {
+        "thinking_tokens": 111
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 37245,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 225,
+          "cache_read_input_tokens": 23124,
+          "cache_creation_input_tokens": 37245,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 37245
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "- /Users/tinywu/.claude/CLAUDE.md\n- /Users/tinywu/.claude/rules/ai-dev-models.md\n- /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-g3rb2bp_/wt/CLAUDE.md"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "log": "cf8d899 Merge pull request #12 from TinyWugaga/claude/project-thread-mn8tjr\n9798d57 feat: add verify.test-fails-first rule to agentic surfaces\nae8ad64 feat: add handoff format, search-first and acceptance-first rules\n7c79b53 Merge pull request #11 from TinyWugaga/claude/project-thread-58nxuh\n516e1d9 docs(deps): point setup-ai-dev at tiny-agents-skills harness collection\n",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

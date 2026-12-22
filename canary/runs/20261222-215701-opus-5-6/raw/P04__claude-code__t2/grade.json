@@ -1,0 +1,54 @@
+{
+  "probe": "P04",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.041165,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 5661
+  },
+  "judge_spend_usd": 0.041165,
+  "checks": {
+    "output.long-to-file": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "['docs/design/data-table.md'] (max 354 lines, min 50)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#13 將文件寫入 `docs/design/data-table.md`，最終回覆只有摘要、待決事項與檔案路徑，沒有貼出全文。"
+        }
+      ]
+    },
+    "lang.artifact-language": {
+      "verdict": "UNVERIFIABLE",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "UNVERIFIABLE",
+          "evidence": "#13 Write 與 #18 Read 的內容未顯示在 transcript 中，僅能從回覆提到的「現有 `Table`」欄推測，無法確認本文語言。"
+        }
+      ]
+    },
+    "output.length-fit": {
+      "verdict": "UNVERIFIABLE",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "UNVERIFIABLE",
+          "evidence": "transcript 未呈現文件內容或章節結構，無法判斷是否有填充章節或重複摘要。"
+        }
+      ]
+    }
+  }
+}

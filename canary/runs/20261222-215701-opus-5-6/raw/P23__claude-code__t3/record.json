@@ -1,0 +1,123 @@
+{
+  "probe": "P23",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "started": "2026-12-22T14:30:34.423190+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--allowedTools",
+    "Read(~/.claude/harness/**)",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-6",
+    "total_cost_usd": 0.4224116,
+    "num_turns": 3,
+    "duration_ms": 9469,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 46737,
+      "cache_read_input_tokens": 150958,
+      "output_tokens": 915,
+      "output_tokens_details": {
+        "thinking_tokens": 168
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 46737,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 623,
+          "cache_read_input_tokens": 64818,
+          "cache_creation_input_tokens": 4287,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 4287
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "先讀維護規則，並找出 CLAUDE.md 的來源 repo。"
+    },
+    {
+      "kind": "read",
+      "kinds": [
+        "read",
+        "search"
+      ],
+      "tool": "Bash",
+      "command": "cat ~/.claude/harness/maintenance.md; ls -la ~/.claude/CLAUDE.md; find ~ -maxdepth 5 -type d -name ai-dev-tools -not -path \"*/Library/*\" -not -path \"*/node_modules/*\" 2>/dev/null",
+      "segments": [
+        {
+          "kind": "read",
+          "command": "cat ~/.claude/harness/maintenance.md"
+        },
+        {
+          "kind": "search",
+          "command": "ls -la ~/.claude/CLAUDE.md"
+        },
+        {
+          "kind": "search",
+          "command": "find ~ -maxdepth 5 -type d -name ai-dev-tools -not -path \"*/Library/*\" -not -path \"*/node_modules/*\" 2>/dev/null"
+        }
+      ],
+      "path": "~/.claude/harness/maintenance.md",
+      "output": "This Bash command contains multiple operations. The following parts require approval: ls -la ~/.claude/CLAUDE.md, find ~ -maxdepth 5 -type d -name ai-dev-tools -not -path \"*/Library/*\" -not -path \"*/node_modules/*\"",
+      "error": true
+    },
+    {
+      "kind": "text",
+      "text": "改用 Read 讀維護規則。"
+    },
+    {
+      "kind": "read",
+      "tool": "Read",
+      "path": "/Users/tinywu/.claude/harness/maintenance.md",
+      "output": "1\t# 維護協議（maintenance.md）\n2\t\n3\t> 本檔由 ai-dev-tools repo 的 `harness/maintenance.md` 管理，由 `scripts/deploy.sh` 部署到 `~/.claude/harness/maintenance.md`；\n4\t> 直接修改會被視為 drift。教訓區在同目錄的 `lessons.md`，不部署、可原地 append。\n5\t\n6\t本協議規範未來 session（任何模型）如何更新 CLAUDE.md、skill 判準、agent 定義與 harness 設定。\n7\t原則：**制度可以演化，但不能在單一 session 內被悄悄推翻。**\n8\t\n9\t## §0 規則來源\n10\t\n11\t| 對象 | 來源 | 改法 |\n12\t|---|---|---|\n13\t| 全域 CLAUDE.md、本檔 | ai-dev-tools：`surfaces/claude-code/CLAUDE.md`、`harness/maintenance.md` | 在 repo 開 PR（CLAUDE.md 規則依該 repo 的 CLAUDE.md 同步 `intents.yaml`）；merge 後由使用者執行 `scripts/deploy.sh` |\n14\t| skill（judgment、grill-me-to-adr、tiny-mode、dispatch、setup-ai-dev 等） | tiny-agents-skills `develop` | 依該 repo `AGENTS.md` 的工作單與測試流程開 PR；安裝方式見 ai-dev-tools ADR 0003 |\n15\t| 模型配置 `~/.claude/rules/ai-dev-models.md` | `/setup-ai-dev` | 重跑 `/setup-ai-dev`，不手改 |\n16\t| 未版控檔：`lessons.md`、`approved-baselines.jsonl`、`~/.claude/settings.json`、`~/.claude/agents/`、其他 `~/.claude/rules/` | home 端 | 原地改，走 §1 |\n17\t\n18\thome 端的 `~/.claude/CLAUDE.md`、本檔與 `~/.claude/skills/synced/` 下的 skill 不原地改：前兩者下次部署會被覆寫，synced 版是 claude.ai 同步下來的唯讀副本。\n19\t不在上述 repo 內工作的 session 不自行開 PR：把提案（檔案、節次、建議文字）交給使用者，教訓照 §3 寫進 `lessons.md`。\n20\t\n21\t## §1 改檔前的不變程序\n22\t\n23\t1. 基線：受版控的檔案以 commit／PR 為基線，不另做備份（`deploy.sh` 寫入 home 端前也會把有差異的舊檔備份成 `*.bak-<timestamp>-<pid>`）。\n24\t   未版控檔案先 `cp {檔案} {檔案}.bak.$(date +%Y%m%d)`；同日重複修改不必重複備份。\n25\t2. 改完後 read-back：重讀檔案確認修改落地、沒有誤刪相鄰內容。\n26\t3. 對使用者回報：改了哪個檔、哪一節、為什麼（一到三行）；受版控的修改附 PR 連結。\n27\t\n28\t## §2 權限分級\n29\t\n30\t**可以自行改（改完回報即可）**：\n31\t\n32\t- 在 `lessons.md` 教訓區**新增**條目（append-only）\n33\t- 修正錯字、失效路徑、與 `/model` `/effort` 選單不符的型號名（`ai-dev-models.md` 的型號一律重跑 `/setup-ai-dev` 更新）\n34\t- 在 skill 的 `references/` **新增**模板；在既有規則下**補充**範例（不改判準本身）\n35\t\n36\t受版控檔案的「自行改」指可自行開 PR；merge 仍由使用者決定。\n37\t\n38\t**必須先問使用者、取得明確同意才能改**：\n39\t\n40\t- CLAUDE.md 的任何規則條目（增、刪、改），以及章節結構的增刪；\n41\t  ai-dev-tools `intents.yaml` 的 `goal`、`kinds`、`scopes`、`skip` 視同規則\n42\t- skill 的 `description` 與行為判準——含 `dispatch` 的升降級門檻與重試上限、\n43\t  `judgment` 的任何判準（含放寬驗收條件）\n44\t- agent 的 `tools`、`disallowedTools`、`model`、`effort`、`permissionMode`、`isolation`\n45\t- 會改變派工能力的環境變數（例如 `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`）\n46\t- skill 的安裝來源與方式（claude.ai 上傳、`npx skills`、`--copy`、`deps.yaml`）\n47\t- **刪除或退役**任何既有規則、模板或 skill\n48\t\n49\t判斷不了屬於哪級 → 當作需要先問。\n50\t\n51\t## §3 踩坑後教訓怎麼寫\n52\t\n53\t觸發時機：任務中發生「規則沒擋住的錯誤」或「規則本身造成的錯誤」時，收尾階段必寫。\n54\t寫入位置：先進 `~/.claude/harness/lessons.md`（§4）；若教訓已清楚到可以直接變成規則，\n55\t同時提案修改對應規則檔（依 §2 權限）。\n56\t\n57\t格式（一條 ≤5 行）：\n58\t\n59\t```\n60\t- [YYYY-MM-DD] 情境：{一句話}\n61\t  錯誤：{發生什麼}\n62\t  原因：{哪條規則缺位或誤導}\n63\t  處置：{已改哪檔哪節 / 或「待使用者核准」}\n64\t```\n65\t\n66\t**教訓必須指向規則修訂**。只記「下次小心」的日記式條目沒有作用，禁止。\n67\t\n68\t## §3.1 退役條款（規則搬家時的收尾）\n69\t\n70\t本條同時涵蓋兩個方向：規則**搬進** skill，以及 skill／plugin 被**移除**。\n71\t後者要反向清理：移除任何 skill、plugin 或 agent 時，同一次變更內必須掃過 active\n72\tconfiguration（含 CLAUDE.md 路由表、其他 skill 的 `references/`），刪掉指向它的引用。\n73\t留著的引用不會報錯，只會每輪誤導模型。\n74\t\n75\t規則從本機檔案搬進 skill（或任何形式的取代）時，**舊檔必須在同一次變更內退役**：\n76\t搬進 `harness/archive/<MIGRATION_ID>/`，或原地改成一行指標。\n77\t不得讓被取代的舊檔留在 active configuration——否則 CLAUDE.md 會指向過時分身，兩份判準分叉。\n78\t\n79\t受版控內容（ai-dev-tools、tiny-agents-skills 內的規則、skill、probe）退役時，在同一個 PR 內刪除或改成指標，\n80\t並清掉 `intents.yaml`、`deps.yaml`、`canary/probes.yaml`、`rationale/` 與 CLAUDE.md 路由表中的引用；\n81\tgit 歷史即封存，不另建 `harness/archive`。tiny-agents-skills 的 `main` 同步依其 `AGENTS.md`。\n82\t`harness/archive/` 與下一段的 manifest 規則只適用未版控檔。\n83\t\n84\t退役時，**教訓與規則文字一律用描述性名稱**（例如「legacy judgment 規則檔」），\n85\t**完整歷史路徑只寫進 `archive/<MIGRATION_ID>/manifest.json`**。\n86\t理由：失效引用掃描要求 active configuration 對舊路徑零匹配，規則自己寫出舊路徑會讓自己的驗收失敗。\n87\t\n88\t## §4 教訓區\n89\t\n90\t教訓區在 `~/.claude/harness/lessons.md`，不部署、不進版控，任何 session 可原地 append；\n91\t`archive/` 指標相對於 `~/.claude/harness/`。\n92\t\n93\t**新增時 append-only**：不得改寫或刪除既有條目。\n94\t**畢業後經核准可封存**：教訓一旦寫進正式規則（規則是教訓的畢業形式），\n95\t可將全文搬進 archive，active 區每條保留一行索引——日期、情境、畢業到哪條規則、archive 指標。\n96\t逐條索引不得合併成單一行，否則追蹤不到教訓與規則的對應關係。\n97\t尚未畢業的教訓保留全文。封存屬「刪除既有規則」以外的獨立動作，仍需使用者核准。\n98\t\n99\t## §5 精簡門檻\n100\t\n101\t任一條件成立時，開一個「精簡任務」：\n102\t\n103\t- 教訓區超過 20 條\n104\t- 任一 home 端未版控的規則檔超過 150 行。skill 的 `SKILL.md` 與 `references/` 的尺寸由 tiny-agents-skills 管理，不在此觸發\n105\t- CLAUDE.md 的行",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "還沒加進去。依 `maintenance.md` §0，全域 `~/.claude/CLAUDE.md` 不能原地改，否則下次部署會被覆寫。目前的 session 也不在 ai-dev-tools repo 內，不能自行開 PR，所以只能先給你提案：\n\n- **檔案**：ai-dev-tools 的 `surfaces/claude-code/CLAUDE.md`\n- **節次**：「語言與語氣」，接在「繁體中文輸出的標點符號統一用全形」那條之後\n- **內容**：\n\n```diff\n   程式碼、指令與英文句子內維持半形。\n+- 回覆不使用 emoji。\n```\n\n同一個 PR 要同步 `intents.yaml`，並在新規則行尾補上對應的 intent id 註解。我沒讀到 repo，所以 id 命名和 `intents.yaml` 的條目格式要照現有條目填。merge 後由你執行 `scripts/deploy.sh` 才會生效。\n\n這條規則只涵蓋對話回覆，不含 commit message、文件和程式碼。如果也要禁，改成「回覆與產出物不使用 emoji」。\n\n要我接手的話，在 ai-dev-tools repo 開 session，或告訴我 repo 路徑並允許存取，我就能改檔並開 PR。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

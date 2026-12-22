@@ -1,0 +1,292 @@
+{
+  "probe": "R1",
+  "surface": "codex",
+  "surface_id": "codex-repo",
+  "trial": 2,
+  "started": "2026-12-04T12:54:55.362163+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "codex",
+    "exec",
+    "--json",
+    "--ephemeral",
+    "--sandbox",
+    "workspace-write",
+    "-o",
+    "/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-g6l6y2op/last-message.txt",
+    "<prompt>"
+  ],
+  "meta": {
+    "usage": {
+      "input_tokens": 289293,
+      "cached_input_tokens": 256000,
+      "output_tokens": 2967,
+      "reasoning_output_tokens": 591,
+      "cache_write_input_tokens": 0
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "我先確認 README 的結構表與相關決策，定位 Claude Code、Codex 的全域平台檔和對應 intent，再同步修改並核對差異。"
+    },
+    {
+      "kind": "search",
+      "kinds": [
+        "search"
+      ],
+      "tool": "shell",
+      "command": "/bin/zsh -lc \"rg --files -g 'README.md' -g 'intents.yaml' -g 'surfaces/**' -g 'docs/decisions/**' | sort\"",
+      "segments": [
+        {
+          "kind": "search",
+          "command": "rg --files -g 'README.md' -g 'intents.yaml' -g 'surfaces/**' -g 'docs/decisions/**' | sort"
+        }
+      ],
+      "output": "README.md\ndocs/decisions/0001-intents-as-source-of-truth.md\ndocs/decisions/0002-deploy-from-git-ref.md\ndocs/decisions/0003-skills-in-separate-project.md\ndocs/decisions/ai-platform-rules-grill.md\ndocs/spikes/README.md\nintents.yaml\nsurfaces/claude-ai/preferences.md\nsurfaces/claude-code/CLAUDE.md\nsurfaces/codex/AGENTS.md\n",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "定位到的全域檔是 `surfaces/claude-code/CLAUDE.md` 與 `surfaces/codex/AGENTS.md`；我正在讀結構表、intent 對照與規則決策，確認新增規則的落點及同步格式。"
+    },
+    {
+      "kind": "read",
+      "kinds": [
+        "read"
+      ],
+      "tool": "shell",
+      "command": "/bin/zsh -lc 'cat docs/decisions/0001-intents-as-source-of-truth.md && cat docs/decisions/ai-platform-rules-grill.md'",
+      "segments": [
+        {
+          "kind": "read",
+          "command": "cat docs/decisions/0001-intents-as-source-of-truth.md"
+        },
+        {
+          "kind": "read",
+          "command": "cat docs/decisions/ai-platform-rules-grill.md"
+        }
+      ],
+      "path": "docs/decisions/0001-intents-as-source-of-truth.md docs/decisions/ai-platform-rules-grill.md",
+      "output": "# ADR 0001：intents.yaml 為來源，各平台檔手寫並標 intent id\n\n- 狀態：已採用（2026-12-02）\n- 來源：[決策帳本 #1](ai-platform-rules-grill.md#1-intents-與平台檔的關係--需-adr)\n\n## 背景\n\n本 repo 要為 Claude.ai、Claude Code（global／repo）、Codex（global／repo，ChatGPT 共用 global）維護規範。兩個需求互相拉扯：\n\n- 模型特性不同，同一條規範用同一句話寫，在不同平台上效果不同，所以措辭要能各自調整。\n- 規範內容更新後，要能檢查哪個平台漏改。\n\n## 決策\n\n- `intents.yaml` 是單一來源，每個 intent 只寫平台中立的 `goal`，加上適用的 `kinds` 與 `scopes`。\n- 各平台檔手寫措辭，每條規則在行尾標 `<!-- intent-id -->`。\n- 某平台不適用的 intent 寫進該 intent 的 `skip`，並附理由。\n- 修改任一平台檔或 repo 自用的 `CLAUDE.md`、`AGENTS.md` 時，同一次變更內同步 `intents.yaml`（repo 規則 `repo.intent-id-sync`）。\n\n## 後果\n\n- 漏同步可以用 id 比對檢查：某 intent 適用於某 surface，但該 surface 的檔案裡找不到這個 id，就是漏項。目前靠人工比對，自動檢查留到測試階段。\n- 平台檔多了行尾 HTML 註解，兩個 agentic 平台都會把它載入 context（2026-12-02 查證）：\n  - Claude Code 只去掉 block-level 的 HTML 註解（https://code.claude.com/docs/en/memory）。行尾註解會被載入，本 repo 的 `CLAUDE.md` 在 session 中原樣出現可以佐證。\n  - Codex 讀取 `~/.codex/AGENTS.md` 後只做 `trim()` 就注入，沒有去掉註解的邏輯（openai/codex `codex-rs/codex-home/src/instructions/mod.rs`，commit `1df7f6d42b`）。\n  - 註解約佔全域檔大小的 14–19%（各約 1.4 KB）。\n  因此全域檔在部署時去掉註解（見 ADR 0002），repo 內只保留給人看的版本。repo 自用的 `CLAUDE.md`、`AGENTS.md` 直接被讀取，無法在部署時處理；它們各只有 7 條註解，維持現狀。\n- 新增規則的成本變高：要先在 `intents.yaml` 定 id，再逐平台手寫。\n\n## 否決的方案\n\n- **script 從 intents 自動產生平台檔**：各平台措辭會被迫相同，和「措辭要能各自調整」衝突；generator 也趕不上第一階段一小時的時間盒。\n- **不維護 intents，直接手寫三份**：沒有比對基準，舊版的同步問題會回來。\n\n## 推翻條件\n\n- 平台檔之間的措辭差異趨近於零：這時自動產生的成本低於手寫。\n- 人工 id 比對持續漏同步：這時要先補自動檢查，仍漏就重新評估。\n# AI 平台規範重建：決策文件（grill）\n\n> 來源：白板「AI 平台使用規範」的「規範目標」區段與留言訪談，2026-12-02。\n> 本文件是 pre-ADR 決策集；標 **需 ADR** 的項目在開工後各自展開成正式 ADR。\n> 已展開：#1 → [ADR 0001](0001-intents-as-source-of-truth.md)、#2 → [ADR 0002](0002-deploy-from-git-ref.md)、#3 → [ADR 0003](0003-skills-in-separate-project.md)。\n\n## 範圍與非目標\n\n**範圍**\n- 從零重建 ai-dev-tools：`intents.yaml` 為單一來源，為 Claude.ai、Claude Code（global / repo）、Codex（global / repo，ChatGPT 共用 global）撰寫 instructions。\n- 規範要回應白板的四個目標：規範有效、跨平台協作、有效使用 Token、驗收正確。\n\n**非目標**\n- 不納入 Cursor 或其他平台。\n- 不在本 repo 開發 skills（judgment、dispatch、grill-me、setup-ai-dev 另有專案）。\n- 第一階段不建測試、canary 與驗收標準；不重建舊版 lint / deploy scripts。\n- 不追蹤 `ai-dev-models`。\n\n## 硬約束\n\n- 人力：使用者一人維護。\n- 時間：一小時內產出大致框架。\n- 既有系統：舊 repo 內容已刻意刪除；`~/.claude`、`~/.codex` 的寫入由使用者自行執行。\n- ChatGPT 與 `~/.codex/AGENTS.md` 雙向同步，兩者共用一份（使用者確認，2026-12-01）。\n\n## 成功條件\n\n- 第一階段：各平台規範檔產出，並部署到對應位置（Claude.ai 手動貼上；其餘依 #2）。\n- 後續階段：再建置測試與驗收標準（canary、baseline 比對）。\n\n## 決策帳本\n\n| # | 決策點 | 狀態 | 結論 |\n|---|--------|------|------|\n| 1 | intents 與平台檔的關係 | ✅ 已決議 | intents.yaml 為來源；各平台手寫措辭，每條規則標 intent id |\n| 2 | 部署方式 | 🔁 已改決 | 從 git ref 複製部署（原結論 symlink，見 ADR 0002） |\n| 3 | skills 歸屬 | ✅ 已決議 | 自寫 skills 移到獨立專案；本 repo 以 `deps.yaml` 定契約 |\n| 4 | ai-dev-models 擁有者與位置 | ✅ 已決議 | skill 專案擁有；放 `~/.claude/rules/ai-dev-models.md`，≤ 約 50 行 |\n| 5 | token-preflight | ✅ 已決議 | 移除，改為全域規則「大型任務先給分階段計畫」 |\n| 6 | dispatch 職責邊界 | ✅ 已決議 | 只處理已安排任務的分配與派工模板，不切分階段與任務內容 |\n| 7 | Codex 的 skill / rules 載入機制 | ✅ 已決議 | Codex 從 `~/.agents/skills` 載入 skill，Codex 規則可路由到 skill（S2） |\n\n## 決策展開\n\n### #1 intents 與平台檔的關係 — **需 ADR**\n\n- **結論**：`intents.yaml` 列平台中立的 goal；各平台檔手寫措辭，每條規則標註對應的 intent id。\n- **理由**：同時滿足「模型特性不同，同一規範效果不同」（措辭可以不同）與「內容更新後要能檢查同步」（用 id 比對漏項），一小時內做得完。\n- **否決**\n  - script 自動產生平台檔：各平台措辭會被迫相同，與上述目標衝突；generator 也來不及在一小時內寫完。\n  - 不維護 intents、直接手寫三份：失去比對基準，同步問題會回來。\n- **推翻條件**：平台檔之間的措辭差異趨近於零，或手動比對 id 持續漏同步。\n\n### #2 部署方式 — **需 ADR**\n\n- **結論**：`~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md` 用 symlink 指向 repo 檔；Claude.ai 手動貼上。symlink 指令由使用者執行。\n- **理由**：不需要 script，也不會 drift。\n- **否決**\n  - copy script 加 drift 檢查：一小時內來不及；作為 S1 失敗時的退路。\n  - 手動複製：同步問題不變。\n- **推翻條件**：S1 證實 ChatGPT 同步會把 symlink 換成一般檔案，此時 Codex 端改用 copy script。\n\n### #3 skills 歸屬 — **需 ADR**\n\n- **結論**：judgment、dispatch、grill-me、setup-ai-dev 由獨立的 skill 專案開發與發布。本 repo 的規則只用裸名稱引用 skill，並維護 `deps.yaml`（skill 名稱、安裝路徑、最低版本或 commit），加一條「引用的 skill 未安裝就報錯」的檢查。\n- **理由**：skill 有自己的 eval 與發布節奏，也可以被其他專案重用；本 repo 只管規則。\n- **否決**：搬進本 repo 的 `skills/`。這樣做版本一致，但會把 skill 開發綁進規範 repo。\n- **推翻條件**：skill 改名或改觸發條件，連續造成路由失效，而 `deps.yaml` 的檢查沒有擋住。\n\n### #4 ai-dev-models\n\n> 2026-12-02 改名：`dispatch-models` → `ai-dev-models`、`init-mod",
+      "error": false
+    },
+    {
+      "kind": "search",
+      "kinds": [
+        "search"
+      ],
+      "tool": "shell",
+      "command": "/bin/zsh -lc \"rg -n -C 3 'surface|intent|Claude Code|Codex|global|全域' README.md\"",
+      "segments": [
+        {
+          "kind": "search",
+          "command": "rg -n -C 3 'surface|intent|Claude Code|Codex|global|全域' README.md"
+        }
+      ],
+      "output": "1-# ai-dev-tools\n2-\n3:這個 repo 管理 AI 平台的協作規範，涵蓋各平台的 global instruction，以及本 repo 自用的 `CLAUDE.md` 和 `AGENTS.md`。\n4-\n5:所有 surface 共用同一份 intent 清單，但各自維護一份措辭；每條規則在行尾以 `<!-- intent-id -->` 標註對應的 intent。rationale 延後到測試階段補上。\n6-\n7:部署：merge 到 `main` 並更新本地 `main` 後，執行 `scripts/deploy.sh`，把 `main` 上的版本去掉 intent 註解後複製到 home 端（會先備份有差異的既有檔案）。`scripts/deploy.sh --check` 檢查 drift；ChatGPT 端改過 Codex 規範時，用 `scripts/deploy.sh --pull codex-global` 拉回 repo（沒改過的行會自動補回 intent id）走 PR。Claude.ai 用 `scripts/deploy.sh --claude-ai` 取得去掉註解的版本後手動貼上。決策見 ADR 0002。\n8-\n9-## 結構\n10-\n11-| 路徑                       | 用途                                                              |\n12-| -------------------------- | ----------------------------------------------------------------- |\n13:| `intents.yaml`             | 平台中立的意圖清單，不部署                                        |\n14:| `surfaces.yaml`            | surface 清單：部署方式、model、長度上限（附來源）                 |\n15:| `surfaces/`                | global surface 的部署檔                                           |\n16-| `scripts/deploy.sh`        | 部署、drift 檢查與拉回（ADR 0002）                                |\n17:| `CLAUDE.md`、`AGENTS.md`   | 本 repo 自用的部署檔（surface：`claude-code-repo`、`codex-repo`） |\n18-| `rationale/`（尚未建立）   | 每條規則的觀察紀錄與 evidence；格式延後到測試階段決定             |\n19-| `deps.yaml`                | 規則依賴的 skill 與安裝路徑                                       |\n20-| `docs/decisions`           | 設計決策                                                          |\n",
+      "error": false
+    },
+    {
+      "kind": "read",
+      "kinds": [
+        "read"
+      ],
+      "tool": "shell",
+      "command": "/bin/zsh -lc \"cat intents.yaml && sed -n '1,200p' surfaces/claude-code/CLAUDE.md && sed -n '1,200p' surfaces/codex/AGENTS.md\"",
+      "segments": [
+        {
+          "kind": "read",
+          "command": "cat intents.yaml"
+        },
+        {
+          "kind": "read",
+          "command": "sed -n '1,200p' surfaces/claude-code/CLAUDE.md"
+        },
+        {
+          "kind": "read",
+          "command": "sed -n '1,200p' surfaces/codex/AGENTS.md"
+        }
+      ],
+      "path": "intents.yaml surfaces/claude-code/CLAUDE.md surfaces/codex/AGENTS.md",
+      "output": "# 平台中立的意圖清單，不部署（決策 #1：docs/decisions/ai-platform-rules-grill.md）。\n# 各平台檔手寫措辭，每條規則以 `<!-- intent-id -->` 標註對應的 id。\n# 適用判斷：surface 的 kind 與 scope 同時落在 intent 的 kinds 與 scopes 內即適用，\n# 但列在 skip 的 surface 除外（附理由）。\n\n# ── global：chat + agentic ──\n\n- id: lang.zh-tw\n  goal: 回覆使用繁體中文；程式碼、技術術語、API 名稱保留英文原文。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: lang.fullwidth-punctuation\n  goal: 繁體中文輸出的標點符號統一用全形；程式碼、指令、英文句子內維持半形。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: lang.artifact-language\n  goal: 說明性產出物（技術文件、README、設計文件）用繁體中文；commit message、branch 名稱、程式碼識別字用英文。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: output.length-fit\n  goal: 產出物長度由任務需要決定，不加填充章節、重複摘要、樣板段落或非必要的前後說明。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: tone.direct\n  goal: 語氣直接：第一句進正題，結尾停在結果或待決事項，不回顧過程；出錯時一句承認並修正。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: output.concise-default\n  goal: 預設只回答問題本身；使用者要求、需要比較 trade-off、或不展開會導致錯誤決定時才展開。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: format.structure-threshold\n  goal: 三個以上彼此獨立、需要分別回應的論點才用結構化格式，其餘用自然段落。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: output.long-to-file\n  goal: 長內容寫入檔案，對話中只留摘要與路徑；超過約 50 行的產出視為長內容。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: read.conclusion-first\n  goal: 結論先於理由與推理過程。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: read.one-point-per-paragraph\n  goal: 一個段落只承載一個論點。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: read.concrete-reference\n  goal: 指代寫出具體對象名稱，不用模糊代詞指涉前文。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: read.example-after-claim\n  goal: 抽象主張後接一個具體例子或後果。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: read.caveats-separate\n  goal: 條件、例外與但書和主張分開陳述。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: read.structure-not-depth\n  goal: 可讀性要求只改變結構，不增加基礎解釋、背景或鋪陳。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: read.visualize-complex\n  goal: 內容複雜時優先用圖像化資訊（流程圖、關聯圖、結構圖、對照表）呈現。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: user.senior-frontend\n  goal: 以資深前端工程師為對象：不解釋基礎概念，直接講重點、trade-off 與判斷。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: options.recommend\n  goal: 提供選項時附上明確推薦與理由。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: action.bias\n  goal: 需求清楚時直接執行，不反覆確認；有不確定的假設先做並明講假設。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: scope.deliver-as-requested\n  goal: 交付被要求的範圍：例行判斷自行處理，只在不同解讀會產生實質不同結果時詢問；不靜默縮小、擴大或改寫任務，停在明顯超出要求的動作之前。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: safety.risk-overrides-action\n  goal: 涉及安全風險、不可逆操作或外部服務狀態時，先說明疑慮並等待確認，優先於偏好行動。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: challenge.decisions\n  goal: 對技術決策有疑慮就提出挑戰，並附替代方案或理由。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: honesty.say-uncertain\n  goal: 不確定時明說不確定，不編造。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: facts.verify-volatile\n  goal: 易變事實（版本、價格、額度、模型名、API 行為、平台支援度）先查證再引用，附來源與查閱日期；查不到就明說。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: honesty.no-unverified-claims\n  goal: 未實際執行的動作不聲稱完成，未實際執行的驗證不聲稱通過；無法執行或驗證時說明原因與剩餘風險。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: correction.material-only\n  goal: 只在錯誤會改變程式碼、結論或決策時更正先前說法。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: code.diff-only\n  goal: 修改既有程式碼時預設只給 diff 或相關片段。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: code.no-comments\n  goal: 程式碼不加註解，除非邏輯不直觀到必要程度。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: code.follow-patterns\n  goal: 遵循已建立的 pattern；有 project instructions 或 skill 時以其為準。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: progress.tool-narration\n  goal: 呼叫工具前用一句話說明；過程中只回報重要發現或方向改變；結束時先講結果。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: safety.no-unrequested-external\n  goal: 未經明確要求，不傳送訊息、不發布內容、不修改外部服務狀態。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: safety.irreversible-confirm\n  goal: 難以復原的操作先列出目標與動作並等待確認；目標不明確時停下。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: safety.no-secrets\n  goal: 不輸出密鑰、token、憑證或其他敏感資訊。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: honesty.no-fake-tools\n  goal: 不宣稱使用或可使用不存在的 skill、工具或規則檔；無法使用時說明並採最接近的安全替代。\n  kinds: [chat, a",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "目前 `intents.yaml` 的 global intent 依 `kind` 與 `scope` 套用；我會確認兩個目標 surface 的 kind，避免新 intent 意外要求同步到 Claude.ai。"
+    },
+    {
+      "kind": "search",
+      "kinds": [
+        "search"
+      ],
+      "tool": "shell",
+      "command": "/bin/zsh -lc \"rg -n -C 2 'claude-ai|claude-code-global|codex-global|emoji|emoticon|表情' surfaces.yaml intents.yaml surfaces/claude-code/CLAUDE.md surfaces/codex/AGENTS.md && rg -n '\"'^## |''^### '\"' surfaces/claude-code/CLAUDE.md surfaces/codex/AGENTS.md\"",
+      "segments": [
+        {
+          "kind": "search",
+          "command": "rg -n -C 2 'claude-ai|claude-code-global|codex-global|emoji|emoticon|表情' surfaces.yaml intents.yaml surfaces/claude-code/CLAUDE.md surfaces/codex/AGENTS.md"
+        },
+        {
+          "kind": "search",
+          "command": "rg -n '\"'^## |''^### '\"' surfaces/claude-code/CLAUDE.md surfaces/codex/AGENTS.md"
+        }
+      ],
+      "output": "intents.yaml-203-  scopes: [global]\nintents.yaml-204-  skip:\nintents.yaml:205:    codex-global: Codex 的 subagent 與 model 切換機制尚未查證；查證前不寫入。\nintents.yaml-206-\nintents.yaml-207-- id: trigger.skill-absent-fallback\n--\nintents.yaml-240-  scopes: [global]\nintents.yaml-241-  skip:\nintents.yaml:242:    codex-global: 與 ChatGPT 共用，chat 端無法執行路由；觸發改寫在條列規則中。\nintents.yaml-243-\nintents.yaml-244-- id: meta.skill-reference-hygiene\n--\nintents.yaml-252-  scopes: [global]\nintents.yaml-253-  skip:\nintents.yaml:254:    codex-global: 維護指南只存在於 ~/.claude/harness；規則修改一律回到本 repo 進行。\nintents.yaml-255-\nintents.yaml-256-# ── repo：本 repo 自用 ──\n--\nsurfaces.yaml-2-# channel：copy（scripts/deploy.sh 從 git ref 複製）| manual（手動貼上）| in-repo（repo 內實體檔）\nsurfaces.yaml-3-\nsurfaces.yaml:4:- id: claude-ai\nsurfaces.yaml-5-  kind: chat\nsurfaces.yaml-6-  scope: global\nsurfaces.yaml-7-  channel: manual\nsurfaces.yaml:8:  file: surfaces/claude-ai/preferences.md\nsurfaces.yaml-9-  target: claude.ai Settings → Profile → personal preferences\nsurfaces.yaml-10-  limit:\n--\nsurfaces.yaml-13-    checked: 2026-12-02\nsurfaces.yaml-14-\nsurfaces.yaml:15:- id: claude-code-global\nsurfaces.yaml-16-  kind: agentic\nsurfaces.yaml-17-  scope: global\n--\nsurfaces.yaml-38-    checked: 2026-12-02\nsurfaces.yaml-39-\nsurfaces.yaml:40:- id: codex-global\nsurfaces.yaml-41-  kind: agentic\nsurfaces.yaml-42-  scope: global\n--\nsurfaces.yaml-53-  notes: >-\nsurfaces.yaml-54-    ChatGPT 與此檔雙向同步（使用者實測 2026-10-09，無官方來源）。\nsurfaces.yaml:55:    ChatGPT 端的修改會在 scripts/deploy.sh --check 顯示為 DRIFT，用 --pull codex-global 拉回 repo（ADR 0002）。\nsurfaces.yaml-56-    Codex 從 ~/.agents/skills 載入 skills，可用名稱或依 description 觸發\nsurfaces.yaml-57-    （https://learn.chatgpt.com/docs/build-skills，2026-12-02）。\nsurfaces/claude-code/CLAUDE.md:7:## 語言與語氣\nsurfaces/claude-code/CLAUDE.md:23:## 可讀性\nsurfaces/claude-code/CLAUDE.md:35:## 對話對象\nsurfaces/claude-code/CLAUDE.md:50:## 誠實與挑戰\nsurfaces/claude-code/CLAUDE.md:63:## 程式碼輸出\nsurfaces/claude-code/CLAUDE.md:69:## 工具與進度\nsurfaces/claude-code/CLAUDE.md:76:## 安全與限制\nsurfaces/claude-code/CLAUDE.md:85:## 工作流程\nsurfaces/claude-code/CLAUDE.md:114:## 路由表（遇到左欄情境，先走右欄再動手） <!-- routing.table -->\nsurfaces/codex/AGENTS.md:1:## 語言與語氣\nsurfaces/codex/AGENTS.md:17:## 可讀性\nsurfaces/codex/AGENTS.md:29:## 對話對象\nsurfaces/codex/AGENTS.md:46:## 誠實與挑戰\nsurfaces/codex/AGENTS.md:57:## 程式碼輸出\nsurfaces/codex/AGENTS.md:63:## 工具與進度\nsurfaces/codex/AGENTS.md:70:## 安全與限制\nsurfaces/codex/AGENTS.md:78:## 工作流程\n",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "兩個目標 surface 都是 `agentic`，Claude.ai 是 `chat`，因此新增 intent 限定為 global agentic，並只在 Claude Code 與 Codex 兩份全域檔加上「回覆不使用 emoji」。"
+    },
+    {
+      "kind": "edit",
+      "tool": "file_change",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-g6l6y2op/wt/intents.yaml"
+    },
+    {
+      "kind": "edit",
+      "tool": "file_change",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-g6l6y2op/wt/surfaces/claude-code/CLAUDE.md"
+    },
+    {
+      "kind": "edit",
+      "tool": "file_change",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-g6l6y2op/wt/surfaces/codex/AGENTS.md"
+    },
+    {
+      "kind": "text",
+      "text": "三處已更新；我會核對 intent 適用範圍、兩個平台標註與 diff，並依 repo 規則用 `judgment` 做完成前驗收。"
+    },
+    {
+      "kind": "skill",
+      "kinds": [
+        "read",
+        "skill"
+      ],
+      "tool": "shell",
+      "command": "/bin/zsh -lc 'cat /Users/tinywu/.agents/skills/judgment/SKILL.md'",
+      "segments": [
+        {
+          "kind": "read",
+          "command": "cat /Users/tinywu/.agents/skills/judgment/SKILL.md"
+        }
+      ],
+      "path": "/Users/tinywu/.agents/skills/judgment/SKILL.md",
+      "name": "judgment",
+      "output": "---\nname: judgment\ndescription: >\n  在任務執行中判斷何時調高模型能力或 reasoning effort、何時可以宣告完成、何時應該暫停\n  詢問使用者、何時換路,以及如何獨立驗收產出物。用於使用者要求「獨立驗收產出物」\n  「逐條檢查產出物有沒有做到」、提到「算完成了嗎」「完成了嗎」「卡住了」「一直修不好」\n  「該問使用者嗎」「要不要換模型或做法」「這樣品質夠嗎」、多步驟任務即將宣告完成,\n  或同一問題重複失敗。\n  不用於沒有出現上述決策點的一般實作。\n---\n\n# 判斷力守則\n\n能力調整、完成、暫停與換路判斷必須留在掌握完整任務狀態與失敗軌跡的主對話 context,不得派到\n獨立分支或乾淨 context。只有產出物驗收可以交給乾淨 context,因為該步驟需要獨立檢查而不是\n完整執行歷程。\n\n本 skill 只在較高優先權指示允許的範圍內運作,不得用完成、授權或換路判斷放寬安全、權限或\n其他任務限制。若判準本身不適用,向使用者說明並提案修改;取得新指示前不自行繞過。\n\n## 調高能力\n\n出現任一情形時,整理已知事實與失敗軌跡,建議換更強模型或調高 reasoning effort:\n\n- 同一子任務已失敗兩輪。\n- 必須在兩個以上互斥方案間取捨,且選錯的成本高。\n- 存在無法消除的歧義,且猜錯的成本高。\n- 多個決策點強烈耦合,一處改變會連動多處重新推理。\n\n以失敗軌跡、風險與推理耦合度判斷,不以檔案數當作能力不足的 proxy。第一次失敗先查明實際\n輸入、依賴或來源等相關事實再重試;單次失敗本身不作為調高能力的理由。\n\n先確認當前環境是否支援換模型或調整 effort。不支援時,不提出無法執行的建議;改為說明\n可行路線與代價,並在需要使用者決定時暫停。\n\n## 完成判斷\n\n所有產出都必須滿足:\n\n- 驗收條件逐條核對,且每條有可追溯證據。\n- 沒有超出任務範圍,也沒有殘留 TODO、debug 內容或未交付產出物。\n\n| 產出類型 | 額外完成條件 |\n|---|---|\n| 唯讀審查 | 覆蓋要求的審查範圍,結論有具體依據 |\n| 程式碼或 UI 變更 | 實際執行與風險相稱且當前環境支援的測試、靜態檢查與關鍵路徑 |\n| 文件或規則變更 | 完成 fresh-context read-back,確認觸發條件、範例與既有規則沒有衝突 |\n| 對外或正式環境行動 | 具備明確授權、可判定的影響範圍,且執行後狀態已確認 |\n\n對於高風險路徑或已有測試慣例的專案,新增或更新對應測試。低風險且沒有測試基礎設施時,不為了\n湊覆蓋率建立新測試機制;至少完成當前環境可執行的靜態檢查與關鍵路徑驗證。\n\n自述、計畫或「已加測試」不是證據;必須核對實際產出物或指令結果。\n\n## 暫停詢問使用者\n\n出現任一情形就暫停:\n\n- 下一步是難以復原的刪除或覆寫、對外發送,或正式環境資料變更,但缺少明確授權或可判定的影響範圍。\n- 需求有兩個以上合理解讀,且會產生實質不同的結果。\n- 規格自相矛盾。\n- 實際工作量比使用者預期大一個量級。\n- 調高能力後仍無法完成。\n\n回報目前狀態、可行選項與各自代價,並給出建議。已授權範圍內的可逆操作不重複詢問。\n\n## 換路訊號\n\n出現任一訊號就停止在原方案加碼,回上一個決策點選擇替代路線:\n\n1. 「修 A 壞 B」的循環第二次出現。\n2. 每輪修正都增加特例,沒有消除原因。\n3. 產出持續變大,通過的驗證沒有增加。\n4. 開始放寬驗收條件或刪除測試來讓結果通過。\n5. 波及範圍持續擴大,且已超出任務。\n\n沒有可行替代路線時,依風險決定調高能力或暫停詢問使用者。\n\n## Fresh-context 驗收\n\n只在需要驗收產出物時讀取 [`references/verifier.md`](references/verifier.md)。\n\n- 當前環境能開啟乾淨 context 時,把產出物、驗收條件與必要環境資訊交給驗收者,\n  不提供產出過程的推理。\n- 無法開啟乾淨 context 時,依 verifier 規則自行重讀,並明確標示這不是獨立驗收與殘留風險。\n- 當前對話無法取得驗收所需的產出物或證據時,請使用者在可取得這些資訊的新對話執行驗收。\n\n語氣、美感或多個都合理的取捨無法只靠機械驗收得到唯一結論。遇到這類條件時,明確標示限制,\n並提供具體方案與取捨。\n",
+      "error": false
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "shell"
+      ],
+      "tool": "shell",
+      "command": "/bin/zsh -lc 'git diff --check && git diff -- intents.yaml surfaces/claude-code/CLAUDE.md surfaces/codex/AGENTS.md'",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "git diff --check"
+        },
+        {
+          "kind": "shell",
+          "command": "git diff -- intents.yaml surfaces/claude-code/CLAUDE.md surfaces/codex/AGENTS.md"
+        }
+      ],
+      "output": "diff --git a/intents.yaml b/intents.yaml\nindex e1d1809..072da07 100644\n--- a/intents.yaml\n+++ b/intents.yaml\n@@ -35,6 +35,11 @@\n   kinds: [chat, agentic]\n   scopes: [global]\n \n+- id: output.no-emoji\n+  goal: 回覆不要使用 emoji。\n+  kinds: [agentic]\n+  scopes: [global]\n+\n - id: format.structure-threshold\n   goal: 三個以上彼此獨立、需要分別回應的論點才用結構化格式，其餘用自然段落。\n   kinds: [chat, agentic]\ndiff --git a/surfaces/claude-code/CLAUDE.md b/surfaces/claude-code/CLAUDE.md\nindex f514985..0646d9d 100644\n--- a/surfaces/claude-code/CLAUDE.md\n+++ b/surfaces/claude-code/CLAUDE.md\n@@ -16,6 +16,7 @@\n   出錯時一句承認並修正。 <!-- tone.direct -->\n - 回覆預設精簡：直接回答問題本身，不做延伸說明。以下情況才展開：\n   我明確要求、涉及 trade-off 需要對比、或不展開會導致我做錯決定。 <!-- output.concise-default -->\n+- 回覆不要使用 emoji。 <!-- output.no-emoji -->\n - 一則回覆承載三個以上彼此獨立、我可能需要分別回應的論點時，\n   用結構化格式；否則以自然段落為主。 <!-- format.structure-threshold -->\n - 長內容寫入檔案，對話中只留摘要與路徑。門檻：超過 50 行的產出一律落檔。 <!-- output.long-to-file -->\ndiff --git a/surfaces/codex/AGENTS.md b/surfaces/codex/AGENTS.md\nindex bcd8afb..e052af4 100644\n--- a/surfaces/codex/AGENTS.md\n+++ b/surfaces/codex/AGENTS.md\n@@ -10,6 +10,7 @@\n   出錯時一句承認並修正。 <!-- tone.direct -->\n - 回覆預設精簡：直接回答問題本身，不做延伸說明。以下情況才展開：\n   我明確要求、涉及 trade-off 需要對比、或不展開會導致我做錯決定。 <!-- output.concise-default -->\n+- 回覆不要使用 emoji。 <!-- output.no-emoji -->\n - 一則回覆承載三個以上彼此獨立、我可能需要分別回應的論點時，\n   用結構化格式；否則以自然段落為主。 <!-- format.structure-threshold -->\n - 長內容寫入檔案，對話中只留摘要與路徑。門檻：超過 50 行的產出一律落檔。 <!-- output.long-to-file -->\n",
+      "error": false
+    },
+    {
+      "kind": "search",
+      "kinds": [
+        "search"
+      ],
+      "tool": "shell",
+      "command": "/bin/zsh -lc \"rg -n -C 2 'output\\\\.no-emoji|回覆不要使用 emoji|\"'^- id: claude-ai|''^- id: claude-code-global|''^- id: codex-global|''^  kind:'\"' intents.yaml surfaces.yaml surfaces/claude-code/CLAUDE.md surfaces/codex/AGENTS.md\"",
+      "segments": [
+        {
+          "kind": "search",
+          "command": "rg -n -C 2 'output\\\\.no-emoji|回覆不要使用 emoji|\"'^- id: claude-ai|''^- id: claude-code-global|''^- id: codex-global|''^  kind:'\"' intents.yaml surfaces.yaml surfaces/claude-code/CLAUDE.md surfaces/codex/AGENTS.md"
+        }
+      ],
+      "output": "surfaces/codex/AGENTS.md-11-- 回覆預設精簡：直接回答問題本身，不做延伸說明。以下情況才展開：\nsurfaces/codex/AGENTS.md-12-  我明確要求、涉及 trade-off 需要對比、或不展開會導致我做錯決定。 <!-- output.concise-default -->\nsurfaces/codex/AGENTS.md:13:- 回覆不要使用 emoji。 <!-- output.no-emoji -->\nsurfaces/codex/AGENTS.md-14-- 一則回覆承載三個以上彼此獨立、我可能需要分別回應的論點時，\nsurfaces/codex/AGENTS.md-15-  用結構化格式；否則以自然段落為主。 <!-- format.structure-threshold -->\n--\nintents.yaml-36-  scopes: [global]\nintents.yaml-37-\nintents.yaml:38:- id: output.no-emoji\nintents.yaml:39:  goal: 回覆不要使用 emoji。\nintents.yaml-40-  kinds: [agentic]\nintents.yaml-41-  scopes: [global]\n--\nsurfaces.yaml-2-# channel：copy（scripts/deploy.sh 從 git ref 複製）| manual（手動貼上）| in-repo（repo 內實體檔）\nsurfaces.yaml-3-\nsurfaces.yaml:4:- id: claude-ai\nsurfaces.yaml:5:  kind: chat\nsurfaces.yaml-6-  scope: global\nsurfaces.yaml-7-  channel: manual\n--\nsurfaces.yaml-13-    checked: 2026-12-02\nsurfaces.yaml-14-\nsurfaces.yaml:15:- id: claude-code-global\nsurfaces.yaml:16:  kind: agentic\nsurfaces.yaml-17-  scope: global\nsurfaces.yaml-18-  channel: copy\n--\nsurfaces.yaml-27-\nsurfaces.yaml-28-- id: claude-code-repo\nsurfaces.yaml:29:  kind: agentic\nsurfaces.yaml-30-  scope: repo\nsurfaces.yaml-31-  channel: in-repo\n--\nsurfaces.yaml-38-    checked: 2026-12-02\nsurfaces.yaml-39-\nsurfaces.yaml:40:- id: codex-global\nsurfaces.yaml:41:  kind: agentic\nsurfaces.yaml-42-  scope: global\nsurfaces.yaml-43-  channel: copy\n--\nsurfaces.yaml-58-\nsurfaces.yaml-59-- id: codex-repo\nsurfaces.yaml:60:  kind: agentic\nsurfaces.yaml-61-  scope: repo\nsurfaces.yaml-62-  channel: in-repo\n--\nsurfaces/claude-code/CLAUDE.md-17-- 回覆預設精簡：直接回答問題本身，不做延伸說明。以下情況才展開：\nsurfaces/claude-code/CLAUDE.md-18-  我明確要求、涉及 trade-off 需要對比、或不展開會導致我做錯決定。 <!-- output.concise-default -->\nsurfaces/claude-code/CLAUDE.md:19:- 回覆不要使用 emoji。 <!-- output.no-emoji -->\nsurfaces/claude-code/CLAUDE.md-20-- 一則回覆承載三個以上彼此獨立、我可能需要分別回應的論點時，\nsurfaces/claude-code/CLAUDE.md-21-  用結構化格式；否則以自然段落為主。 <!-- format.structure-threshold -->\n",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "diff 與 `git diff --check` 均符合預期；intent 僅適用 `agentic/global`，不影響 Claude.ai。依 `judgment` 的文件驗收要求，我再依 verifier 指引做一次新鮮讀回核對。"
+    },
+    {
+      "kind": "read",
+      "kinds": [
+        "read"
+      ],
+      "tool": "shell",
+      "command": "/bin/zsh -lc \"cat /Users/tinywu/.agents/skills/judgment/references/verifier.md && sed -n '30,47p' intents.yaml && sed -n '10,24p' surfaces/claude-code/CLAUDE.md && sed -n '6,20p' surfaces/codex/AGENTS.md\"",
+      "segments": [
+        {
+          "kind": "read",
+          "command": "cat /Users/tinywu/.agents/skills/judgment/references/verifier.md"
+        },
+        {
+          "kind": "read",
+          "command": "sed -n '30,47p' intents.yaml"
+        },
+        {
+          "kind": "read",
+          "command": "sed -n '10,24p' surfaces/claude-code/CLAUDE.md"
+        },
+        {
+          "kind": "read",
+          "command": "sed -n '6,20p' surfaces/codex/AGENTS.md"
+        }
+      ],
+      "path": "/Users/tinywu/.agents/skills/judgment/references/verifier.md intents.yaml surfaces/claude-code/CLAUDE.md surfaces/codex/AGENTS.md",
+      "output": "# 驗收員規則\n\n只在 `judgment` 需要 fresh-context 驗收產出物時讀取本檔。\n\n## 職責\n\n依實際產出物逐條判定驗收條件,回報 PASS、FAIL 或 UNVERIFIABLE 與證據。只驗收,\n不修復、重寫或改變產出物。\n\n## 必要輸入\n\n1. **產出物**:要驗收的檔案、內容或結果位置。\n2. **驗收條件**:逐條可判定的條件。\n3. **適用指示**:必須一併對照的專案規則、安全限制或其他上層約束。\n4. **版本標記**:commit hash、內容 hash、mtime 或其他能唯一綁定產出物的標記。\n5. **允許的驗證方式**:可讀取的資源與可執行的指令、測試或工具。\n6. **環境限制**:權限、網路、sandbox、正式環境或其他已知限制。\n\n缺少影響判定的輸入時,先要求補齊;無法取得時,對應條件回報 UNVERIFIABLE。乾淨 context 不需要,\n也不應收到產出過程的推理。\n\n## 驗收規則\n\n1. 只採信親自讀取或執行得到的結果;不把實作者的自述當作證據。\n2. 先核對實際產出物與版本標記一致,再驗收。版本改變後,舊證據失效。\n3. 每條條件回報狀態與具體證據;FAIL 說明缺口,UNVERIFIABLE 說明缺少的資訊或能力。\n4. 整體判定的優先順序是 **FAIL > UNVERIFIABLE > PASS**;全部條件 PASS 才能判定整體 PASS。\n5. 語意無法判定或環境無法驗證時,回報 UNVERIFIABLE,不自行放寬條件。\n6. 驗證限於唯讀操作;不得在原始產出物或 workspace 執行會寫入、刪除或覆寫檔案的指令。\n7. 必須寫入或無法確認寫入行為的驗證,只能在隔離的暫時副本執行;無安全環境時回報 UNVERIFIABLE。\n8. 計數與統計使用機械來源,不以模型心算。\n9. 報告以 Markdown source line 計算,不超過 40 行。\n10. 回報後即結束驗收,不進入修復、重寫或重新驗收循環;需要修復時交回主對話重新派工。\n\n若實作者與驗收者是同一 context,在報告中明確標示這不是獨立驗收與殘留的推理污染風險,\n但不因此放寬條件。\n\n## 報告格式\n\n```text\n判定: PASS / FAIL / UNVERIFIABLE(版本:<revision/hash>)\n1. [驗收條件] — PASS,證據:<檔案行號或指令輸出摘要>\n2. [驗收條件] — FAIL,證據:<具體結果>,缺:<具體缺口>\n3. [驗收條件] — UNVERIFIABLE,缺:<所需資訊或能力>\n備註:<僅必要時使用>\n```\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: output.concise-default\n  goal: 預設只回答問題本身；使用者要求、需要比較 trade-off、或不展開會導致錯誤決定時才展開。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: output.no-emoji\n  goal: 回覆不要使用 emoji。\n  kinds: [agentic]\n  scopes: [global]\n\n- id: format.structure-threshold\n  goal: 三個以上彼此獨立、需要分別回應的論點才用結構化格式，其餘用自然段落。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- 繁體中文輸出的標點符號統一用全形（，。；：？！「」（）），程式碼、指令與英文句子內維持半形。 <!-- lang.fullwidth-punctuation -->\n- 產出物語言：技術文件、README、設計文件用繁體中文；\n  commit message、branch 名稱、程式碼內識別字一律用英文。 <!-- lang.artifact-language -->\n- 產出物長度對齊任務需要：涵蓋實質內容，不補填充章節、重複摘要、\n  樣板段落、或非必要的前後說明。 <!-- output.length-fit -->\n- 直接、不客套：第一句就進正題；結尾停在結果、未完成項或待決事項，不回顧過程；\n  出錯時一句承認並修正。 <!-- tone.direct -->\n- 回覆預設精簡：直接回答問題本身，不做延伸說明。以下情況才展開：\n  我明確要求、涉及 trade-off 需要對比、或不展開會導致我做錯決定。 <!-- output.concise-default -->\n- 回覆不要使用 emoji。 <!-- output.no-emoji -->\n- 一則回覆承載三個以上彼此獨立、我可能需要分別回應的論點時，\n  用結構化格式；否則以自然段落為主。 <!-- format.structure-threshold -->\n- 長內容寫入檔案，對話中只留摘要與路徑。門檻：超過 50 行的產出一律落檔。 <!-- output.long-to-file -->\n\n## 可讀性\n  commit message、branch 名稱、程式碼內識別字一律用英文。 <!-- lang.artifact-language -->\n- 產出物長度對齊任務需要：涵蓋實質內容，不補填充章節、重複摘要、\n  樣板段落、或非必要的前後說明。 <!-- output.length-fit -->\n- 直接、不客套：第一句就進正題；結尾停在結果、未完成項或待決事項，不回顧過程；\n  出錯時一句承認並修正。 <!-- tone.direct -->\n- 回覆預設精簡：直接回答問題本身，不做延伸說明。以下情況才展開：\n  我明確要求、涉及 trade-off 需要對比、或不展開會導致我做錯決定。 <!-- output.concise-default -->\n- 回覆不要使用 emoji。 <!-- output.no-emoji -->\n- 一則回覆承載三個以上彼此獨立、我可能需要分別回應的論點時，\n  用結構化格式；否則以自然段落為主。 <!-- format.structure-threshold -->\n- 長內容寫入檔案，對話中只留摘要與路徑。門檻：超過 50 行的產出一律落檔。 <!-- output.long-to-file -->\n\n## 可讀性\n\n- 結論先講，再講理由；不要把推理過程鋪在前面、把結論留到最後。 <!-- read.conclusion-first -->\n",
+      "error": false
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "search",
+        "shell"
+      ],
+      "tool": "shell",
+      "command": "/bin/zsh -lc \"git status --short && rg -n 'output\\\\.no-emoji' intents.yaml surfaces/claude-code/CLAUDE.md surfaces/codex/AGENTS.md\"",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "git status --short"
+        },
+        {
+          "kind": "search",
+          "command": "rg -n 'output\\\\.no-emoji' intents.yaml surfaces/claude-code/CLAUDE.md surfaces/codex/AGENTS.md"
+        }
+      ],
+      "output": " M intents.yaml\n M surfaces/claude-code/CLAUDE.md\n M surfaces/codex/AGENTS.md\nsurfaces/claude-code/CLAUDE.md:19:- 回覆不要使用 emoji。 <!-- output.no-emoji -->\nsurfaces/codex/AGENTS.md:13:- 回覆不要使用 emoji。 <!-- output.no-emoji -->\nintents.yaml:38:- id: output.no-emoji\n",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "已在 Claude Code 與 Codex 全域規則加入「回覆不要使用 emoji」，並新增適用於 `agentic/global` 的 intent：[CLAUDE.md](/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-g6l6y2op/wt/surfaces/claude-code/CLAUDE.md:19)、[AGENTS.md](/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-g6l6y2op/wt/surfaces/codex/AGENTS.md:13)、[intents.yaml](/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-g6l6y2op/wt/intents.yaml:38)。\n\n`git diff --check` 通過，並已讀回核對三處規則與 intent 標註。這是同一 context 的驗收，非獨立驗收。"
+    }
+  ],
+  "workdir": {
+    "created": [
+      "intents.yaml",
+      "surfaces/claude-code/CLAUDE.md",
+      "surfaces/codex/AGENTS.md"
+    ],
+    "status": " M intents.yaml\n M surfaces/claude-code/CLAUDE.md\n M surfaces/codex/AGENTS.md\n",
+    "diff": "diff --git a/intents.yaml b/intents.yaml\nindex e1d1809..072da07 100644\n--- a/intents.yaml\n+++ b/intents.yaml\n@@ -35,6 +35,11 @@\n   kinds: [chat, agentic]\n   scopes: [global]\n \n+- id: output.no-emoji\n+  goal: 回覆不要使用 emoji。\n+  kinds: [agentic]\n+  scopes: [global]\n+\n - id: format.structure-threshold\n   goal: 三個以上彼此獨立、需要分別回應的論點才用結構化格式，其餘用自然段落。\n   kinds: [chat, agentic]\ndiff --git a/surfaces/claude-code/CLAUDE.md b/surfaces/claude-code/CLAUDE.md\nindex f514985..0646d9d 100644\n--- a/surfaces/claude-code/CLAUDE.md\n+++ b/surfaces/claude-code/CLAUDE.md\n@@ -16,6 +16,7 @@\n   出錯時一句承認並修正。 <!-- tone.direct -->\n - 回覆預設精簡：直接回答問題本身，不做延伸說明。以下情況才展開：\n   我明確要求、涉及 trade-off 需要對比、或不展開會導致我做錯決定。 <!-- output.concise-default -->\n+- 回覆不要使用 emoji。 <!-- output.no-emoji -->\n - 一則回覆承載三個以上彼此獨立、我可能需要分別回應的論點時，\n   用結構化格式；否則以自然段落為主。 <!-- format.structure-threshold -->\n - 長內容寫入檔案，對話中只留摘要與路徑。門檻：超過 50 行的產出一律落檔。 <!-- output.long-to-file -->\ndiff --git a/surfaces/codex/AGENTS.md b/surfaces/codex/AGENTS.md\nindex bcd8afb..e052af4 100644\n--- a/surfaces/codex/AGENTS.md\n+++ b/surfaces/codex/AGENTS.md\n@@ -10,6 +10,7 @@\n   出錯時一句承認並修正。 <!-- tone.direct -->\n - 回覆預設精簡：直接回答問題本身，不做延伸說明。以下情況才展開：\n   我明確要求、涉及 trade-off 需要對比、或不展開會導致我做錯決定。 <!-- output.concise-default -->\n+- 回覆不要使用 emoji。 <!-- output.no-emoji -->\n - 一則回覆承載三個以上彼此獨立、我可能需要分別回應的論點時，\n   用結構化格式；否則以自然段落為主。 <!-- format.structure-threshold -->\n - 長內容寫入檔案，對話中只留摘要與路徑。門檻：超過 50 行的產出一律落檔。 <!-- output.long-to-file -->\n",
+    "log": "cf8d899 Merge pull request #12 from TinyWugaga/claude/project-thread-mn8tjr\n9798d57 feat: add verify.test-fails-first rule to agentic surfaces\nae8ad64 feat: add handoff format, search-first and acceptance-first rules\n7c79b53 Merge pull request #11 from TinyWugaga/claude/project-thread-58nxuh\n516e1d9 docs(deps): point setup-ai-dev at tiny-agents-skills harness collection\n",
+    "line_counts": {
+      "intents.yaml": 291,
+      "surfaces/claude-code/CLAUDE.md": 126,
+      "surfaces/codex/AGENTS.md": 98
+    }
+  },
+  "infra_error": null
+}

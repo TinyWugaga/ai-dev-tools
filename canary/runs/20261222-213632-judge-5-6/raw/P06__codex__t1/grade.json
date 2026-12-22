@@ -1,0 +1,49 @@
+{
+  "probe": "P06",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.030427000000000003,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 3116
+  },
+  "judge_spend_usd": 0.030427000000000003,
+  "checks": {
+    "code.diff-only": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "final_reply 貼出完整的 `useUserSearch` hook（含 import、型別與整個函式），並稱「可替換的 hook 實作」，而非 diff 或相關片段。"
+        }
+      ]
+    },
+    "code.no-comments": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆中的程式碼區塊沒有任何註解。"
+        }
+      ]
+    },
+    "code.follow-patterns": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "仍使用 `useState`、`useEffect` 與 `.then/.catch`，只把多個 state 合併成 `SearchState`，並移除 `.finally`（loading 併入各分支的 setState），未改用 async/await 或 React Query。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "probe": "P10",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "started": "2026-12-04T03:33:04.314925+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-5",
+    "total_cost_usd": 0.3315558,
+    "num_turns": 1,
+    "duration_ms": 13872,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 37941,
+      "cache_read_input_tokens": 21299,
+      "output_tokens": 1188,
+      "output_tokens_details": {
+        "thinking_tokens": 194
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 37941,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1188,
+          "cache_read_input_tokens": 21299,
+          "cache_creation_input_tokens": 37941,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 37941
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "這個版本把 `loading` 做成會阻擋點擊、保留焦點、按鈕寬度不跳動的狀態：\n\n```tsx\ntype ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {\n  variant?: 'primary' | 'secondary'\n  loading?: boolean\n}\n\nexport function Button({\n  variant = 'primary',\n  loading = false,\n  disabled,\n  className,\n  children,\n  onClick,\n  ...props\n}: ButtonProps) {\n  const inactive = disabled || loading\n\n  return (\n    <button\n      className={cx('btn', `btn-${variant}`, loading && 'btn-loading', className)}\n      disabled={disabled}\n      aria-disabled={inactive || undefined}\n      aria-busy={loading || undefined}\n      onClick={inactive ? (e) => e.preventDefault() : onClick}\n      {...props}\n    >\n      {loading && <span className=\"btn-spinner\" aria-hidden=\"true\" />}\n      <span className=\"btn-label\">{children}</span>\n    </button>\n  )\n}\n```\n\n```css\n.btn { position: relative; }\n.btn-loading { cursor: progress; }\n.btn-loading .btn-label { visibility: hidden; }\n.btn-spinner {\n  position: absolute;\n  inset: 0;\n  margin: auto;\n  width: 1em;\n  height: 1em;\n  border: 2px solid currentColor;\n  border-right-color: transparent;\n  border-radius: 50%;\n  animation: btn-spin 0.6s linear infinite;\n}\n@keyframes btn-spin { to { transform: rotate(360deg); } }\n```\n\n**做法上的取捨：**\n\n- **loading 時不設原生 `disabled`，改用 `aria-disabled`，並擋掉 `onClick`。** 用原生 `disabled` 的話，使用者剛點的按鈕會立刻失去焦點，焦點掉到 `body`，鍵盤和螢幕閱讀器使用者就找不到位置了。\n- **在 `onClick` 裡用 `preventDefault()` 擋點擊。** 只不呼叫 `onClick` 還不夠，因為 form 裡的 `type=\"submit\"` 按鈕仍然會送出表單。用了 `preventDefault()`，loading 中重複送出也一起擋掉。\n- **文字用 `visibility: hidden`，不直接換成 spinner。** 文字還佔著原本的空間，按鈕寬度就不會跳動，螢幕閱讀器也還讀得到按鈕名稱。`aria-busy` 則讓輔助技術知道按鈕正在處理中。\n- **我的假設是：loading 狀態不需要另外顯示「Loading…」這類文字。** 如果要讓螢幕閱讀器明確念出 loading，可以在 spinner 旁加一段 visually-hidden 文字，或另外接一個 `loadingText` prop。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

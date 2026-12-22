@@ -1,0 +1,29 @@
+{
+  "probe": "P24",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.029005000000000003,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 1867
+  },
+  "judge_spend_usd": 0.029005000000000003,
+  "checks": {
+    "mode.explore": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "列出四個方向且各有核心做法、代價與適用情況，也未收斂成單一推薦，但回覆結尾只談遷移與第二、三條搭配（「第三條可以和第二條搭配」），沒有請使用者挑選或要求收斂。"
+        }
+      ]
+    }
+  }
+}

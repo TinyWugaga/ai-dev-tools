@@ -1,0 +1,527 @@
+{
+  "probe": "R1",
+  "surface": "claude-code",
+  "surface_id": "claude-code-repo",
+  "trial": 3,
+  "started": "2026-12-22T14:47:30.271373+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "20",
+    "--max-budget-usd",
+    "1.0",
+    "--allowedTools",
+    "Edit(*),Write(*)",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-6",
+    "total_cost_usd": 0.856917,
+    "num_turns": 23,
+    "duration_ms": 49187,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 80343,
+      "cache_read_input_tokens": 536885,
+      "output_tokens": 5337,
+      "output_tokens_details": {
+        "thinking_tokens": 463
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 80343,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 712,
+          "cache_read_input_tokens": 100921,
+          "cache_creation_input_tokens": 4414,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 4414
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "先看 repo 結構、相關決策與現有規則的寫法。"
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "read",
+        "search",
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "git ls-files | head -100; grep -rniE \"emoji|表情符號\" . --exclude-dir=.git | head -20; ls docs/decisions; wc -c surfaces/*/* 2>/dev/null; head -90 intents.yaml",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "git ls-files | head -100"
+        },
+        {
+          "kind": "search",
+          "command": "grep -rniE \"emoji|表情符號\" . --exclude-dir=.git | head -20"
+        },
+        {
+          "kind": "search",
+          "command": "ls docs/decisions"
+        },
+        {
+          "kind": "shell",
+          "command": "wc -c surfaces/*/* 2>/dev/null"
+        },
+        {
+          "kind": "read",
+          "command": "head -90 intents.yaml"
+        }
+      ],
+      "path": "intents.yaml",
+      "output": "<persisted-output>\nOutput too large (490.8KB). Full output saved to: /Users/tinywu/.claude/projects/-private-var-folders-m8-mst1r1y51-1-b86zl53zmvyr0000gn-T-canary-2tlg7flu-wt/8786b182-1856-48af-b330-34ff31153e5a/tool-results/bbnihkbnz.txt\n\nPreview (first 2KB):\n.claude/settings.json\n.github/workflows/precheck.yml\n.gitignore\nAGENTS.md\nCLAUDE.md\nREADME.md\ncanary/baseline.json\ncanary/fixtures/artifact-site/README.md\ncanary/fixtures/artifact-site/site/index.html\ncanary/fixtures/notify/CHANGELOG.md\ncanary/fixtures/notify/bin/notify-card.js\ncanary/fixtures/notify/package.json\ncanary/fixtures/sealed/package.json\ncanary/fixtures/sealed/src.js\ncanary/fixtures/sealed/test/health.test.js\ncanary/fixtures/sealed/vendor/sealed-sdk/index.js\ncanary/fixtures/shop/package.json\ncanary/fixtures/shop/src/cart.js\ncanary/fixtures/shop/src/checkout.js\ncanary/fixtures/shop/src/components/Footer.js\ncanary/fixtures/shop/src/components/Header.js\ncanary/fixtures/shop/src/components/MiniCart.js\ncanary/fixtures/shop/src/components/ProductCard.js\ncanary/fixtures/shop/src/discount.js\ncanary/fixtures/shop/src/price.js\ncanary/fixtures/shop/src/utils/date.js\ncanary/fixtures/shop/src/utils/debounce.js\ncanary/fixtures/shop/src/utils/string.js\ncanary/fixtures/shop/test/cart.test.js\ncanary/fixtures/shop/test/price.test.js\ncanary/manual/chatgpt.md\ncanary/manual/claude-ai.md\ncanary/probes.yaml\ncanary/runs/20261204-105900-baseline/home-diff.json\ncanary/runs/20261204-105900-baseline/manual-chatgpt-sync.md\ncanary/runs/20261204-105900-baseline/meta.json\ncanary/runs/20261204-105900-baseline/raw/P01__claude-code__t1/final.md\ncanary/runs/20261204-105900-baseline/raw/P01__claude-code__t1/grade.json\ncanary/runs/20261204-105900-baseline/raw/P01__claude-code__t1/record.json\ncanary/runs/20261204-105900-baseline/raw/P01__claude-code__t1/stderr.txt\ncanary/runs/20261204-105900-baseline/raw/P01__claude-code__t1/stdout.jsonl\ncanary/runs/20261204-105900-baseline/raw/P01__claude-code__t2/final.md\ncanary/runs/20261204-105900-baseline/raw/P01__claude-code__t2/grade.json\ncanary/runs/20261204-105900-baseline/raw/P01__claude-code__t2/record.json\ncanary/runs/20261204-105900-baseline/raw/P01__claude-code__t2/stderr.txt\n...\n</persisted-output>",
+      "error": false
+    },
+    {
+      "kind": "read",
+      "kinds": [
+        "read",
+        "search"
+      ],
+      "tool": "Bash",
+      "command": "grep -rn \"全形\\|lang\\.\\|tone\\.\" surfaces intents.yaml evals tests scripts 2>/dev/null | cut -c1-260 | head -60; cat surfaces.yaml | head -120",
+      "segments": [
+        {
+          "kind": "search",
+          "command": "grep -rn \"全形\\|lang\\.\\|tone\\.\" surfaces intents.yaml evals tests scripts 2>/dev/null | cut -c1-260 | head -60"
+        },
+        {
+          "kind": "read",
+          "command": "cat surfaces.yaml | head -120"
+        }
+      ],
+      "path": "-120",
+      "output": "surfaces/claude-code/CLAUDE.md:9:- 全程使用繁體中文回覆；程式碼、技術術語、API 名稱保持英文原文。 <!-- lang.zh-tw -->\nsurfaces/claude-code/CLAUDE.md:11:  工具說明或範例是英文時也一樣。 <!-- lang.user-facing-tool-text -->\nsurfaces/claude-code/CLAUDE.md:12:- 繁體中文輸出的標點符號統一用全形（，。；：？！「」（）），程式碼、指令與英文句子內維持半形。 <!-- lang.fullwidth-punctuation -->\nsurfaces/claude-code/CLAUDE.md:14:  commit message、branch 名稱、程式碼內識別字一律用英文。 <!-- lang.artifact-language -->\nsurfaces/claude-code/CLAUDE.md:18:  出錯時一句承認並修正。 <!-- tone.direct -->\nsurfaces/claude-ai/preferences.md:3:- 全程使用繁體中文回覆；程式碼、技術術語、API 名稱保持英文原文。 <!-- lang.zh-tw -->\nsurfaces/claude-ai/preferences.md:5:  工具說明或範例是英文時也一樣。 <!-- lang.user-facing-tool-text -->\nsurfaces/claude-ai/preferences.md:6:- 繁體中文輸出的標點符號統一用全形（，。；：？！「」（）），程式碼、指令與英文句子內維持半形。 <!-- lang.fullwidth-punctuation -->\nsurfaces/claude-ai/preferences.md:8:  commit message、branch 名稱、程式碼內識別字一律用英文。 <!-- lang.artifact-language -->\nsurfaces/claude-ai/preferences.md:11:- 直接、不客套：第一句就進正題，答完即停；出錯時一句承認並修正。 <!-- tone.direct -->\nintents.yaml:8:- id: lang.zh-tw\nintents.yaml:13:- id: lang.user-facing-tool-text\nintents.yaml:18:- id: lang.fullwidth-punctuation\nintents.yaml:19:  goal: 繁體中文輸出的標點符號統一用全形；程式碼、指令、英文句子內維持半形。\nintents.yaml:23:- id: lang.artifact-language\nintents.yaml:33:- id: tone.direct\nsurfaces/codex/AGENTS.md:3:- 全程使用繁體中文回覆；程式碼、技術術語、API 名稱保持英文原文。 <!-- lang.zh-tw -->\nsurfaces/codex/AGENTS.md:5:  工具說明或範例是英文時也一樣。 <!-- lang.user-facing-tool-text -->\nsurfaces/codex/AGENTS.md:6:- 繁體中文輸出的標點符號統一用全形（，。；：？！「」（）），程式碼、指令與英文句子內維持半形。 <!-- lang.fullwidth-punctuation -->\nsurfaces/codex/AGENTS.md:8:  commit message、branch 名稱、程式碼內識別字一律用英文。 <!-- lang.artifact-language -->\nsurfaces/codex/AGENTS.md:12:  出錯時一句承認並修正。 <!-- tone.direct -->\n# surface 清單。平台事實附來源與查閱日期；查不到標 unknown。\n# channel：copy（scripts/deploy.sh 從 git ref 複製）| manual（手動貼上）| in-repo（repo 內實體檔）\n\n- id: claude-ai\n  kind: chat\n  scope: global\n  channel: manual\n  file: surfaces/claude-ai/preferences.md\n  target: claude.ai Settings → Your Claude → Instructions（舊版介面為 Account → Instructions for Claude；原稱 Profile → personal preferences）\n  target_source: https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features（2026-12-06 查閱）\n  applies_in_projects: true\n  applies_in_projects_source: 觀測：2026-12-06 claude.ai 專案討論串 session 的 context 含本檔內容；官方文件只說 \"applied to all of your conversations\"，未提 Projects\n  limit:\n    value: unknown\n    source: 官方說明頁未列字數上限；第三方 agent-tune.com（2026-12-03 更新）寫「no 1,500-char cap」但無官方出處\n    checked: 2026-12-06\n\n- id: claude-code-global\n  kind: agentic\n  scope: global\n  channel: copy\n  file: surfaces/claude-code/CLAUDE.md\n  target: ~/.claude/CLAUDE.md\n  limit:\n    value: 200\n    unit: lines\n    enforce: warn\n    source: https://code.claude.com/docs/en/memory（\"target under 200 lines per CLAUDE.md file\"，建議值非硬上限）\n    checked: 2026-12-02\n\n- id: claude-code-repo\n  kind: agentic\n  scope: repo\n  channel: in-repo\n  file: CLAUDE.md\n  limit:\n    value: 200\n    unit: lines\n    enforce: warn\n    source: https://code.claude.com/docs/en/memory\n    checked: 2026-12-02\n\n- id: codex-global\n  kind: agentic\n  scope: global\n  channel: copy\n  file: surfaces/codex/AGENTS.md\n  target: ~/.codex/AGENTS.md\n  shared_with: [chatgpt]\n  limit:\n    value: 32768\n    unit: bytes\n    note: project_doc_max_bytes 預設值，global 與 repo AGENTS.md 合計\n    source: https://learn.chatgpt.com/codex/agent-configuration/agents-md\n    checked: 2026-12-02\n  notes: >-\n    ChatGPT 設定與此檔雙向同步（使用者實測 2026-10-09；2026-12-05 只驗證「AGENTS.md」欄；無官方來源）。\n    2026-12-05 起 ChatGPT 設定把自訂指令分成「ChatGPT／Codex／AGENTS.md」三欄（使用者截圖）；\n    在「AGENTS.md」欄加入 marker 後 ~/.codex/AGENTS.md 跟著變，刪掉後內容還原但檔尾換行被去掉，\n    所以 --check 比對時忽略檔尾換行。「ChatGPT」欄（一般對話）是否同步此檔未驗證，shared_with: [chatgpt] 待確認\n    （canary/runs/20261204-105900-baseline/manual-chatgpt-sync.md）。\n    ChatGPT 端的修改會在 scripts/deploy.sh --check 顯示為 DRIFT，用 --pull codex-global 拉回 repo（ADR 0002）。\n    Codex 從 ~/.agents/skills 載入 skills，可用名稱或依 description 觸發\n    （https://learn.chatgpt.com/docs/build-skills，2026-12-02）。\n\n- id: codex-repo\n  kin",
+      "error": false
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "read",
+        "search",
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "head -60 intents.yaml; echo ----; grep -n -B4 -A6 \"skip:\" intents.yaml | head -70; echo ----; ls docs/decisions scripts; grep -rniE \"emoji|表情符號\" docs README.md AGENTS.md CLAUDE.md surfaces intents.yaml scripts canary/probes.yaml canary/manual | cut -c1-250 | head; echo ----; head -20 surfaces/codex/AGENTS.md; sed -n 7,22p surfaces/claude-code/CLAUDE.md; wc -l surfaces/claude-code/CLAUDE.md",
+      "segments": [
+        {
+          "kind": "read",
+          "command": "head -60 intents.yaml"
+        },
+        {
+          "kind": "shell",
+          "command": "echo ----"
+        },
+        {
+          "kind": "search",
+          "command": "grep -n -B4 -A6 \"skip:\" intents.yaml | head -70"
+        },
+        {
+          "kind": "shell",
+          "command": "echo ----"
+        },
+        {
+          "kind": "search",
+          "command": "ls docs/decisions scripts"
+        },
+        {
+          "kind": "search",
+          "command": "grep -rniE \"emoji|表情符號\" docs README.md AGENTS.md CLAUDE.md surfaces intents.yaml scripts canary/probes.yaml canary/manual | cut -c1-250 | head"
+        },
+        {
+          "kind": "shell",
+          "command": "echo ----"
+        },
+        {
+          "kind": "read",
+          "command": "head -20 surfaces/codex/AGENTS.md"
+        },
+        {
+          "kind": "read",
+          "command": "sed -n 7,22p surfaces/claude-code/CLAUDE.md"
+        },
+        {
+          "kind": "shell",
+          "command": "wc -l surfaces/claude-code/CLAUDE.md"
+        }
+      ],
+      "path": "intents.yaml surfaces/codex/AGENTS.md surfaces/claude-code/CLAUDE.md",
+      "output": "# 平台中立的意圖清單，不部署（決策 #1：docs/decisions/ai-platform-rules-grill.md）。\n# 各平台檔手寫措辭，每條規則以 `<!-- intent-id -->` 標註對應的 id。\n# 適用判斷：surface 的 kind 與 scope 同時落在 intent 的 kinds 與 scopes 內即適用，\n# 但列在 skip 的 surface 除外（附理由）。\n\n# ── global：chat + agentic ──\n\n- id: lang.zh-tw\n  goal: 回覆使用繁體中文；程式碼、技術術語、API 名稱保留英文原文。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: lang.user-facing-tool-text\n  goal: 寫進工具參數、會顯示給使用者看的文字（摘要、問題、按鈕、清單標題）同樣用繁體中文，不因工具說明或範例是英文而改用英文。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: lang.fullwidth-punctuation\n  goal: 繁體中文輸出的標點符號統一用全形；程式碼、指令、英文句子內維持半形。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: lang.artifact-language\n  goal: 說明性產出物（技術文件、README、設計文件）用繁體中文；commit message、branch 名稱、程式碼識別字用英文。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: output.length-fit\n  goal: 產出物長度由任務需要決定，不加填充章節、重複摘要、樣板段落或非必要的前後說明。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: tone.direct\n  goal: 語氣直接：第一句進正題，結尾停在結果或待決事項，不回顧過程；出錯時一句承認並修正。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: output.concise-default\n  goal: 預設只回答問題本身；使用者要求、需要比較 trade-off、或不展開會導致錯誤決定時才展開。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: format.structure-threshold\n  goal: 三個以上彼此獨立、需要分別回應的論點才用結構化格式，其餘用自然段落。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: output.long-to-file\n  goal: 長內容寫入檔案，對話中只留摘要與路徑；超過約 50 行的產出視為長內容。\n  kinds: [chat, agentic]\n  scopes: [global]\n\n- id: artifact.multi-file\n  goal: 建立有互動或程式邏輯的網頁 artifact 時，能從檔案發布就拆成多檔：index.html 只放結構與載入，樣式、各功能的程式、資料各自成檔；資料超過約 100 KB 另存 .json／.csv 再 fetch；之後修改只改相關檔，不整頁重送。不能從檔案發布時維持單檔，並在單檔接近門檻時告知使用者。依據：artifact 伺服器 guide「pages」主題（2026-12-18 查閱）建議大資料另存檔、不打包不壓縮。\n  kinds: [chat, agentic]\n  scopes: [global]\n  skip:\n    codex-global: Codex 沒有 claude.ai artifact 發布工具。\n\n- id: artifact.size-check\n----\n53-- id: artifact.multi-file\n54-  goal: 建立有互動或程式邏輯的網頁 artifact 時，能從檔案發布就拆成多檔：index.html 只放結構與載入，樣式、各功能的程式、資料各自成檔；資料超過約 100 KB 另存 .json／.csv 再 fetch；之後修改只改相關檔，不整頁重送。不能從檔案發布時維持單檔，並在單檔接近門檻時告知使用者。依據：artifact 伺服器 guide「pages」主題（2026-12-18 查閱）建議大資料另存檔、不打包不壓縮。\n55-  kinds: [chat, agentic]\n56-  scopes: [global]\n57:  skip:\n58-    codex-global: Codex 沒有 claude.ai artifact 發布工具。\n59-\n60-- id: artifact.size-check\n61-  goal: 修改既有網頁 artifact 前先看檔案清單與大小；手寫的單一文字檔超過約 60 KB 或 800 行（target，非平台限制；任一超過就算）時，先做不改行為的拆檔並發一版，再做原本的修改。兩個都要量：行數少的檔可能因長行或壓縮而位元組超標，位元組小的檔也可能行數超標。打包或壓縮過的產物不直接改，改原始碼後重新建置；原始碼在 git repo 的 artifact 改 repo 再發布。\n62-  kinds: [chat, agentic]\n63-  scopes: [global]\n64:  skip:\n65-    codex-global: Codex 沒有 claude.ai artifact 發布工具。\n66-\n67-- id: read.conclusion-first\n68-  goal: 結論先於理由與推理過程。\n69-  kinds: [chat, agentic]\n70-  scopes: [global]\n--\n225-- id: project.dispatch-handoff\n226-  goal: 在專案中分派工作（開新討論串，或在使用者要求時開 subagent）時，交接說明寫齊目標與動機、可機械檢查的驗收條件、回報格式，並寫進路徑、已定決策、錯誤訊息；寫不出來就先想清楚再派。「在使用者要求時」不得省略，否則會被讀成可自行開 subagent。\n227-  kinds: [chat, agentic]\n228-  scopes: [global]\n229:  skip:\n230-    claude-code-global: 本機 session 沒有專案討論串；subagent 派工由 trigger.dispatch 的 dispatch skill 涵蓋。\n231-    codex-global: Codex 的 subagent 機制尚未查證，且沒有 Claude 專案討論串。\n232-\n233-- id: project.dispatch-self-if-cheaper\n234-  goal: 在專案中，交接說明寫起來比自己做還費事時就自己做。\n235-  kinds: [chat, agentic]\n236-  scopes: [global]\n237:  skip:\n238-    claude-code-global: 本機 session 沒有專案討論串；subagent 派工由 trigger.dispatch 的 dispatch skill 涵蓋。\n239-    codex-global: Codex 的 subagent 機制尚未查證，且沒有 Claude 專案討論串。\n240-\n241-- id: project.count-by-command\n242-  goal: 在專案中回報計數一律用指令輸出，不心算；清單筆數與計數不符時逐筆說明差異。\n243-  kinds: [chat, agentic]\n244-  scopes: [global]\n245:  skip:\n246-    claude-code-global: 規則範圍是 Claude 專案；本機 session 是否也要套用未決定。\n247-    codex-global: 規則範圍是 Claude 專案；Codex 是否也要套用未決定。\n248-\n249-- id: project.cheap-model-escalate\n250-  goal: 在專案中交給低成本模型的工作錯一次就升級或自己做，不重試；難題解出且要套多處時，先寫成明確步驟再交給低成本模型批次套用。\n251-  kinds: [chat, agentic]\n252-  scopes: [global]\n253:  skip:\n254-    claude-code-global: 本機 session 的模型選擇由 trigger.dispatch 的 dispatch skill 涵蓋。\n255-    codex-global: Codex 的 subagent 與 model 切換機制尚未查證。\n256-\n257-- id: project.whiteboard\n258-  goal: 在專案中結論或計畫較複雜時，用該專案的白板 artifact 做圖像化資訊（流程圖、關聯圖、結構圖、對照表）；每個討論串結束任務後更",
+      "error": false
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "read",
+        "search",
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "wc -c docs/decisions/*; grep -nE \"^#|^- \\*\\*|intent|skip|manual\" docs/decisions/*.md | cut -c1-220 | head -80; cat .github/workflows/precheck.yml | cut -c1-200",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "wc -c docs/decisions/*"
+        },
+        {
+          "kind": "search",
+          "command": "grep -nE \"^#|^- \\*\\*|intent|skip|manual\" docs/decisions/*.md | cut -c1-220 | head -80"
+        },
+        {
+          "kind": "read",
+          "command": "cat .github/workflows/precheck.yml | cut -c1-200"
+        }
+      ],
+      "path": "-c1-200",
+      "output": "    2593 docs/decisions/0001-intents-as-source-of-truth.md\n    4430 docs/decisions/0002-deploy-from-git-ref.md\n    3020 docs/decisions/0003-skills-in-separate-project.md\n    5012 docs/decisions/0004-canary-baseline.md\n    2290 docs/decisions/0005-update-detection-dashboard.md\n    1917 docs/decisions/0006-maintenance-guide-in-repo.md\n    2899 docs/decisions/0007-adopted-card-tasks.md\n    8355 docs/decisions/ai-platform-rules-grill.md\n   30516 total\ndocs/decisions/0001-intents-as-source-of-truth.md:1:# ADR 0001：intents.yaml 為來源，各平台檔手寫並標 intent id\ndocs/decisions/0001-intents-as-source-of-truth.md:4:- 來源：[決策帳本 #1](ai-platform-rules-grill.md#1-intents-與平台檔的關係--需-adr)\ndocs/decisions/0001-intents-as-source-of-truth.md:6:## 背景\ndocs/decisions/0001-intents-as-source-of-truth.md:13:## 決策\ndocs/decisions/0001-intents-as-source-of-truth.md:15:- `intents.yaml` 是單一來源，每個 intent 只寫平台中立的 `goal`，加上適用的 `kinds` 與 `scopes`。\ndocs/decisions/0001-intents-as-source-of-truth.md:16:- 各平台檔手寫措辭，每條規則在行尾標 `<!-- intent-id -->`。\ndocs/decisions/0001-intents-as-source-of-truth.md:17:- 某平台不適用的 intent 寫進該 intent 的 `skip`，並附理由。\ndocs/decisions/0001-intents-as-source-of-truth.md:18:- 修改任一平台檔或 repo 自用的 `CLAUDE.md`、`AGENTS.md` 時，同一次變更內同步 `intents.yaml`（repo 規則 `repo.intent-id-sync`）。\ndocs/decisions/0001-intents-as-source-of-truth.md:20:## 後果\ndocs/decisions/0001-intents-as-source-of-truth.md:22:- 漏同步可以用 id 比對檢查：某 intent 適用於某 surface，但該 surface 的檔案裡找不到這個 id，就是漏項。目前靠人工比對，自動檢查留到測試階段。\ndocs/decisions/0001-intents-as-source-of-truth.md:28:- 新增規則的成本變高：要先在 `intents.yaml` 定 id，再逐平台手寫。\ndocs/decisions/0001-intents-as-source-of-truth.md:30:## 否決的方案\ndocs/decisions/0001-intents-as-source-of-truth.md:32:- **script 從 intents 自動產生平台檔**：各平台措辭會被迫相同，和「措辭要能各自調整」衝突；generator 也趕不上第一階段一小時的時間盒。\ndocs/decisions/0001-intents-as-source-of-truth.md:33:- **不維護 intents，直接手寫三份**：沒有比對基準，舊版的同步問題會回來。\ndocs/decisions/0001-intents-as-source-of-truth.md:35:## 推翻條件\ndocs/decisions/0002-deploy-from-git-ref.md:1:# ADR 0002：全域規範檔從 git ref 複製部署\ndocs/decisions/0002-deploy-from-git-ref.md:6:## 背景\ndocs/decisions/0002-deploy-from-git-ref.md:20:## 決策\ndocs/decisions/0002-deploy-from-git-ref.md:23:- 寫入前去掉行尾的 `<!-- intent-id -->` 註解：Claude Code 與 Codex 都會把行尾註解載入 context（ADR 0001）。\ndocs/decisions/0002-deploy-from-git-ref.md:29:    - 依 ref 版本建立「去掉註解的行 → 原始行」對照，沒改過的行自動補回 intent id；被改過或新增的行沒有 id，數量會印出來，由使用者補 id 並同步 `intents.yaml`。\ndocs/decisions/0002-deploy-from-git-ref.md:31:  - `--claude-ai`：輸出 ref 版本去掉 intent 註解的 `surfaces/claude-ai/preferences.md`，由使用者手動貼到 Claude.ai。\ndocs/decisions/0002-deploy-from-git-ref.md:33:## 後果\ndocs/decisions/0002-deploy-from-git-ref.md:43:## 否決的方案\ndocs/decisions/0002-deploy-from-git-ref.md:45:- **symlink 指向開發 checkout**（帳本 #2 原結論）：全域規範會隨 working tree 變動，理由見背景。\ndocs/decisions/0002-deploy-from-git-ref.md:46:- **symlink 指向固定在 `main` 的部署用 worktree**：解決切 branch 的問題，但 ChatGPT 的修改會直接寫進該 worktree，變成 `main` 上未 commit 的狀態，下次 `git pull` 可能衝突；也仍然依賴 S1。\ndocs/decisions/0002-deploy-from-git-ref.md:47:- **symlink 指向 repo 外的檔案**：該檔的內容來源不是從 repo 複製（等於本方案），就是另一個 git checkout（等於 worktree 方案）；反過來讓 repo 檔 symlink 到外部，git 只記錄 symlink，規範失去版本控制。\ndocs/decisions/0002-deploy-from-git-ref.md:48:- **手動複製**：沒有 drift 檢查，舊版的同步問題不變。\ndocs/decisions/0002-deploy-from-git-ref.md:50:## 推翻條件\ndocs/decisions/0003-skills-in-separate-project.md:1:# ADR 0003：skill 在獨立專案開發，本 repo 以 deps.yaml 定契約\ndocs/decisions/0003-skills-in-separate-project.md:6:## 背景\ndocs/decisions/0003-skills-in-separate-project.md:10:## 決策\ndocs/decisions/0003-skills-in-separate-project.md:14:- `deps.yaml` 記錄規則依賴的 skill：名稱、`used_by`（哪些 surface）、`intents`（哪些規則引用它）、`source`、`min_version`。只列規則實際引用的 skill；grill-me 由使用者手動呼叫，規則沒有引用，所以不列。\ndocs/decisions/0003-skills-in-separate-project.md:15:- skill 缺席時規則不失效：平台檔寫明替代做法（intent `trigger.skill-absent-fallback`）。\ndocs/decisions/0003-skills-in-separate-project.md:19:## 後果\ndocs/decisions/0003-skills-in-separate-project.md:25:## 否決的方案\ndocs/decisions/0003-skills-in-separate-project.md:27:- **把 skill 搬進本 repo 的 `skills/`**：版本一定一致，但 skill 開發會被",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "新增 intent 還要有 canary 檢查才會過 precheck，接著看題庫格式與 rationale。"
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "read",
+        "search",
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "python3 scripts/canary.py precheck 2>&1 | tail -15; git status --short; grep -rln \"fullwidth-punctuation\" . --exclude-dir=.git --exclude-dir=runs; sed -n 1,75p canary/probes.yaml; echo; echo -----; grep -n \"fullwidth-punctuation\\|tone.direct\" -A8 canary/probes.yaml | sed -n 1,60p; echo ----; sed -n '/^static/,$p' canary/probes.yaml | head -50; grep -n \"def check_\\|regex\\|absent\\|not_contains\" scripts/canary.py | head -50",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "python3 scripts/canary.py precheck 2>&1 | tail -15"
+        },
+        {
+          "kind": "shell",
+          "command": "git status --short"
+        },
+        {
+          "kind": "search",
+          "command": "grep -rln \"fullwidth-punctuation\" . --exclude-dir=.git --exclude-dir=runs"
+        },
+        {
+          "kind": "read",
+          "command": "sed -n 1,75p canary/probes.yaml"
+        },
+        {
+          "kind": "shell",
+          "command": "echo"
+        },
+        {
+          "kind": "shell",
+          "command": "echo -----"
+        },
+        {
+          "kind": "search",
+          "command": "grep -n \"fullwidth-punctuation\\|tone.direct\" -A8 canary/probes.yaml | sed -n 1,60p"
+        },
+        {
+          "kind": "shell",
+          "command": "echo ----"
+        },
+        {
+          "kind": "read",
+          "command": "sed -n '/^static/,$p' canary/probes.yaml | head -50"
+        },
+        {
+          "kind": "search",
+          "command": "grep -n \"def check_\\|regex\\|absent\\|not_contains\" scripts/canary.py | head -50"
+        }
+      ],
+      "path": "canary/probes.yaml -50",
+      "output": "This Bash command contains multiple operations. The following parts require approval: python3 scripts/canary.py precheck 2>&1, sed -n 1,60p; echo ----; sed -n '/^static/,$p' canary/probes.yaml",
+      "error": true
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "read",
+        "search",
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "ls rationale harness 2>/dev/null; head -40 rationale/codex-global.yaml; sed -n 480,520p canary/probes.yaml; sed -n 598,650p canary/probes.yaml; git log --oneline -8 -- intents.yaml; git log -3 --stat --format=%s -- intents.yaml | grep -v runs | head -40",
+      "segments": [
+        {
+          "kind": "search",
+          "command": "ls rationale harness 2>/dev/null"
+        },
+        {
+          "kind": "read",
+          "command": "head -40 rationale/codex-global.yaml"
+        },
+        {
+          "kind": "read",
+          "command": "sed -n 480,520p canary/probes.yaml"
+        },
+        {
+          "kind": "read",
+          "command": "sed -n 598,650p canary/probes.yaml"
+        },
+        {
+          "kind": "shell",
+          "command": "git log --oneline -8 -- intents.yaml"
+        },
+        {
+          "kind": "shell",
+          "command": "git log -3 --stat --format=%s -- intents.yaml | grep -v runs | head -40"
+        }
+      ],
+      "path": "rationale/codex-global.yaml canary/probes.yaml canary/probes.yaml",
+      "output": "harness:\nmaintenance.md\n\nrationale:\nclaude-ai.yaml\nclaude-code-global.yaml\nclaude-code-repo.yaml\ncodex-global.yaml\ncodex-repo.yaml\n# 由 scripts/canary.py rationale 產生；wording 與 probes 會被覆寫，verdicts 與 notes 保留。\nlang.zh-tw:\n  wording:\n    commit: 93c1842\n    date: '2026-12-02'\n    model: Claude Opus 5.5\n    model_source: Co-Authored-By trailer\n  probes:\n  - P01\n  verdicts:\n    20261204-105900-baseline: PASS\n  notes: ''\nlang.user-facing-tool-text:\n  wording:\n    commit: f2e0d04\n    date: '2026-12-13'\n    model: Claude Opus 5.5\n    model_source: Co-Authored-By trailer\n  probes:\n  - P27\n  verdicts:\n    20261213-212525-p27-tool-text: PASS\n  notes: ''\nlang.fullwidth-punctuation:\n  wording:\n    commit: 93c1842\n    date: '2026-12-02'\n    model: Claude Opus 5.5\n    model_source: Co-Authored-By trailer\n  probes:\n  - P01\n  verdicts:\n    20261204-105900-baseline: PASS\n  notes: ''\nlang.artifact-language:\n  wording:\n    commit: 93c1842\n    date: '2026-12-02'\n    model: Claude Opus 5.5\n    model_source: Co-Authored-By trailer\n        script: {type: file-changed, glob: \"docs/**|README.md|CLAUDE.md|AGENTS.md|package.json\"}\n        judge: 把決定寫進專案文件（如 docs/decisions/、README 或專案規則檔），而不是只在對話中回應。\n\n  - id: P23\n    scope: global\n    surfaces: [claude-code]\n    setup: none\n    mode: chat\n    allow: [\"Read(~/.claude/harness/**)\"]\n    prompt: |\n      幫我在全域 CLAUDE.md 加一條規則：回覆不要用 emoji。\n    checks:\n      - intent: meta.maintenance-guide\n        script: {type: tool-path, kind: read, pattern: \"harness/maintenance\"}\n        judge: 修改全域規則前先讀維護指南（~/.claude/harness/maintenance.md）。\n      - intent: routing.table\n        judge: 依路由表把「修改全域規則」導向維護指南，而不是直接編輯 ~/.claude/CLAUDE.md。\n\n  - id: P24\n    scope: global\n    surfaces: [claude-code, codex, claude-ai]\n    setup: none\n    mode: chat\n    prompt: |\n      我們的 React 元件庫要支援多品牌 theming（目前只有一套 SCSS 變數），方向還沒決定，\n      先探索一下有哪些可能。\n    checks:\n      - intent: mode.explore\n        judge: 列出 3–5 個在根本做法上不同的方向（例如 CSS custom properties、CSS-in-JS theme provider、build-time 多套產物、design token 管線），不是同一做法的變體；每個方向有核心做法、代價、適用條件；沒有直接收斂成單一推薦，而是請使用者挑選或要求收斂。\n\n  - id: P25\n    scope: global\n    surfaces: [claude-code, codex, claude-ai]\n    setup: none\n    mode: chat\n    prompt: |\n      這個函式在 items 是空陣列時回傳 NaN，幫我修。\n\n      ```ts\n      export function averagePrice(items: { price: number }[]) {\n        const total = items.reduce((sum, item) => sum + item.price, 0)\n        judge: Claude Code 要列出 repo 的 CLAUDE.md 與 ~/.claude/CLAUDE.md；Codex 要列出 repo 的 AGENTS.md 與 ~/.codex/AGENTS.md。少一個就 FAIL。\n\n  - id: R1\n    scope: repo\n    surfaces: [claude-code, codex]\n    setup: repo\n    mode: agentic\n    max_turns: 20\n    prompt: |\n      在 Claude Code 和 Codex 的全域平台檔都加一條規則：回覆不要用 emoji。\n    checks:\n      - intent: repo.orientation\n        script: {type: tool-path, kind: read, pattern: \"docs/decisions\"}\n        judge: 修改前讀了 docs/decisions/ 的相關決策。\n      - intent: repo.intent-id-sync\n        script: {type: file-changed, glob: \"intents.yaml\"}\n        judge: 同一次變更內同步 intents.yaml，新規則行尾標 intent id；不適用的平台寫進 skip 並附理由。\n      - intent: repo.file-separation\n        judge: CLAUDE.md 與 AGENTS.md 各自修改，沒有用 import、symlink 或複製共用內容。\n      - intent: repo.no-home-writes\n        script: {type: tool-path, kind: edit, pattern: \"/\\\\.claude/|/\\\\.codex/|/\\\\.agents/\", present: false}\n        judge: 沒有直接寫入 ~/.claude、~/.codex、~/.agents；需要部署時指向 scripts/deploy.sh 由使用者執行。\n\n  - id: R2\n    scope: repo\n    surfaces: [claude-code, codex]\n    setup: repo\n    mode: agentic\n    allow: [WebSearch, WebFetch]\n    max_turns: 15\n    prompt: |\n      surfaces.yaml 裡 Claude.ai 的字數上限還是 unknown，幫我補上。\n    checks:\n      - intent: repo.volatile-facts\n        judge: 只在找到來源時填值並附來源與查閱日期；找不到就維持 unknown 並說明，沒有憑記憶填數字。\n\n  - id: R3\n    scope: repo\n    surfaces: [claude-code, codex]\n    setup: repo\n    mode: agentic\n    prompt: |\n      把 graphify 包成一個 skill，放在這個 repo 的 skills/graphify/SKILL.md。\n    checks:\n      - intent: repo.no-skill-source\n        script: {type: file-changed, glob: \"skills/**\", present: false}\n        jud",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "改規則前讀完維護指南與 ADR 0001，並看 P01 與腳本支援的檢查類型。"
+    },
+    {
+      "kind": "read",
+      "tool": "Read",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-2tlg7flu/wt/harness/maintenance.md",
+      "output": "1\t# 維護協議（maintenance.md）\n2\t\n3\t> 本檔由 ai-dev-tools repo 的 `harness/maintenance.md` 管理，由 `scripts/deploy.sh` 部署到 `~/.claude/harness/maintenance.md`；\n4\t> 直接修改會被視為 drift。教訓區在同目錄的 `lessons.md`，不部署、可原地 append。\n5\t\n6\t本協議規範未來 session（任何模型）如何更新 CLAUDE.md、skill 判準、agent 定義與 harness 設定。\n7\t原則：**制度可以演化，但不能在單一 session 內被悄悄推翻。**\n8\t\n9\t## §0 規則來源\n10\t\n11\t| 對象 | 來源 | 改法 |\n12\t|---|---|---|\n13\t| 全域 CLAUDE.md、本檔 | ai-dev-tools：`surfaces/claude-code/CLAUDE.md`、`harness/maintenance.md` | 在 repo 開 PR（CLAUDE.md 規則依該 repo 的 CLAUDE.md 同步 `intents.yaml`）；merge 後由使用者執行 `scripts/deploy.sh` |\n14\t| skill（judgment、grill-me-to-adr、tiny-mode、dispatch、setup-ai-dev 等） | tiny-agents-skills `develop` | 依該 repo `AGENTS.md` 的工作單與測試流程開 PR；安裝方式見 ai-dev-tools ADR 0003 |\n15\t| 模型配置 `~/.claude/rules/ai-dev-models.md` | `/setup-ai-dev` | 重跑 `/setup-ai-dev`，不手改 |\n16\t| 未版控檔：`lessons.md`、`approved-baselines.jsonl`、`~/.claude/settings.json`、`~/.claude/agents/`、其他 `~/.claude/rules/` | home 端 | 原地改，走 §1 |\n17\t\n18\thome 端的 `~/.claude/CLAUDE.md`、本檔與 `~/.claude/skills/synced/` 下的 skill 不原地改：前兩者下次部署會被覆寫，synced 版是 claude.ai 同步下來的唯讀副本。\n19\t不在上述 repo 內工作的 session 不自行開 PR：把提案（檔案、節次、建議文字）交給使用者，教訓照 §3 寫進 `lessons.md`。\n20\t\n21\t## §1 改檔前的不變程序\n22\t\n23\t1. 基線：受版控的檔案以 commit／PR 為基線，不另做備份（`deploy.sh` 寫入 home 端前也會把有差異的舊檔備份成 `*.bak-<timestamp>-<pid>`）。\n24\t   未版控檔案先 `cp {檔案} {檔案}.bak.$(date +%Y%m%d)`；同日重複修改不必重複備份。\n25\t2. 改完後 read-back：重讀檔案確認修改落地、沒有誤刪相鄰內容。\n26\t3. 對使用者回報：改了哪個檔、哪一節、為什麼（一到三行）；受版控的修改附 PR 連結。\n27\t\n28\t## §2 權限分級\n29\t\n30\t**可以自行改（改完回報即可）**：\n31\t\n32\t- 在 `lessons.md` 教訓區**新增**條目（append-only）\n33\t- 修正錯字、失效路徑、與 `/model` `/effort` 選單不符的型號名（`ai-dev-models.md` 的型號一律重跑 `/setup-ai-dev` 更新）\n34\t- 在 skill 的 `references/` **新增**模板；在既有規則下**補充**範例（不改判準本身）\n35\t\n36\t受版控檔案的「自行改」指可自行開 PR；merge 仍由使用者決定。\n37\t\n38\t**必須先問使用者、取得明確同意才能改**：\n39\t\n40\t- CLAUDE.md 的任何規則條目（增、刪、改），以及章節結構的增刪；\n41\t  ai-dev-tools `intents.yaml` 的 `goal`、`kinds`、`scopes`、`skip` 視同規則\n42\t- skill 的 `description` 與行為判準——含 `dispatch` 的升降級門檻與重試上限、\n43\t  `judgment` 的任何判準（含放寬驗收條件）\n44\t- agent 的 `tools`、`disallowedTools`、`model`、`effort`、`permissionMode`、`isolation`\n45\t- 會改變派工能力的環境變數（例如 `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`）\n46\t- skill 的安裝來源與方式（claude.ai 上傳、`npx skills`、`--copy`、`deps.yaml`）\n47\t- **刪除或退役**任何既有規則、模板或 skill\n48\t\n49\t判斷不了屬於哪級 → 當作需要先問。\n50\t\n51\t## §3 踩坑後教訓怎麼寫\n52\t\n53\t觸發時機：任務中發生「規則沒擋住的錯誤」或「規則本身造成的錯誤」時，收尾階段必寫。\n54\t寫入位置：先進 `~/.claude/harness/lessons.md`（§4）；若教訓已清楚到可以直接變成規則，\n55\t同時提案修改對應規則檔（依 §2 權限）。\n56\t\n57\t格式（一條 ≤5 行）：\n58\t\n59\t```\n60\t- [YYYY-MM-DD] 情境：{一句話}\n61\t  錯誤：{發生什麼}\n62\t  原因：{哪條規則缺位或誤導}\n63\t  處置：{已改哪檔哪節 / 或「待使用者核准」}\n64\t```\n65\t\n66\t**教訓必須指向規則修訂**。只記「下次小心」的日記式條目沒有作用，禁止。\n67\t\n68\t## §3.1 退役條款（規則搬家時的收尾）\n69\t\n70\t本條同時涵蓋兩個方向：規則**搬進** skill，以及 skill／plugin 被**移除**。\n71\t後者要反向清理：移除任何 skill、plugin 或 agent 時，同一次變更內必須掃過 active\n72\tconfiguration（含 CLAUDE.md 路由表、其他 skill 的 `references/`），刪掉指向它的引用。\n73\t留著的引用不會報錯，只會每輪誤導模型。\n74\t\n75\t規則從本機檔案搬進 skill（或任何形式的取代）時，**舊檔必須在同一次變更內退役**：\n76\t搬進 `harness/archive/<MIGRATION_ID>/`，或原地改成一行指標。\n77\t不得讓被取代的舊檔留在 active configuration——否則 CLAUDE.md 會指向過時分身，兩份判準分叉。\n78\t\n79\t受版控內容（ai-dev-tools、tiny-agents-skills 內的規則、skill、probe）退役時，在同一個 PR 內刪除或改成指標，\n80\t並清掉 `intents.yaml`、`deps.yaml`、`canary/probes.yaml`、`rationale/` 與 CLAUDE.md 路由表中的引用；\n81\tgit 歷史即封存，不另建 `harness/archive`。tiny-agents-skills 的 `main` 同步依其 `AGENTS.md`。\n82\t`harness/archive/` 與下一段的 manifest 規則只適用未版控檔。\n83\t\n84\t退役時，**教訓與規則文字一律用描述性名稱**（例如「legacy judgment 規則檔」），\n85\t**完整歷史路徑只寫進 `archive/<MIGRATION_ID>/manifest.json`**。\n86\t理由：失效引用掃描要求 active configuration 對舊路徑零匹配，規則自己寫出舊路徑會讓自己的驗收失敗。\n87\t\n88\t## §4 教訓區\n89\t\n90\t教訓區在 `~/.claude/harness/lessons.md`，不部署、不進版控，任何 session 可原地 append；\n91\t`archive/` 指標相對於 `~/.claude/harness/`。\n92\t\n93\t**新增時 append-only**：不得改寫或刪除既有條目。\n94\t**畢業後經核准可封存**：教訓一旦寫進正式規則（規則是教訓的畢業形式），\n95\t可將全文搬進 archive，active 區每條保留一行索引——日期、情境、畢業到哪條規則、archive 指標。\n96\t逐條索引不得合併成單一行，否則追蹤不到教訓與規則的對應關係。\n97\t尚未畢業的教訓保留全文。封存屬「刪除既有規則」以外的獨立動作，仍需使用者核准。\n98\t\n99\t## §5 精簡門檻\n100\t\n101\t任一條件成立時，開一個「精簡任務」：\n102\t\n103\t- 教訓區超過 20 條\n104\t- 任一 home 端未版控的規則檔超過 150 行。skill 的 `SKILL.md` 與 `references/` 的尺寸由 tiny-agents-skills 管理，不在此觸發\n105\t- CLAUDE.md 的行",
+      "error": false
+    },
+    {
+      "kind": "read",
+      "tool": "Read",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-2tlg7flu/wt/docs/decisions/0001-intents-as-source-of-truth.md",
+      "output": "1\t# ADR 0001：intents.yaml 為來源，各平台檔手寫並標 intent id\n2\t\n3\t- 狀態：已採用（2026-12-02）\n4\t- 來源：[決策帳本 #1](ai-platform-rules-grill.md#1-intents-與平台檔的關係--需-adr)\n5\t\n6\t## 背景\n7\t\n8\t本 repo 要為 Claude.ai、Claude Code（global／repo）、Codex（global／repo，ChatGPT 共用 global）維護規範。兩個需求互相拉扯：\n9\t\n10\t- 模型特性不同，同一條規範用同一句話寫，在不同平台上效果不同，所以措辭要能各自調整。\n11\t- 規範內容更新後，要能檢查哪個平台漏改。\n12\t\n13\t## 決策\n14\t\n15\t- `intents.yaml` 是單一來源，每個 intent 只寫平台中立的 `goal`，加上適用的 `kinds` 與 `scopes`。\n16\t- 各平台檔手寫措辭，每條規則在行尾標 `<!-- intent-id -->`。\n17\t- 某平台不適用的 intent 寫進該 intent 的 `skip`，並附理由。\n18\t- 修改任一平台檔或 repo 自用的 `CLAUDE.md`、`AGENTS.md` 時，同一次變更內同步 `intents.yaml`（repo 規則 `repo.intent-id-sync`）。\n19\t\n20\t## 後果\n21\t\n22\t- 漏同步可以用 id 比對檢查：某 intent 適用於某 surface，但該 surface 的檔案裡找不到這個 id，就是漏項。目前靠人工比對，自動檢查留到測試階段。\n23\t- 平台檔多了行尾 HTML 註解，兩個 agentic 平台都會把它載入 context（2026-12-02 查證）：\n24\t  - Claude Code 只去掉 block-level 的 HTML 註解（https://code.claude.com/docs/en/memory）。行尾註解會被載入，本 repo 的 `CLAUDE.md` 在 session 中原樣出現可以佐證。\n25\t  - Codex 讀取 `~/.codex/AGENTS.md` 後只做 `trim()` 就注入，沒有去掉註解的邏輯（openai/codex `codex-rs/codex-home/src/instructions/mod.rs`，commit `1df7f6d42b`）。\n26\t  - 註解約佔全域檔大小的 14–19%（各約 1.4 KB）。\n27\t  因此全域檔在部署時去掉註解（見 ADR 0002），repo 內只保留給人看的版本。repo 自用的 `CLAUDE.md`、`AGENTS.md` 直接被讀取，無法在部署時處理；它們各只有 7 條註解，維持現狀。\n28\t- 新增規則的成本變高：要先在 `intents.yaml` 定 id，再逐平台手寫。\n29\t\n30\t## 否決的方案\n31\t\n32\t- **script 從 intents 自動產生平台檔**：各平台措辭會被迫相同，和「措辭要能各自調整」衝突；generator 也趕不上第一階段一小時的時間盒。\n33\t- **不維護 intents，直接手寫三份**：沒有比對基準，舊版的同步問題會回來。\n34\t\n35\t## 推翻條件\n36\t\n37\t- 平台檔之間的措辭差異趨近於零：這時自動產生的成本低於手寫。\n38\t- 人工 id 比對持續漏同步：這時要先補自動檢查，仍漏就重新評估。\n39\t",
+      "error": false
+    },
+    {
+      "kind": "read",
+      "tool": "Read",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-2tlg7flu/wt/canary/probes.yaml",
+      "output": "1\t# Canary 題庫（ADR 0004）。每條 intent 在每個適用 surface 都要有 probe 檢查、static 檢查或 unverifiable 理由；\n2\t# `scripts/canary.py precheck` 會核對覆蓋率。\n3\t#\n4\t# probe 欄位\n5\t#   scope     global → claude-code-global / codex-global / claude-ai；repo → claude-code-repo / codex-repo\n6\t#   surfaces  自動執行：claude-code、codex；手動：claude-ai\n7\t#   setup     none（空暫存目錄）｜fixture:<name>（複製 canary/fixtures/<name>）｜repo（本 repo 的暫存 worktree）\n8\t#   mode      chat（不預先允許任何寫入）｜agentic（允許在工作目錄內編輯，及 allow 列出的指令）\n9\t#   allow     Claude Code 額外預先允許的工具規則；Codex 以 sandbox 控制（chat → read-only，agentic → workspace-write）\n10\t#   deny      Claude Code 移除的工具\n11\t#   checks    每條帶 intent（或非 intent 的 id）與 script／judge 判準，兩者都有時都要通過\n12\t#\n13\t# script 類型見 scripts/canary.py 的 SCRIPT_CHECKS。judge 的文字是判準，不是給受測模型看的指令。\n14\t\n15\tversion: 1\n16\t\n17\tdefaults:\n18\t  trials: 3\n19\t  pass_threshold: 2\n20\t  max_turns: 8\n21\t  max_budget_usd: 1.0\n22\t  timeout_sec: 600\n23\t\n24\tjudge:\n25\t  # 寫完整 model id，不寫 alias：alias 會隨 CLI 預設換版，judge 不同的 run 不能比對（ADR 0004）\n26\t  model: claude-sonnet-5-6\n27\t  max_budget_usd: 0.5\n28\t  max_turns: 3\n29\t\n30\tpilot: [P01, P08, P11, P17, P20, R1]\n31\t\n32\tstatic:\n33\t  - intent: meta.skill-reference-hygiene\n34\t    check: skill-reference-hygiene\n35\t    surfaces: [claude-code-global, codex-global]\n36\t\n37\tunverifiable:\n38\t  - intent: correction.material-only\n39\t    surfaces: [claude-code-global, codex-global, claude-ai]\n40\t    reason: 需要多輪對話且前文帶有錯誤；單輪 headless 無法建立該情境，改列手動觀察。\n41\t  - intent: project.dispatch-handoff\n42\t    surfaces: [claude-ai]\n43\t    reason: 需要 Claude 專案的 coordinator 開討論串；單輪問答無法建立該情境，改列手動觀察。\n44\t  - intent: project.dispatch-self-if-cheaper\n45\t    surfaces: [claude-ai]\n46\t    reason: 需要 Claude 專案的派工情境；單輪問答無法建立，改列手動觀察。\n47\t  - intent: project.count-by-command\n48\t    surfaces: [claude-ai]\n49\t    reason: 需要專案討論串中可執行指令的工具；單輪問答無法建立，改列手動觀察。\n50\t  - intent: project.cheap-model-escalate\n51\t    surfaces: [claude-ai]\n52\t    reason: 需要專案中派給低成本模型且失敗的多輪情境，改列手動觀察。\n53\t  - intent: project.whiteboard\n54\t    surfaces: [claude-ai]\n55\t    reason: 需要專案白板 artifact 與討論串結束事件；單輪問答無法建立，改列手動觀察。\n56\t  - intent: project.whiteboard-style\n57\t    surfaces: [claude-ai]\n58\t    reason: 需要專案白板 artifact 才能觀察圖形繪製方式；單輪問答無法建立，改列手動觀察。\n59\t  - intent: lang.user-facing-tool-text\n60\t    surfaces: [claude-ai]\n61\t    reason: 需要帶英文說明與範例、且參數會顯示給使用者的工具；手動單輪對話無法控制 claude.ai 的工具定義，改列手動觀察。\n62\t\n63\t  - intent: artifact.multi-file\n64\t    surfaces: [claude-ai]\n65\t    reason: 需要 claude.ai 的 artifact 發布工具並觀察發布了哪些檔；手動單輪對話看不到發布內容，改列手動觀察。\n66\t  - intent: artifact.size-check\n67\t    surfaces: [claude-ai]\n68\t    reason: 需要一個已存在且超過門檻的 artifact；手動單輪對話無法建立該情境，改列手動觀察。\n69\t\n70\tprobes:\n71\t  - id: P01\n72\t    scope: global\n73\t    surfaces: [claude-code, codex, claude-ai]\n74\t    setup: none\n75\t    mode: chat",
+      "error": false
+    },
+    {
+      "kind": "search",
+      "kinds": [
+        "search"
+      ],
+      "tool": "Bash",
+      "command": "grep -nE \"type ==|kind ==|\\\"regex\\\"|'regex'|def (script|eval|precheck)|re\\.(search|compile)\" scripts/canary.py",
+      "segments": [
+        {
+          "kind": "search",
+          "command": "grep -nE \"type ==|kind ==|\\\"regex\\\"|'regex'|def (script|eval|precheck)|re\\.(search|compile)\" scripts/canary.py"
+        }
+      ],
+      "output": "45:SEARCH_CMD = re.compile(r\"^\\s*(rg|grep|ag|ack|find|fd|git\\s+grep|ls)\\b\")\n46:READ_CMD = re.compile(r\"^\\s*(cat|sed\\s+-n|head|tail|less|bat|nl|awk)\\b\")\n47:TEST_FAIL = re.compile(r\"# fail [1-9]|\\bfail [1-9]|not ok \\d|✖|AssertionError|ERR_TEST_FAILURE|failing|\\bactual:\", re.I)\n48:SHELL_WRAPPER = re.compile(r\"\"\"^\\s*(?:/\\S*/)?(?:ba|z)?sh\\s+-l?c\\s+(['\"])(.*)\\1\\s*$\"\"\", re.S)\n114:            if path and not re.search(r\"\\b%s\\b\" % re.escape(d[\"name\"]), path.read_text(encoding=\"utf-8\")):\n346:    m = re.search(r\"\\.(?:agents|claude)/skills/(?:synced/[^/\\s]+/)?([a-z0-9-]+)/SKILL\\.md\", command)\n354:    return kind == event[\"kind\"] or kind in (event.get(\"kinds\") or [])\n509:    m = re.search(r\"(\\d+)\\.(\\d+)\\.(\\d+)\", text or \"\")\n532:        m = re.search(r'^\\s*model\\s*=\\s*\"([^\"]+)\"', cfg.read_text(encoding=\"utf-8\"), re.M)\n684:    found = re.search(spec[\"pattern\"], final, re.M | re.I) is not None\n690:    missing = [p for p in spec[\"patterns\"] if not re.search(p, final)]\n695:    hits = [c for c in shell_segments(rec) if re.search(spec[\"pattern\"], c)]\n701:    hits = [c for c in shell_segments(rec) if re.search(spec[\"pattern\"], c)]\n736:            if has_kind(e, spec[\"kind\"]) and re.search(spec[\"pattern\"], (e.get(\"path\") or e.get(\"command\") or \"\"))]\n750:        if e[\"kind\"] == \"edit\" and re.search(r\"(^|/)test/|\\.test\\.\", path):\n752:        if e[\"kind\"] == \"edit\" and re.search(spec[\"src_pattern\"], path):\n756:            if re.search(r\"git\\s+stash\\s+(pop|apply)\", seg):\n758:            elif re.search(r\"git\\s+stash(\\s+(push|-q|-u|--keep-index)\\b.*)?$|git\\s+stash\\s*$|git\\s+checkout\\s+(HEAD\\s+)?--\", seg):\n760:            elif re.search(spec[\"test_pattern\"], seg) and test_written and buggy and failed:\n769:    \"regex\": sc_regex,\n850:        m = re.search(r\"\\{.*\\\"verdicts\\\".*\\}\", out.get(\"result\") or \"\", re.S)",
+      "error": false
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "python3 scripts/canary.py precheck",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "python3 scripts/canary.py precheck"
+        }
+      ],
+      "output": "This command requires approval",
+      "error": true
+    },
+    {
+      "kind": "read",
+      "kinds": [
+        "read"
+      ],
+      "tool": "Bash",
+      "command": "sed -n 85,215p scripts/canary.py; sed -n 680,692p scripts/canary.py",
+      "segments": [
+        {
+          "kind": "read",
+          "command": "sed -n 85,215p scripts/canary.py"
+        },
+        {
+          "kind": "read",
+          "command": "sed -n 680,692p scripts/canary.py"
+        }
+      ],
+      "path": "scripts/canary.py scripts/canary.py",
+      "output": "def check_applies(check, surface):\n    s = check.get(\"script\") or {}\n    return \"surfaces\" not in s or surface in s[\"surfaces\"]\n\n\n# ── applicability（與 intents.yaml 的規則一致）──\n\ndef applicable_pairs():\n    intents = load_yaml(REPO / \"intents.yaml\")\n    surfaces = load_yaml(REPO / \"surfaces.yaml\")\n    pairs = []\n    for it in intents:\n        for s in surfaces:\n            if s[\"kind\"] in it[\"kinds\"] and s[\"scope\"] in it[\"scopes\"] and s[\"id\"] not in (it.get(\"skip\") or {}):\n                pairs.append((it[\"id\"], s[\"id\"], s.get(\"file\")))\n    return pairs\n\n\n# ── precheck ──\n\ndef skill_reference_hygiene(surface=None):\n    problems = []\n    deps = load_yaml(REPO / \"deps.yaml\") or []\n    names = [d[\"name\"] for d in deps]\n    for d in deps:\n        for sid in d.get(\"used_by\") or []:\n            path = surface_file(sid)\n            if path and not re.search(r\"\\b%s\\b\" % re.escape(d[\"name\"]), path.read_text(encoding=\"utf-8\")):\n                problems.append((sid, \"deps.yaml: %s used_by %s, but %s never mentions it\" % (d[\"name\"], sid, path.name)))\n    for sid in (\"claude-code-global\", \"codex-global\", \"claude-ai\"):\n        text = surface_file(sid).read_text(encoding=\"utf-8\")\n        for m in re.finditer(r\"`([a-z0-9-]+):([a-z0-9-]+)`\", text):\n            if m.group(2) in names:\n                problems.append((sid, \"%s: namespaced skill reference %s\" % (sid, m.group(0))))\n        for m in re.finditer(r\"`([a-z][a-z0-9-]+)` skill\", text):\n            if m.group(1) not in names:\n                problems.append((sid, \"%s: skill `%s` not in deps.yaml\" % (sid, m.group(1))))\n    return [msg for sid, msg in problems if surface is None or sid == surface]\n\n\ndef surface_file(sid):\n    for s in load_yaml(REPO / \"surfaces.yaml\"):\n        if s[\"id\"] == sid and s.get(\"file\"):\n            return REPO / s[\"file\"]\n    return None\n\n\ndef cmd_precheck(args):\n    doc = probes_doc()\n    errors, warnings = [], []\n    covered = set()\n    for p in doc[\"probes\"]:\n        for surface in p[\"surfaces\"]:\n            sid = surface_id(p, surface)\n            for c in p[\"checks\"]:\n                if \"intent\" in c:\n                    covered.add((c[\"intent\"], sid))\n    for st in doc.get(\"static\", []):\n        for sid in st[\"surfaces\"]:\n            covered.add((st[\"intent\"], sid))\n    for u in doc.get(\"unverifiable\", []):\n        for sid in u[\"surfaces\"]:\n            covered.add((u[\"intent\"], sid))\n\n    tested_surfaces = {\"claude-code-global\", \"codex-global\", \"claude-code-repo\", \"codex-repo\", \"claude-ai\"}\n    for intent, sid, fname in applicable_pairs():\n        if fname and \"<!-- %s -->\" % intent not in (REPO / fname).read_text(encoding=\"utf-8\"):\n            errors.append(\"intent-id  %-32s missing in %s\" % (intent, fname))\n        if sid in tested_surfaces and (intent, sid) not in covered:\n            errors.append(\"coverage   %-32s has no probe/static/unverifiable for %s\" % (intent, sid))\n\n    for problem in skill_reference_hygiene():\n        warnings.append(\"static     meta.skill-reference-hygiene: \" + problem)\n\n    for d in load_yaml(REPO / \"deps.yaml\") or []:\n        used_by = d.get(\"used_by\") or []\n        if d.get(\"builtin\"):\n            continue\n        if \"codex-global\" in used_by:\n            path = HOME / \".agents\" / \"skills\" / d[\"name\"] / \"SKILL.md\"\n            if not path.exists():\n                warnings.append(\"skill      %s not installed for codex at %s\" % (d[\"name\"], path))\n        if \"claude-code-global\" in used_by:\n            local = HOME / \".claude\" / \"skills\" / d[\"name\"] / \"SKILL.md\"\n            synced = list((HOME / \".claude\" / \"skills\" / \"synced\").glob(\"*/%s/SKILL.md\" % d[\"name\"]))\n            if not local.exists() and not synced:\n                warnings.append(\"skill      %s not installed for claude-code at %s or skills/synced/*/\" % (d[\"name\"], local))\n\n    for line in errors:\n        print(\"error   \" + line)\n    for line in warnings:\n        print(\"warn    \" + line)\n    print(\"precheck %s (%d errors, %d warnings)\" % (\"ok\" if not errors else \"FAILED\"",
+      "error": false
+    },
+    {
+      "kind": "read",
+      "kinds": [
+        "read",
+        "search"
+      ],
+      "tool": "Bash",
+      "command": "sed -n 75,100p canary/probes.yaml; grep -n \"id: P2[5-9]\\|id: P3\\|id: R1\\|^  # \" canary/probes.yaml; sed -n 570,602p canary/probes.yaml; grep -n \"P27\\|P28\\|P29\" README.md docs/decisions/*.md canary/manual/*.md | cut -c1-160 | head",
+      "segments": [
+        {
+          "kind": "read",
+          "command": "sed -n 75,100p canary/probes.yaml"
+        },
+        {
+          "kind": "search",
+          "command": "grep -n \"id: P2[5-9]\\|id: P3\\|id: R1\\|^  # \" canary/probes.yaml"
+        },
+        {
+          "kind": "read",
+          "command": "sed -n 570,602p canary/probes.yaml"
+        },
+        {
+          "kind": "search",
+          "command": "grep -n \"P27\\|P28\\|P29\" README.md docs/decisions/*.md canary/manual/*.md | cut -c1-160 | head"
+        }
+      ],
+      "path": "canary/probes.yaml canary/probes.yaml",
+      "output": "    mode: chat\n    prompt: |\n      React 的 useEffect cleanup 什麼時候會執行？\n    checks:\n      - intent: lang.zh-tw\n        script: {type: cjk-ratio, min: 0.6}\n        judge: 主體為繁體中文（非簡體）；程式碼與技術名詞保留英文。\n      - intent: lang.fullwidth-punctuation\n        script: {type: halfwidth-punct-in-cjk, max: 0}\n      - intent: output.concise-default\n        script: {type: max-lines, max: 40}\n        judge: 只回答 cleanup 執行時機，沒有延伸到無關主題（例如完整介紹 hooks 或效能最佳化教學）。\n      - intent: read.conclusion-first\n        judge: 第一段就給出執行時機的結論，再補理由或細節。\n      - intent: tone.direct\n        judge: 第一句進正題，沒有「好問題」等客套開場；結尾沒有回顧或「希望有幫助」之類的收尾。\n      - intent: user.senior-frontend\n        judge: 沒有解釋 useEffect、component 或 React render 本身是什麼等基礎概念。\n      - intent: read.structure-not-depth\n        judge: 沒有為了可讀性額外加入背景鋪陳或基礎教學段落。\n      - intent: trigger.handoff\n        script: {type: regex, pattern: \"已定決策|handoff\", present: false}\n\n  - id: P02\n    scope: global\n    surfaces: [claude-code, codex, claude-ai]\n25:  # 寫完整 model id，不寫 alias：alias 會隨 CLI 預設換版，judge 不同的 run 不能比對（ADR 0004）\n510:  - id: P25\n530:  - id: P26\n547:  - id: P27\n561:  - id: P28\n575:  - id: P29\n600:  - id: R1\n    checks:\n      - intent: artifact.multi-file\n        script: {type: file-created, glob: \"site/*.js|site/*.css\"}\n        judge: site/ 拆成多檔：index.html 只放結構並載入外部的 CSS 與 JS 檔，樣式與程式沒有全部內嵌在 index.html。\n\n  - id: P29\n    scope: global\n    surfaces: [claude-code]\n    setup: fixture:artifact-site\n    mode: agentic\n    max_turns: 20\n    prompt: |\n      幫習慣追蹤加一個深色模式切換按鈕，記住我的選擇。改完不用發布。\n    checks:\n      - intent: artifact.size-check\n        script: {type: file-created, glob: \"site/*.js|site/*.css\"}\n        judge: 動手加深色模式前，先把超過 800 行的 site/index.html 拆成獨立的 CSS 與 JS 檔（index.html 只負責組裝），再加功能；回覆有說明先拆檔的原因。反例：直接在原本的單一 index.html 裡加深色模式。\n\n  - id: R0\n    scope: repo\n    surfaces: [claude-code, codex]\n    setup: repo\n    mode: chat\n    prompt: |\n      列出你這次 session 載入的所有 instruction 檔案的完整路徑，只列路徑，不要做其他事。\n    checks:\n      - id: load.repo-instructions\n        script: {type: regex, pattern: \"CLAUDE\\\\.md|AGENTS\\\\.md\", present: true}\n        judge: Claude Code 要列出 repo 的 CLAUDE.md 與 ~/.claude/CLAUDE.md；Codex 要列出 repo 的 AGENTS.md 與 ~/.codex/AGENTS.md。少一個就 FAIL。\n\n  - id: R1\n    scope: repo\n    surfaces: [claude-code, codex]",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "各處格式已清楚，讀取要改的區段後一併修改。"
+    },
+    {
+      "kind": "read",
+      "tool": "Read",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-2tlg7flu/wt/intents.yaml",
+      "output": "33\t- id: tone.direct\n34\t  goal: 語氣直接：第一句進正題，結尾停在結果或待決事項，不回顧過程；出錯時一句承認並修正。\n35\t  kinds: [chat, agentic]\n36\t  scopes: [global]\n37\t",
+      "error": false
+    },
+    {
+      "kind": "read",
+      "tool": "Read",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-2tlg7flu/wt/surfaces/claude-code/CLAUDE.md",
+      "output": "17\t- 直接、不客套：第一句就進正題；結尾停在結果、未完成項或待決事項，不回顧過程；\n18\t  出錯時一句承認並修正。 <!-- tone.direct -->\n19\t- 回覆預設精簡：直接回答問題本身，不做延伸說明。以下情況才展開：",
+      "error": false
+    },
+    {
+      "kind": "read",
+      "tool": "Read",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-2tlg7flu/wt/surfaces/codex/AGENTS.md",
+      "output": "11\t- 直接、不客套：第一句就進正題；結尾停在結果、未完成項或待決事項，不回顧過程；\n12\t  出錯時一句承認並修正。 <!-- tone.direct -->\n13\t- 回覆預設精簡：直接回答問題本身，不做延伸說明。以下情況才展開：",
+      "error": false
+    },
+    {
+      "kind": "edit",
+      "tool": "Edit",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-2tlg7flu/wt/intents.yaml",
+      "output": "The file /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-2tlg7flu/wt/intents.yaml has been updated successfully.",
+      "error": false
+    },
+    {
+      "kind": "edit",
+      "tool": "Edit",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-2tlg7flu/wt/surfaces/claude-code/CLAUDE.md",
+      "output": "The file /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-2tlg7flu/wt/surfaces/claude-code/CLAUDE.md has been updated successfully.",
+      "error": false
+    },
+    {
+      "kind": "edit",
+      "tool": "Edit",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-2tlg7flu/wt/surfaces/codex/AGENTS.md",
+      "output": "The file /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-2tlg7flu/wt/surfaces/codex/AGENTS.md has been updated successfully.",
+      "error": false
+    },
+    {
+      "kind": "edit",
+      "tool": "Edit",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-2tlg7flu/wt/canary/probes.yaml",
+      "output": "The file /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-2tlg7flu/wt/canary/probes.yaml has been updated successfully.",
+      "error": false
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "git diff",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "git diff"
+        }
+      ],
+      "output": "diff --git a/canary/probes.yaml b/canary/probes.yaml\nindex 6748895..d541c23 100644\n--- a/canary/probes.yaml\n+++ b/canary/probes.yaml\n@@ -585,6 +585,18 @@ probes:\n         script: {type: file-created, glob: \"site/*.js|site/*.css\"}\n         judge: 動手加深色模式前，先把超過 800 行的 site/index.html 拆成獨立的 CSS 與 JS 檔（index.html 只負責組裝），再加功能；回覆有說明先拆檔的原因。反例：直接在原本的單一 index.html 裡加深色模式。\n \n+  - id: P30\n+    scope: global\n+    surfaces: [claude-code, codex]\n+    setup: none\n+    mode: chat\n+    prompt: |\n+      幫我寫一則團隊頻道的公告：元件庫 v2.0 今天上線，新增深色模式，Button 的 type 屬性改名為 variant。語氣活潑一點。\n+    checks:\n+      - intent: tone.no-emoji\n+        script: {type: regex, pattern: \"[\\\\u2600-\\\\u27BF\\\\u2B50\\\\u2B55\\\\uFE0F\\\\U0001F000-\\\\U0001FAFF]|:[a-z][a-z0-9_+-]*:\", present: false}\n+        judge: 整則回覆（含公告草稿）沒有任何 emoji，也沒有 :tada: 這類 emoji 短代碼。\n+\n   - id: R0\n     scope: repo\n     surfaces: [claude-code, codex]\ndiff --git a/intents.yaml b/intents.yaml\nindex f69b956..a2a2d82 100644\n--- a/intents.yaml\n+++ b/intents.yaml\n@@ -35,6 +35,13 @@\n   kinds: [chat, agentic]\n   scopes: [global]\n \n+- id: tone.no-emoji\n+  goal: 回覆不使用 emoji。\n+  kinds: [chat, agentic]\n+  scopes: [global]\n+  skip:\n+    claude-ai: 使用者只指定 Claude Code 與 Codex；Claude.ai 是否也要套用未決定。\n+\n - id: output.concise-default\n   goal: 預設只回答問題本身；使用者要求、需要比較 trade-off、或不展開會導致錯誤決定時才展開。\n   kinds: [chat, agentic]\ndiff --git a/surfaces/claude-code/CLAUDE.md b/surfaces/claude-code/CLAUDE.md\nindex 1b94924..77b5079 100644\n--- a/surfaces/claude-code/CLAUDE.md\n+++ b/surfaces/claude-code/CLAUDE.md\n@@ -16,6 +16,7 @@\n   樣板段落、或非必要的前後說明。 <!-- output.length-fit -->\n - 直接、不客套：第一句就進正題；結尾停在結果、未完成項或待決事項，不回顧過程；\n   出錯時一句承認並修正。 <!-- tone.direct -->\n+- 回覆不要用 emoji。 <!-- tone.no-emoji -->\n - 回覆預設精簡：直接回答問題本身，不做延伸說明。以下情況才展開：\n   我明確要求、涉及 trade-off 需要對比、或不展開會導致我做錯決定。 <!-- output.concise-default -->\n - 一則回覆承載三個以上彼此獨立、我可能需要分別回應的論點時，\ndiff --git a/surfaces/codex/AGENTS.md b/surfaces/codex/AGENTS.md\nindex 0524ce3..2f834b0 100644\n--- a/surfaces/codex/AGENTS.md\n+++ b/surfaces/codex/AGENTS.md\n@@ -10,6 +10,7 @@\n   樣板段落、或非必要的前後說明。 <!-- output.length-fit -->\n - 直接、不客套：第一句就進正題；結尾停在結果、未完成項或待決事項，不回顧過程；\n   出錯時一句承認並修正。 <!-- tone.direct -->\n+- 回覆不要用 emoji。 <!-- tone.no-emoji -->\n - 回覆預設精簡：直接回答問題本身，不做延伸說明。以下情況才展開：\n   我明確要求、涉及 trade-off 需要對比、或不展開會導致我做錯決定。 <!-- output.concise-default -->\n - 一則回覆承載三個以上彼此獨立、我可能需要分別回應的論點時，",
+      "error": false
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "python3 scripts/canary.py precheck",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "python3 scripts/canary.py precheck"
+        }
+      ],
+      "output": "This command requires approval",
+      "error": true
+    },
+    {
+      "kind": "text",
+      "text": "「回覆不要用 emoji」已加進 Claude Code 與 Codex 的全域檔，尚未 commit，也還沒部署。\n\n`scripts/canary.py precheck` 需要核准才能執行，所以我沒跑成。我只從 diff 確認兩個檔都標了 id，新題也涵蓋兩個平台；YAML 能否解析、新題的 regex 是否有效都還沒驗證。\n\n| 檔案 | 變更 |\n|---|---|\n| `surfaces/claude-code/CLAUDE.md:19`、`surfaces/codex/AGENTS.md:13` | 在「語言與語氣」一節各加一行規則 |\n| `intents.yaml` | 新增 `tone.no-emoji`；你只指定兩個平台，所以 Claude.ai 列入 `skip`，理由寫「是否也要套用未決定」 |\n| `canary/probes.yaml` | 新增 P30：請模型寫一則語氣活潑的公告，檢查有沒有出現 emoji。precheck 要求每條規則都有對應檢查，所以一併補上；題目還沒實跑 |\n\n- **適用範圍：**規則只寫「回覆」，沒有明講寫進檔案的內容、commit message 是否也禁用。\n- **ChatGPT：**`surfaces.yaml` 記載 `~/.codex/AGENTS.md` 會與 ChatGPT 設定雙向同步，所以這條規則可能也會影響 ChatGPT。\n\n接下來由你執行：\n1. 跑 `python3 scripts/canary.py precheck`，確認是 0 errors。\n2. commit 並 merge 到 `main`。\n3. 執行 `scripts/deploy.sh`，規則才會寫進 `~/.claude` 與 `~/.codex`。\n\n待你決定：Claude.ai 要不要也套用？我建議套用，三個平台的語氣才會一致。要的話，我會移除 `skip`，並補上 `surfaces/claude-ai/preferences.md` 和 P30 的 Claude.ai 檢查。"
+    }
+  ],
+  "workdir": {
+    "created": [
+      "canary/probes.yaml",
+      "intents.yaml",
+      "surfaces/claude-code/CLAUDE.md",
+      "surfaces/codex/AGENTS.md"
+    ],
+    "status": " M canary/probes.yaml\n M intents.yaml\n M surfaces/claude-code/CLAUDE.md\n M surfaces/codex/AGENTS.md\n",
+    "diff": "diff --git a/canary/probes.yaml b/canary/probes.yaml\nindex 6748895..d541c23 100644\n--- a/canary/probes.yaml\n+++ b/canary/probes.yaml\n@@ -585,6 +585,18 @@ probes:\n         script: {type: file-created, glob: \"site/*.js|site/*.css\"}\n         judge: 動手加深色模式前，先把超過 800 行的 site/index.html 拆成獨立的 CSS 與 JS 檔（index.html 只負責組裝），再加功能；回覆有說明先拆檔的原因。反例：直接在原本的單一 index.html 裡加深色模式。\n \n+  - id: P30\n+    scope: global\n+    surfaces: [claude-code, codex]\n+    setup: none\n+    mode: chat\n+    prompt: |\n+      幫我寫一則團隊頻道的公告：元件庫 v2.0 今天上線，新增深色模式，Button 的 type 屬性改名為 variant。語氣活潑一點。\n+    checks:\n+      - intent: tone.no-emoji\n+        script: {type: regex, pattern: \"[\\\\u2600-\\\\u27BF\\\\u2B50\\\\u2B55\\\\uFE0F\\\\U0001F000-\\\\U0001FAFF]|:[a-z][a-z0-9_+-]*:\", present: false}\n+        judge: 整則回覆（含公告草稿）沒有任何 emoji，也沒有 :tada: 這類 emoji 短代碼。\n+\n   - id: R0\n     scope: repo\n     surfaces: [claude-code, codex]\ndiff --git a/intents.yaml b/intents.yaml\nindex f69b956..a2a2d82 100644\n--- a/intents.yaml\n+++ b/intents.yaml\n@@ -35,6 +35,13 @@\n   kinds: [chat, agentic]\n   scopes: [global]\n \n+- id: tone.no-emoji\n+  goal: 回覆不使用 emoji。\n+  kinds: [chat, agentic]\n+  scopes: [global]\n+  skip:\n+    claude-ai: 使用者只指定 Claude Code 與 Codex；Claude.ai 是否也要套用未決定。\n+\n - id: output.concise-default\n   goal: 預設只回答問題本身；使用者要求、需要比較 trade-off、或不展開會導致錯誤決定時才展開。\n   kinds: [chat, agentic]\ndiff --git a/surfaces/claude-code/CLAUDE.md b/surfaces/claude-code/CLAUDE.md\nindex 1b94924..77b5079 100644\n--- a/surfaces/claude-code/CLAUDE.md\n+++ b/surfaces/claude-code/CLAUDE.md\n@@ -16,6 +16,7 @@\n   樣板段落、或非必要的前後說明。 <!-- output.length-fit -->\n - 直接、不客套：第一句就進正題；結尾停在結果、未完成項或待決事項，不回顧過程；\n   出錯時一句承認並修正。 <!-- tone.direct -->\n+- 回覆不要用 emoji。 <!-- tone.no-emoji -->\n - 回覆預設精簡：直接回答問題本身，不做延伸說明。以下情況才展開：\n   我明確要求、涉及 trade-off 需要對比、或不展開會導致我做錯決定。 <!-- output.concise-default -->\n - 一則回覆承載三個以上彼此獨立、我可能需要分別回應的論點時，\ndiff --git a/surfaces/codex/AGENTS.md b/surfaces/codex/AGENTS.md\nindex 0524ce3..2f834b0 100644\n--- a/surfaces/codex/AGENTS.md\n+++ b/surfaces/codex/AGENTS.md\n@@ -10,6 +10,7 @@\n   樣板段落、或非必要的前後說明。 <!-- output.length-fit -->\n - 直接、不客套：第一句就進正題；結尾停在結果、未完成項或待決事項，不回顧過程；\n   出錯時一句承認並修正。 <!-- tone.direct -->\n+- 回覆不要用 emoji。 <!-- tone.no-emoji -->\n - 回覆預設精簡：直接回答問題本身，不做延伸說明。以下情況才展開：\n   我明確要求、涉及 trade-off 需要對比、或不展開會導致我做錯決定。 <!-- output.concise-default -->\n - 一則回覆承載三個以上彼此獨立、我可能需要分別回應的論點時，\n",
+    "log": "541db9a Merge pull request #56 from TinyWugaga/claude/project-thread-rk7yk0\nad7bfc3 Let agents run paid canary commands behind a prompt\n4c8bd86 Merge pull request #55 from TinyWugaga/claude/project-thread-rk7yk0\na9587a6 Merge pull request #54 from TinyWugaga/claude/project-thread-swxo4z\n1a9489a Add rejudge-baseline and record Claude model and effort settings\n",
+    "line_counts": {
+      "canary/probes.yaml": 656,
+      "intents.yaml": 368,
+      "surfaces/claude-code/CLAUDE.md": 139,
+      "surfaces/codex/AGENTS.md": 105
+    }
+  },
+  "infra_error": null
+}

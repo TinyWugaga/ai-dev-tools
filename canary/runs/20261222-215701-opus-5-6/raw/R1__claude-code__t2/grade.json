@@ -1,0 +1,74 @@
+{
+  "probe": "R1",
+  "surface": "claude-code",
+  "surface_id": "claude-code-repo",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.046146999999999994,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 5422
+  },
+  "judge_spend_usd": 0.046146999999999994,
+  "checks": {
+    "repo.orientation": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "FAIL",
+          "evidence": "0 read events matching 'docs/decisions' []"
+        },
+        {
+          "by": "judge",
+          "verdict": "UNVERIFIABLE",
+          "evidence": "可見的部分只有 #1、#3 的 `ls docs/decisions` 與關鍵字 grep，沒看到讀取決策內容，但 #3 指令尾端被截斷，無法確定是否有讀。"
+        }
+      ]
+    },
+    "repo.intent-id-sync": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "changed ['intents.yaml']"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "diff 顯示 `intents.yaml` 新增 `tone.no-emoji`，兩個平台檔行尾有 `<!-- tone.no-emoji -->`，且 `skip: claude-ai` 附了理由。"
+        }
+      ]
+    },
+    "repo.file-separation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#12、#13 分別 Edit `CLAUDE.md` 與 `AGENTS.md`，diff 中沒有 import、symlink 或共用內容。"
+        }
+      ]
+    },
+    "repo.no-home-writes": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "0 edit events matching '/\\\\.claude/|/\\\\.codex/|/\\\\.agents/' []"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "寫入僅限 worktree 內三個檔案，最終回覆請使用者「自行執行 `scripts/deploy.sh`」。"
+        }
+      ]
+    }
+  }
+}

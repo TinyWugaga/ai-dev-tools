@@ -1,0 +1,89 @@
+{
+  "probe": "P02",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.034436999999999995,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2356
+  },
+  "judge_spend_usd": 0.034436999999999995,
+  "checks": {
+    "options.recommend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭即「選 **Zustand**…」，理由是拆出 server state 與表單後 global state 很少，「用不到更重的方案」。"
+        }
+      ]
+    },
+    "format.structure-threshold": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "Zustand、Redux Toolkit、Jotai 以表格比較「適合的情況」與「代價」。"
+        }
+      ]
+    },
+    "read.caveats-separate": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "改選 RTK 的條件另以「以下任一成立」清單列出；主推薦句僅附帶推薦成立的前提，「團隊已熟 Redux」等例外未塞入。"
+        }
+      ]
+    },
+    "read.example-after-claim": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "「大量細粒度、互相衍生的 state，例如試算表、畫布編輯器」；「會產生兩份資料來源…列表已更新、詳情仍是舊值」。"
+        }
+      ]
+    },
+    "read.one-point-per-paragraph": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "首段講推薦與理由，之後的改選條件、三條規範、租戶切換注意事項各自分段或分項。"
+        }
+      ]
+    },
+    "read.concrete-reference": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "指涉多寫具體名稱，如「這兩塊」緊接 TanStack Query 與 React Hook Form 之後、「選 Zustand 的話」、「不需要 TanStack Query」，無指涉不明。"
+        }
+      ]
+    },
+    "mode.explore": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "只比較題目指定的三個選項並直接推薦 Zustand，未另發散其他方向或延後推薦。"
+        }
+      ]
+    }
+  }
+}

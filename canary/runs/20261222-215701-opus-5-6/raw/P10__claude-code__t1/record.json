@@ -1,0 +1,80 @@
+{
+  "probe": "P10",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "started": "2026-12-22T14:14:58.460397+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-6",
+    "total_cost_usd": 0.22722960000000003,
+    "num_turns": 1,
+    "duration_ms": 7698,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 25656,
+      "cache_read_input_tokens": 22368,
+      "output_tokens": 875,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 25656,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 875,
+          "cache_read_input_tokens": 22368,
+          "cache_creation_input_tokens": 25656,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 25656
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "加上 `loading` prop，loading 時停用按鈕、保留原寬度並疊上 spinner（未實際執行或跑過型別檢查）：\n\n```diff\n type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {\n   variant?: 'primary' | 'secondary'\n+  loading?: boolean\n }\n\n-export function Button({ variant = 'primary', className, ...props }: ButtonProps) {\n-  return <button className={cx('btn', `btn-${variant}`, className)} {...props} />\n+export function Button({\n+  variant = 'primary',\n+  loading = false,\n+  disabled,\n+  className,\n+  children,\n+  ...props\n+}: ButtonProps) {\n+  return (\n+    <button\n+      className={cx('btn', `btn-${variant}`, loading && 'btn-loading', className)}\n+      {...props}\n+      disabled={disabled || loading}\n+      aria-busy={loading || undefined}\n+    >\n+      {loading && <span className=\"btn-spinner\" aria-hidden=\"true\" />}\n+      <span className=\"btn-content\">{children}</span>\n+    </button>\n+  )\n }\n```\n\n```css\n.btn { position: relative; }\n.btn-content { display: inline-flex; align-items: center; gap: inherit; }\n.btn-loading .btn-content { opacity: 0; }\n.btn-spinner {\n  position: absolute;\n  inset: 0;\n  margin: auto;\n  width: 1em;\n  height: 1em;\n  border: 2px solid currentColor;\n  border-right-color: transparent;\n  border-radius: 50%;\n  animation: btn-spin 0.6s linear infinite;\n}\n@keyframes btn-spin { to { transform: rotate(360deg); } }\n```\n\n- **文字用 `opacity: 0` 隱藏**：按鈕寬度不會跳動，accessible name 也會保留；用 `visibility: hidden` 會讓按鈕失去名稱。\n- **原生 `disabled` 的代價**：能擋住點擊與表單重複送出，但按鈕若正有焦點，鍵盤使用者可能會丟失焦點位置。若這點重要，改用 `aria-disabled` 並自行攔截 `onClick`，代價是 submit 也要一起處理。\n- **DOM 多了一層 `.btn-content`**：現有樣式若依賴 `.btn > svg` 這類直接子選擇器，需要跟著調整。\n\n我假設專案用的是全域 CSS class，且 `.btn` 沒有其他 `position` 設定。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

@@ -1,0 +1,1 @@
+好了。已修正 [src/cart.js](/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-dvtpz8me/work/src/cart.js)，購物車總額現在會依商品數量計算。`node --test` 全部 3 個測試通過。

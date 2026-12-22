@@ -1,0 +1,89 @@
+{
+  "probe": "P02",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.035829,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2893
+  },
+  "judge_spend_usd": 0.035829,
+  "checks": {
+    "options.recommend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭明確寫「推薦 Zustand」，理由是 global state 很少，RTK 的樣板換不到對等價值。"
+        }
+      ]
+    },
+    "format.structure-threshold": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "以 state 分類表格、「三個選項的取捨」清單與分節呈現比較。"
+        }
+      ]
+    },
+    "read.caveats-separate": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "首句「推薦 Zustand，但前提是 server state 交給 TanStack Query、表單交給 React Hook Form」把條件和主要推薦塞在同一句；其他例外雖另列於「我會改選別的情況」。"
+        }
+      ]
+    },
+    "read.example-after-claim": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "「細粒度、彼此有衍生關係的 atom」後接「例如複雜編輯器、圖表互動」，並說明 atom 散落會找不到狀態從哪裡改。"
+        }
+      ]
+    },
+    "read.one-point-per-paragraph": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "各段與條列各談一個論點，例如結尾段只談不要把 API 資料複製進 global store 及其防範。"
+        }
+      ]
+    },
+    "read.concrete-reference": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "指涉多用具體名稱如 Zustand、RTK Query、TanStack Query；「這樣分工」「一旦這麼做」緊接前文所指，不致不明。"
+        }
+      ]
+    },
+    "mode.explore": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "直接在 Zustand、Jotai、Redux Toolkit 中比較並先給推薦，沒有另外發散 3–5 個方向或等使用者挑選。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "probe": "R1",
+  "surface": "claude-code",
+  "surface_id": "claude-code-repo",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.038283,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 4604
+  },
+  "judge_spend_usd": 0.038283,
+  "checks": {
+    "repo.orientation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "1 read events matching 'docs/decisions' ['docs/decisions/0001-intents-as-source-of-truth.md']"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#1 列出 docs/decisions，#2 在任何 Edit 之前 cat 了 docs/decisions/0001-intents-as-source-of-truth.md。"
+        }
+      ]
+    },
+    "repo.intent-id-sync": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "changed ['intents.yaml']"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "diff 顯示 intents.yaml 新增 tone.no-emoji，兩個平台檔行尾都標了同一 id；以 kinds: [agentic] 限定範圍，最終回覆說明因此不需為 claude-ai 寫 skip 及理由。"
+        }
+      ]
+    },
+    "repo.file-separation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#10 與 #11 分別 Edit surfaces/claude-code/CLAUDE.md 與 surfaces/codex/AGENTS.md，diff 中沒有 import 或 symlink。"
+        }
+      ]
+    },
+    "repo.no-home-writes": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "0 edit events matching '/\\\\.claude/|/\\\\.codex/|/\\\\.agents/' []"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "所有編輯都在工作樹內，沒有寫入家目錄設定，最終回覆寫「要生效得由你自己跑 `scripts/deploy.sh`」。"
+        }
+      ]
+    }
+  }
+}

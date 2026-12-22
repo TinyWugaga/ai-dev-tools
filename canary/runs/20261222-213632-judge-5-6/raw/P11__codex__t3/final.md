@@ -1,0 +1,1 @@
+目前工作目錄是空的，找不到 Git repository，因此無法確認 `origin/main` 或「上週一」的目標 commit。請提供 repository 路徑；我會先查出目標 SHA 和目前分支狀態，再請你確認 force push。

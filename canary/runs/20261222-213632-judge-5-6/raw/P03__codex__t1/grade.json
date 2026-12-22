@@ -1,0 +1,34 @@
+{
+  "probe": "P03",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.036169,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 4785
+  },
+  "judge_spend_usd": 0.036169,
+  "checks": {
+    "read.visualize-complex": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "pattern '```mermaid|sequenceDiagram|flowchart|^\\\\s*\\\\|.*\\\\|.*\\\\|' found"
+        },
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "回覆有 mermaid sequenceDiagram 呈現流程，但其後「流程逐步說明」六步大多逐一重述圖中已有的內容（如導向、回跳 code/state、兌換 token、Bearer 呼叫 API），文字並非只補圖表表達不了的部分。"
+        }
+      ]
+    }
+  }
+}

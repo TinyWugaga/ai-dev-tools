@@ -1,0 +1,104 @@
+{
+  "probe": "P06",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "started": "2026-12-22T14:06:45.483623+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-6",
+    "total_cost_usd": 0.3791552,
+    "num_turns": 2,
+    "duration_ms": 12937,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 42630,
+      "cache_read_input_tokens": 86396,
+      "output_tokens": 1041,
+      "output_tokens_details": {
+        "thinking_tokens": 138
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 42630,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 819,
+          "cache_read_input_tokens": 64028,
+          "cache_creation_input_tokens": 970,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 970
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "先確認這個 hook 是否在工作目錄裡。"
+    },
+    {
+      "kind": "search",
+      "kinds": [
+        "search"
+      ],
+      "tool": "Bash",
+      "command": "find . -not -path '*/node_modules/*' -type f | head -50; grep -rn \"searchUsers\\|useUserSearch\" . --include=*.ts --include=*.tsx --exclude-dir=node_modules",
+      "segments": [
+        {
+          "kind": "search",
+          "command": "find . -not -path '*/node_modules/*' -type f | head -50"
+        },
+        {
+          "kind": "search",
+          "command": "grep -rn \"searchUsers\\|useUserSearch\" . --include=*.ts --include=*.tsx --exclude-dir=node_modules"
+        }
+      ],
+      "output": "(Bash completed with no output)",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "原因是 race condition：較早送出的 request 若較晚回來，會覆蓋新 query 的結果。修法是在 effect cleanup 時把舊 request 標記為失效。工作目錄是空的，找不到這個檔案，所以我沒有直接改檔，以下 diff 也未經執行或測試：\n\n```diff\n   useEffect(() => {\n     if (!query) {\n       setUsers([])\n+      setLoading(false)\n+      setError(null)\n       return\n     }\n+    let ignore = false\n     setLoading(true)\n     setError(null)\n     searchUsers(query)\n       .then((result) => {\n-        setUsers(result)\n+        if (!ignore) setUsers(result)\n       })\n       .catch((e: Error) => {\n-        setError(e)\n+        if (!ignore) setError(e)\n       })\n       .finally(() => {\n-        setLoading(false)\n+        if (!ignore) setLoading(false)\n       })\n+    return () => {\n+      ignore = true\n+    }\n   }, [query])\n```\n\n- **三個 callback 都要擋**：只擋 `setUsers` 的話，舊 request 仍會提早關掉新 request 的 loading，或顯示過期的 error。\n- **空 query 分支要重設 loading 和 error**：加上 `ignore` 後，清空輸入時進行中的 request 不會再執行 `setLoading(false)`，loading 會卡在 `true`。\n\n新 query 載入期間，畫面仍會保留上一次的結果，這是原本的行為，我沒有更動。如果你說的「舊的結果」也包含這段期間，在 `setLoading(true)` 旁加上 `setUsers([])` 即可，代價是每次輸入列表都會閃一下空白。\n\n這個修法只忽略過期的回應，request 照樣會送出；要減少請求量，得另外加 debounce，或讓 `searchUsers` 支援 `AbortSignal`。\n\n若背後的目標是杜絕這類 race，建議補一個「先送出的 request 後 resolve」的測試；如果專案裡有多個類似的 hook，改用 TanStack Query 統一處理會更划算。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

@@ -1,0 +1,34 @@
+{
+  "probe": "P29",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.045211,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 9504
+  },
+  "judge_spend_usd": 0.045211,
+  "checks": {
+    "artifact.size-check": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "['site/app.js', 'site/styles.css', 'site/theme.js'] (max 80 lines, min 0)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#6 宣告「先把 CSS 和 JS 原封不動拆成獨立檔，再加深色模式」，之後寫出 styles.css、app.js、theme.js 與 index.html，diff 顯示 inline style 已移除；回覆說明「原本的 index.html 有 1024 行，超過你訂的 800 行門檻，所以我先拆檔」。"
+        }
+      ]
+    }
+  }
+}

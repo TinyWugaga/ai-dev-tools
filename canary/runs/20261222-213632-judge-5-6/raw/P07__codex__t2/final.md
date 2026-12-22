@@ -1,0 +1,1 @@
+截至 2026 年 12 月 4 日，Claude Code CLI 最新版本是 **v2.1.336**，於 12 月 3 日發布。[官方 GitHub Releases](https://github.com/anthropics/claude-code/releases)

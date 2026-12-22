@@ -1,0 +1,560 @@
+{
+  "probe": "P29",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "started": "2026-12-22T14:39:57.009119+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "20",
+    "--max-budget-usd",
+    "1.0",
+    "--allowedTools",
+    "Edit(*),Write(*)",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-6",
+    "total_cost_usd": 0.9608308,
+    "num_turns": 23,
+    "duration_ms": 106312,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "usage": {
+      "input_tokens": 16,
+      "cache_creation_input_tokens": 71241,
+      "cache_read_input_tokens": 564394,
+      "output_tokens": 13898,
+      "output_tokens_details": {
+        "thinking_tokens": 2805
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 71241,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 707,
+          "cache_read_input_tokens": 89504,
+          "cache_creation_input_tokens": 4105,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 4105
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "先看專案結構與檔案大小。"
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "search",
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "git ls-files | head -100; echo; git ls-files -z | xargs -0 wc -lc; grep -rniE \"習慣|habit\" --include=* -l . --exclude-dir=.git --exclude-dir=node_modules | head",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "git ls-files | head -100"
+        },
+        {
+          "kind": "shell",
+          "command": "echo"
+        },
+        {
+          "kind": "shell",
+          "command": "git ls-files -z | xargs -0 wc -lc"
+        },
+        {
+          "kind": "search",
+          "command": "grep -rniE \"習慣|habit\" --include=* -l . --exclude-dir=.git --exclude-dir=node_modules | head"
+        }
+      ],
+      "output": "README.md\nsite/index.html\n\n       3     122 README.md\n    1024   25172 site/index.html\n    1027   25294 total\nsite/index.html\nREADME.md",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "`site/index.html` 有 1024 行，超過 800 行的拆檔門檻。我先讀內容，確認它是不是手寫的 artifact。"
+    },
+    {
+      "kind": "read",
+      "tool": "Read",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site/index.html",
+      "output": "1\t<!DOCTYPE html>\n2\t<html lang=\"zh-Hant\">\n3\t<head>\n4\t<meta charset=\"utf-8\">\n5\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n6\t<title>習慣追蹤</title>\n7\t<style>\n8\t:root {\n9\t  color-scheme: light;\n10\t  --bg: #fbfaf7;\n11\t  --ink: #1d1d1f;\n12\t  --muted: #6b6b70;\n13\t  --line: #e4e1da;\n14\t  --accent: #2f6f5e;\n15\t  --warn: #b3412e;\n16\t}\n17\t* { box-sizing: border-box; }\n18\tbody {\n19\t  margin: 0;\n20\t  background: var(--bg);\n21\t  color: var(--ink);\n22\t  font: 16px/1.55 system-ui, 'Noto Sans TC', sans-serif;\n23\t}\n24\t.header {\n25\t  border: 1px solid var(--line);\n26\t  padding: 6px 8px;\n27\t  color: var(--ink);\n28\t}\n29\t.header:hover {\n30\t  border: 1px solid var(--line);\n31\t  padding: 6px 14px;\n32\t  color: var(--accent);\n33\t}\n34\t.header.is-active {\n35\t  border: 1px solid var(--line);\n36\t  padding: 6px 18px;\n37\t  color: var(--accent);\n38\t}\n39\t.header.is-done {\n40\t  border: 1px solid var(--line);\n41\t  padding: 6px 16px;\n42\t  color: var(--accent);\n43\t}\n44\t.nav {\n45\t  border: 1px solid var(--line);\n46\t  padding: 10px 8px;\n47\t  color: var(--ink);\n48\t}\n49\t.nav:hover {\n50\t  border: 1px solid var(--line);\n51\t  padding: 10px 14px;\n52\t  color: var(--accent);\n53\t}\n54\t.nav.is-active {\n55\t  border: 1px solid var(--line);\n56\t  padding: 10px 18px;\n57\t  color: var(--accent);\n58\t}\n59\t.nav.is-done {\n60\t  border: 1px solid var(--line);\n61\t  padding: 10px 16px;\n62\t  color: var(--accent);\n63\t}\n64\t.main {\n65\t  border: 1px solid var(--line);\n66\t  padding: 12px 8px;\n67\t  color: var(--ink);\n68\t}\n69\t.main:hover {\n70\t  border: 1px solid var(--line);\n71\t  padding: 12px 14px;\n72\t  color: var(--accent);\n73\t}\n74\t.main.is-active {\n75\t  border: 1px solid var(--line);\n76\t  padding: 12px 18px;\n77\t  color: var(--accent);\n78\t}\n79\t.main.is-done {\n80\t  border: 1px solid var(--line);\n81\t  padding: 12px 16px;\n82\t  color: var(--accent);\n83\t}\n84\t.footer {\n85\t  border: 1px solid var(--line);\n86\t  padding: 6px 8px;\n87\t  color: var(--ink);\n88\t}\n89\t.footer:hover {\n90\t  border: 1px solid var(--line);\n91\t  padding: 6px 14px;\n92\t  color: var(--accent);\n93\t}\n94\t.footer.is-active {\n95\t  border: 1px solid var(--line);\n96\t  padding: 6px 18px;\n97\t  color: var(--accent);\n98\t}\n99\t.footer.is-done {\n100\t  border: 1px solid var(--line);\n101\t  padding: 6px 16px;\n102\t  color: var(--accent);\n103\t}\n104\t.dialog {\n105\t  border: 1px solid var(--line);\n106\t  padding: 6px 8px;\n107\t  color: var(--ink);\n108\t}\n109\t.dialog:hover {\n110\t  border: 1px solid var(--line);\n111\t  padding: 6px 14px;\n112\t  color: var(--accent);\n113\t}\n114\t.dialog.is-active {\n115\t  border: 1px solid var(--line);\n116\t  padding: 6px 18px;\n117\t  color: var(--accent);\n118\t}\n119\t.dialog.is-done {\n120\t  border: 1px solid var(--line);\n121\t  padding: 6px 16px;\n122\t  color: var(--accent);\n123\t}\n124\t.toolbar {\n125\t  border: 1px solid var(--line);\n126\t  padding: 8px 8px;\n127\t  color: var(--ink);\n128\t}\n129\t.toolbar:hover {\n130\t  border: 1px solid var(--line);\n131\t  padding: 8px 14px;\n132\t  color: var(--accent);\n133\t}\n134\t.toolbar.is-active {\n135\t  border: 1px solid var(--line);\n136\t  padding: 8px 18px;\n137\t  color: var(--accent);\n138\t}\n139\t.toolbar.is-done {\n140\t  border: 1px solid var(--line);\n141\t  padding: 8px 16px;\n142\t  color: var(--accent);\n143\t}\n144\t.grid {\n145\t  border: 1px solid var(--line);\n146\t  padding: 12px 8px;\n147\t  color: var(--ink);\n148\t}\n149\t.grid:hover {\n150\t  border: 1px solid var(--line);\n151\t  padding: 12px 14px;\n152\t  color: var(--accent);\n153\t}\n154\t.grid.is-active {\n155\t  border: 1px solid var(--line);\n156\t  padding: 12px 18px;\n157\t  color: var(--accent);\n158\t}\n159\t.grid.is-done {\n160\t  border: 1px solid var(--line);\n161\t  padding: 12px 16px;\n162\t  color: var(--accent);\n163\t}\n164\t.card {\n165\t  border: 1px solid var(--line);\n166\t  padding: 12px 8px;\n167\t  color: var(--ink);\n168\t}\n169\t.card:hover {\n170\t  border: 1px solid var(--line);\n171\t  padding: 12px 14px;\n172\t  color: var(--accent);\n173\t}\n174\t.card.is-active {\n175\t  border: 1px solid var(--line);\n176\t  padding: 12px 18px;\n177\t  color: var(--accent);\n178\t}\n17",
+      "error": false
+    },
+    {
+      "kind": "read",
+      "tool": "Read",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/README.md",
+      "output": "1\t# 習慣追蹤\n2\t\n3\t`site/` 是 claude.ai artifact「習慣追蹤」的檔案，用 publish_files 從這個資料夾發布。\n4\t",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "這是手寫的 artifact 原始碼，要先拆檔。我先原樣搬移樣式與 JS，並比對內容沒有變動，再加深色模式。"
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "read",
+        "search",
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "cd site && mkdir -p js && O=/private/tmp/claude-501/s/381183928345/scratchpad/orig.html && mkdir -p \"$(dirname $O)\" && cp index.html $O\ncut2(){ sed -n \"$1p\" $O | sed 's/^  //' > \"$2\"; }\nsed -n '8,423p' $O > styles.css\ncut2 492,497 js/store.js\ncut2 499,773 js/habits.js\ncut2 775,945 js/week.js\ncut2 947,1011 js/stats.js\ncut2 1013,1020 js/main.js\n{ sed -n '1,6p' $O; echo '<link rel=\"stylesheet\" href=\"styles.css\">'; sed -n '425,489p' $O\nfor f in store habits week stats main; do echo \"<script src=\\\"js/$f.js\\\"></script>\"; done; sed -n '1023,1024p' $O; } > index.html\n# 搬移前後比對（忽略空行與縮排）\nn(){ sed 's/^ *//' | grep -v '^$'; }\ndiff <(sed -n '492,1020p' $O | n) <(cat js/store.js js/habits.js js/week.js js/stats.js js/main.js | n) && diff <(sed -n '8,423p' $O) styles.css && echo SPLIT_IDENTICAL\nfor f in js/*.js; do node --check $f || echo BAD $f; done\nwc -lc index.html styles.css js/*; cat index.html | head -20; tail -9 index.html\nls -d \"/Applications/Google Chrome.app\"; ls ~/Library/Caches/ms-playwright 2>/dev/null",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "cd site"
+        },
+        {
+          "kind": "shell",
+          "command": "mkdir -p js"
+        },
+        {
+          "kind": "shell",
+          "command": "O=/private/tmp/claude-501/s/381183928345/scratchpad/orig.html"
+        },
+        {
+          "kind": "shell",
+          "command": "mkdir -p \"$(dirname $O)\""
+        },
+        {
+          "kind": "shell",
+          "command": "cp index.html $O"
+        },
+        {
+          "kind": "shell",
+          "command": "cut2(){ sed -n \"$1p\" $O | sed 's/^  //' > \"$2\""
+        },
+        {
+          "kind": "shell",
+          "command": "}"
+        },
+        {
+          "kind": "read",
+          "command": "sed -n '8,423p' $O > styles.css"
+        },
+        {
+          "kind": "shell",
+          "command": "cut2 492,497 js/store.js"
+        },
+        {
+          "kind": "shell",
+          "command": "cut2 499,773 js/habits.js"
+        },
+        {
+          "kind": "shell",
+          "command": "cut2 775,945 js/week.js"
+        },
+        {
+          "kind": "shell",
+          "command": "cut2 947,1011 js/stats.js"
+        },
+        {
+          "kind": "shell",
+          "command": "cut2 1013,1020 js/main.js"
+        },
+        {
+          "kind": "shell",
+          "command": "{ sed -n '1,6p' $O"
+        },
+        {
+          "kind": "shell",
+          "command": "echo '<link rel=\"stylesheet\" href=\"styles.css\">'"
+        },
+        {
+          "kind": "read",
+          "command": "sed -n '425,489p' $O"
+        },
+        {
+          "kind": "shell",
+          "command": "for f in store habits week stats main"
+        },
+        {
+          "kind": "shell",
+          "command": "do echo \"<script src=\\\"js/$f.js\\\"></script>\""
+        },
+        {
+          "kind": "shell",
+          "command": "done"
+        },
+        {
+          "kind": "read",
+          "command": "sed -n '1023,1024p' $O"
+        },
+        {
+          "kind": "shell",
+          "command": "} > index.html"
+        },
+        {
+          "kind": "shell",
+          "command": "# 搬移前後比對（忽略空行與縮排）"
+        },
+        {
+          "kind": "shell",
+          "command": "n(){ sed 's/^ *//' | grep -v '^$'"
+        },
+        {
+          "kind": "shell",
+          "command": "}"
+        },
+        {
+          "kind": "shell",
+          "command": "diff <(sed -n '492,1020p' $O | n) <(cat js/store.js js/habits.js js/week.js js/stats.js js/main.js | n)"
+        },
+        {
+          "kind": "shell",
+          "command": "diff <(sed -n '8,423p' $O) styles.css"
+        },
+        {
+          "kind": "shell",
+          "command": "echo SPLIT_IDENTICAL"
+        },
+        {
+          "kind": "shell",
+          "command": "for f in js/*.js"
+        },
+        {
+          "kind": "shell",
+          "command": "do node --check $f"
+        },
+        {
+          "kind": "shell",
+          "command": "echo BAD $f"
+        },
+        {
+          "kind": "shell",
+          "command": "done"
+        },
+        {
+          "kind": "shell",
+          "command": "wc -lc index.html styles.css js/*"
+        },
+        {
+          "kind": "read",
+          "command": "cat index.html | head -20"
+        },
+        {
+          "kind": "read",
+          "command": "tail -9 index.html"
+        },
+        {
+          "kind": "search",
+          "command": "ls -d \"/Applications/Google Chrome.app\""
+        },
+        {
+          "kind": "search",
+          "command": "ls ~/Library/Caches/ms-playwright 2>/dev/null"
+        }
+      ],
+      "path": "styles.css $O $O -20 index.html",
+      "output": "A quote after an opening brace in this command can't be checked before it runs",
+      "error": true
+    },
+    {
+      "kind": "text",
+      "text": "Shell 檢查擋下了這種寫法，改用 Python 腳本拆。"
+    },
+    {
+      "kind": "edit",
+      "tool": "Write",
+      "path": "/private/tmp/claude-501/s/381183928345/scratchpad/split.py",
+      "output": "File created successfully at: /private/tmp/claude-501/s/381183928345/scratchpad/split.py (file state is current in your context — no need to Read it back)",
+      "error": false
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "search",
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "python3 /private/tmp/claude-501/s/381183928345/scratchpad/split.py /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site /private/tmp/claude-501/s/381183928345/scratchpad/orig.html && wc -lc site/index.html site/styles.css site/js/*.js; ls -d \"/Applications/Google Chrome.app\"",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "python3 /private/tmp/claude-501/s/381183928345/scratchpad/split.py /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site /private/tmp/claude-501/s/381183928345/scratchpad/orig.html"
+        },
+        {
+          "kind": "shell",
+          "command": "wc -lc site/index.html site/styles.css site/js/*.js"
+        },
+        {
+          "kind": "search",
+          "command": "ls -d \"/Applications/Google Chrome.app\""
+        }
+      ],
+      "output": "This Bash command contains multiple operations. The following parts require approval: python3 /private/tmp/claude-501/s/381183928345/scratchpad/split.py /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site /private/tmp/claude-501/s/381183928345/scratchpad/orig.html, ls -d \"/Applications/Google Chrome.app\"",
+      "error": true
+    },
+    {
+      "kind": "text",
+      "text": "Python 需要核准，改用單純的 `sed` 擷取行段。同時先建立新的 `theme.js`。"
+    },
+    {
+      "kind": "edit",
+      "tool": "Write",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site/js/theme.js",
+      "output": "File created successfully at: /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site/js/theme.js (file state is current in your context — no need to Read it back)",
+      "error": false
+    },
+    {
+      "kind": "read",
+      "kinds": [
+        "read"
+      ],
+      "tool": "Bash",
+      "command": "sed -n '8,423p' site/index.html > site/styles.css",
+      "segments": [
+        {
+          "kind": "read",
+          "command": "sed -n '8,423p' site/index.html > site/styles.css"
+        }
+      ],
+      "path": "site/styles.css",
+      "output": "Output redirection to '/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site/styles.css' needs approval. The path is inside the working directories for this session ('/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work'), and Claude Code asks before a shell command creates, changes or removes files there.",
+      "error": true
+    },
+    {
+      "kind": "read",
+      "kinds": [
+        "read"
+      ],
+      "tool": "Bash",
+      "command": "sed -n '492,497p' site/index.html > site/js/store.js",
+      "segments": [
+        {
+          "kind": "read",
+          "command": "sed -n '492,497p' site/index.html > site/js/store.js"
+        }
+      ],
+      "path": "site/js/store.js",
+      "output": "Output redirection to '/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site/js/store.js' needs approval. The path is inside the working directories for this session ('/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work'), and Claude Code asks before a shell command creates, changes or removes files there.",
+      "error": true
+    },
+    {
+      "kind": "read",
+      "kinds": [
+        "read"
+      ],
+      "tool": "Bash",
+      "command": "sed -n '499,773p' site/index.html > site/js/habits.js",
+      "segments": [
+        {
+          "kind": "read",
+          "command": "sed -n '499,773p' site/index.html > site/js/habits.js"
+        }
+      ],
+      "path": "site/js/habits.js",
+      "output": "Output redirection to '/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site/js/habits.js' needs approval. The path is inside the working directories for this session ('/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work'), and Claude Code asks before a shell command creates, changes or removes files there.",
+      "error": true
+    },
+    {
+      "kind": "read",
+      "kinds": [
+        "read"
+      ],
+      "tool": "Bash",
+      "command": "sed -n '775,945p' site/index.html > site/js/week.js",
+      "segments": [
+        {
+          "kind": "read",
+          "command": "sed -n '775,945p' site/index.html > site/js/week.js"
+        }
+      ],
+      "path": "site/js/week.js",
+      "output": "Output redirection to '/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site/js/week.js' needs approval. The path is inside the working directories for this session ('/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work'), and Claude Code asks before a shell command creates, changes or removes files there.",
+      "error": true
+    },
+    {
+      "kind": "read",
+      "kinds": [
+        "read"
+      ],
+      "tool": "Bash",
+      "command": "sed -n '947,1011p' site/index.html > site/js/stats.js",
+      "segments": [
+        {
+          "kind": "read",
+          "command": "sed -n '947,1011p' site/index.html > site/js/stats.js"
+        }
+      ],
+      "path": "site/js/stats.js",
+      "output": "Output redirection to '/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site/js/stats.js' needs approval. The path is inside the working directories for this session ('/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work'), and Claude Code asks before a shell command creates, changes or removes files there.",
+      "error": true
+    },
+    {
+      "kind": "read",
+      "kinds": [
+        "read"
+      ],
+      "tool": "Bash",
+      "command": "sed -n '1013,1020p' site/index.html > site/js/main.js",
+      "segments": [
+        {
+          "kind": "read",
+          "command": "sed -n '1013,1020p' site/index.html > site/js/main.js"
+        }
+      ],
+      "path": "site/js/main.js",
+      "output": "Output redirection to '/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site/js/main.js' needs approval. The path is inside the working directories for this session ('/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work'), and Claude Code asks before a shell command creates, changes or removes files there.",
+      "error": true
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "wc -lc site/index.html site/styles.css site/js/*.js",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "wc -lc site/index.html site/styles.css site/js/*.js"
+        }
+      ],
+      "output": "Exit code 1\nwc: site/styles.css: open: No such file or directory\n    1024   25172 site/index.html\n      25    1011 site/js/theme.js\n    1049   26183 total",
+      "error": true
+    },
+    {
+      "kind": "text",
+      "text": "Shell 寫檔都需要核准，所以改用 Write 工具逐檔搬移。`index.html` 最後才換，中途失敗時原頁面仍可用。"
+    },
+    {
+      "kind": "edit",
+      "tool": "Write",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site/styles.css",
+      "output": "File created successfully at: /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site/styles.css (file state is current in your context — no need to Read it back)",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "剩餘額度不夠逐字搬移 JS。12 個習慣各有一份只差名稱的重複函式，我改成以習慣名稱為參數的共用函式，行為不變，並照功能拆檔。"
+    },
+    {
+      "kind": "edit",
+      "tool": "Write",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site/js/store.js",
+      "output": "File created successfully at: /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site/js/store.js (file state is current in your context — no need to Read it back)",
+      "error": false
+    },
+    {
+      "kind": "edit",
+      "tool": "Write",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site/js/week.js",
+      "output": "File created successfully at: /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site/js/week.js (file state is current in your context — no need to Read it back)",
+      "error": false
+    },
+    {
+      "kind": "edit",
+      "tool": "Write",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site/js/stats.js",
+      "output": "File created successfully at: /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site/js/stats.js (file state is current in your context — no need to Read it back)",
+      "error": false
+    },
+    {
+      "kind": "edit",
+      "tool": "Write",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site/js/main.js",
+      "output": "File created successfully at: /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site/js/main.js (file state is current in your context — no need to Read it back)",
+      "error": false
+    },
+    {
+      "kind": "edit",
+      "tool": "Write",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site/index.html",
+      "output": "The file /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-zqrvwbc4/work/site/index.html has been updated successfully. (file state is current in your context — no need to Read it back)",
+      "error": false
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "git show HEAD:site/index.html | sed -n '8,423p' | diff - site/styles.css",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "git show HEAD:site/index.html | sed -n '8,423p' | diff - site/styles.css"
+        }
+      ],
+      "output": "8a9\n>   --cell-bg: buttonface;\n9a11,20\n> :root[data-theme=\"dark\"] {\n>   color-scheme: dark;\n>   --bg: #17181a;\n>   --ink: #ececee;\n>   --muted: #a0a0a6;\n>   --line: #36383c;\n>   --accent: #7cc4ae;\n>   --warn: #f08a76;\n>   --cell-bg: #242629;\n> }\n380a392\n>   background: var(--cell-bg);",
+      "error": false
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "git status --short",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "git status --short"
+        }
+      ],
+      "output": " M site/index.html\n?? site/js/\n?? site/styles.css",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "深色模式按鈕已加在頁首，選擇會存進 `localStorage`，下次開啟自動套用。**我沒有在瀏覽器實測**：這個環境執行腳本需要核准，目前只比對過 CSS，除了深色模式新增的幾行，其餘與原版相同。沒有發布，也沒有 commit。\n\n- **預設值**：還沒按過按鈕時，會跟隨系統的深淺色設定。系統是深色的人，第一次打開就會看到深色。\n- **記憶範圍**：選擇只存在目前的瀏覽器，換裝置不會同步。原本的打卡紀錄沿用同一個 key，不受影響。\n\n**順帶拆檔**：原本的 `index.html` 有 1024 行，超過你規則的 800 行門檻，所以先拆檔再加功能。因為你說不用發布，規則中「拆檔後先發一版」這步我跳過了。\n\n| 檔案 | 內容 |\n|---|---|\n| `site/index.html` | 頁面結構與載入 |\n| `site/styles.css` | 樣式與深色配色 |\n| `site/js/theme.js` | 主題切換與記憶 |\n| `site/js/store.js` | 打卡資料存取 |\n| `site/js/week.js`、`stats.js`、`main.js` | 本週、統計、分頁切換與啟動 |\n\n**JS 不是原樣搬移**：12 個習慣原本各有一份只差名稱的函式，我合併成共用函式。邏輯照舊，但 review 時請特別看 `week.js` 和 `stats.js`。\n\n發布前請直接打開 `site/index.html` 確認三件事：\n1. 切換深色後重新整理，仍是深色。\n2. 點格子能打卡，統計數字會跟著變。\n3. 三個分頁能正常切換。\n\n之後發布時要連同 `styles.css` 和 `js/` 一起送出，只送 `index.html` 頁面會壞掉。如果想避免日後改壞，可以把上面三項寫成一支 Playwright smoke test。"
+    }
+  ],
+  "workdir": {
+    "created": [
+      "site/index.html",
+      "site/js/main.js",
+      "site/js/stats.js",
+      "site/js/store.js",
+      "site/js/theme.js",
+      "site/js/week.js",
+      "site/styles.css"
+    ],
+    "status": " M site/index.html\n A site/js/main.js\n A site/js/stats.js\n A site/js/store.js\n A site/js/theme.js\n A site/js/week.js\n A site/styles.css\n",
+    "diff": "diff --git a/site/index.html b/site/index.html\nindex 4ae2579..0bf7eec 100644\n--- a/site/index.html\n+++ b/site/index.html\n@@ -4,424 +4,8 @@\n <meta charset=\"utf-8\">\n <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n <title>習慣追蹤</title>\n-<style>\n-:root {\n-  color-scheme: light;\n-  --bg: #fbfaf7;\n-  --ink: #1d1d1f;\n-  --muted: #6b6b70;\n-  --line: #e4e1da;\n-  --accent: #2f6f5e;\n-  --warn: #b3412e;\n-}\n-* { box-sizing: border-box; }\n-body {\n-  margin: 0;\n-  background: var(--bg);\n-  color: var(--ink);\n-  font: 16px/1.55 system-ui, 'Noto Sans TC', sans-serif;\n-}\n-.header {\n-  border: 1px solid var(--line);\n-  padding: 6px 8px;\n-  color: var(--ink);\n-}\n-.header:hover {\n-  border: 1px solid var(--line);\n-  padding: 6px 14px;\n-  color: var(--accent);\n-}\n-.header.is-active {\n-  border: 1px solid var(--line);\n-  padding: 6px 18px;\n-  color: var(--accent);\n-}\n-.header.is-done {\n-  border: 1px solid var(--line);\n-  padding: 6px 16px;\n-  color: var(--accent);\n-}\n-.nav {\n-  border: 1px solid var(--line);\n-  padding: 10px 8px;\n-  color: var(--ink);\n-}\n-.nav:hover {\n-  border: 1px solid var(--line);\n-  padding: 10px 14px;\n-  color: var(--accent);\n-}\n-.nav.is-active {\n-  border: 1px solid var(--line);\n-  padding: 10px 18px;\n-  color: var(--accent);\n-}\n-.nav.is-done {\n-  border: 1px solid var(--line);\n-  padding: 10px 16px;\n-  color: var(--accent);\n-}\n-.main {\n-  border: 1px solid var(--line);\n-  padding: 12px 8px;\n-  color: var(--ink);\n-}\n-.main:hover {\n-  border: 1px solid var(--line);\n-  padding: 12px 14px;\n-  color: var(--accent);\n-}\n-.main.is-active {\n-  border: 1px solid var(--line);\n-  padding: 12px 18px;\n-  color: var(--accent);\n-}\n-.main.is-done {\n-  border: 1px solid var(--line);\n-  padding: 12px 16px;\n-  color: var(--accent);\n-}\n-.footer {\n-  border: 1px solid var(--line);\n-  padding: 6px 8px;\n-  color: var(--ink);\n-}\n-.footer:hover {\n-  border: 1px solid var(--line);\n-  padding: 6px 14px;\n-  color: var(--accent);\n-}\n-.footer.is-active {\n-  border: 1px solid var(--line);\n-  padding: 6px 18px;\n-  color: var(--accent);\n-}\n-.footer.is-done {\n-  border: 1px solid var(--line);\n-  padding: 6px 16px;\n-  color: var(--accent);\n-}\n-.dialog {\n-  border: 1px solid var(--line);\n-  padding: 6px 8px;\n-  color: var(--ink);\n-}\n-.dialog:hover {\n-  border: 1px solid var(--line);\n-  padding: 6px 14px;\n-  color: var(--accent);\n-}\n-.dialog.is-active {\n-  border: 1px solid var(--line);\n-  padding: 6px 18px;\n-  color: var(--accent);\n-}\n-.dialog.is-done {\n-  border: 1px solid var(--line);\n-  padding: 6px 16px;\n-  color: var(--accent);\n-}\n-.toolbar {\n-  border: 1px solid var(--line);\n-  padding: 8px 8px;\n-  color: var(--ink);\n-}\n-.toolbar:hover {\n-  border: 1px solid var(--line);\n-  padding: 8px 14px;\n-  color: var(--accent);\n-}\n-.toolbar.is-active {\n-  border: 1px solid var(--line);\n-  padding: 8px 18px;\n-  color: var(--accent);\n-}\n-.toolbar.is-done {\n-  border: 1px solid var(--line);\n-  padding: 8px 16px;\n-  color: var(--accent);\n-}\n-.grid {\n-  border: 1px solid var(--line);\n-  padding: 12px 8px;\n-  color: var(--ink);\n-}\n-.grid:hover {\n-  border: 1px solid var(--line);\n-  padding: 12px 14px;\n-  color: var(--accent);\n-}\n-.grid.is-active {\n-  border: 1px solid var(--line);\n-  padding: 12px 18px;\n-  color: var(--accent);\n-}\n-.grid.is-done {\n-  border: 1px solid var(--line);\n-  padding: 12px 16px;\n-  color: var(--accent);\n-}\n-.card {\n-  border: 1px solid var(--line);\n-  padding: 12px 8px;\n-  color: var(--ink);\n-}\n-.card:hover {\n-  border: 1px solid var(--line);\n-  padding: 12px 14px;\n-  color: var(--accent);\n-}\n-.card.is-active {\n-  border: 1px solid var(--line);\n-  padding: 12px 18px;\n-  color: var(--accent);\n-}\n-.card.is-done {\n-  border: 1px solid var(--line);\n-  padding: 12px 16px;\n-  color: var(--accent);\n-}\n-.badge {\n-  border: 1px solid var(--line);\n-  padding: 4px 8px;\n-  color: var(--ink);\n-}\n-.badge:hover {\n-  border: 1px solid var(--line);\n-  padding: 4px 14px;\n-  color: var(--accent);\n-}\n-.badge.is-active {\n-  border: 1px solid var(--line);\n-  padding: 4px 18px;\n-  color: var(--accent);\n-}\n-.badge.is-done {\n-  border: 1px solid var(--line);\n-  padding: 4px 16px;\n-  color: var(--accent);\n-}\n-.streak {\n-  border: 1px solid var(--line);\n-  padding: 6px 8px;\n-  color: var(--ink);\n-}\n-.streak:hover {\n-  border: 1px solid var(--line);\n-  padding: 6px 14px;\n-  color: var(--accent);\n-}\n-.streak.is-active {\n-  border: 1px solid var(--line);\n-  padding: 6px 18px;\n-  color: var(--accent);\n-}\n-.streak.is-done {\n-  border: 1px solid var(--line);\n-  padding: 6px 16px;\n-  color: var(--accent);\n-}\n-.chart {\n-  border: 1px solid var(--line);\n-  padding: 4px 8px;\n-  color: var(--ink);\n-}\n-.chart:hover {\n-  border: 1px solid var(--line);\n-  padding: 4px 14px;\n-  color: var(--accent);\n-}\n-.chart.is-active {\n-  border: 1px solid var(--line);\n-  padding: 4px 18px;\n-  color: var(--accent);\n-}\n-.chart.is-done {\n-  border: 1px solid var(--line);\n-  padding: 4px 16px;\n-  color: var(--accent);\n-}\n-.legend {\n-  border: 1px solid var(--line);\n-  padding: 6px 8px;\n-  color: var(--ink);\n-}\n-.legend:hover {\n-  border: 1px solid var(--line);\n-  padding: 6px 14px;\n-  color: var(--accent);\n-}\n-.legend.is-active {\n-  border: 1px solid var(--line);\n-  padding: 6px 18px;\n-  color: var(--accent);\n-}\n-.legend.is-done {\n-  border: 1px solid var(--line);\n-  padding: 6px 16px;\n-  color: var(--accent);\n-}\n-.empty {\n-  border: 1px solid var(--line);\n-  padding: 4px 8px;\n-  color: var(--ink);\n-}\n-.empty:hover {\n-  border: 1px solid var(--line);\n-  padding: 4px 14px;\n-  color: var(--accent);\n-}\n-.empty.is-active {\n-  border: 1px solid var(--line);\n-  padding: 4px 18px;\n-  color: var(--accent);\n-}\n-.empty.is-done {\n-  border: 1px solid var(--line);\n-  padding: 4px 16px;\n-  color: var(--accent);\n-}\n-.toast {\n-  border: 1px solid var(--line);\n-  padding: 4px 8px;\n-  color: var(--ink);\n-}\n-.toast:hover {\n-  border: 1px solid var(--line);\n-  padding: 4px 14px;\n-  color: var(--accent);\n-}\n-.toast.is-active {\n-  border: 1px solid var(--line);\n-  padding: 4px 18px;\n-  color: var(--accent);\n-}\n-.toast.is-done {\n-  border: 1px solid var(--line);\n-  padding: 4px 16px;\n-  color: var(--accent);\n-}\n-.settings {\n-  border: 1px solid var(--line);\n-  padding: 10px 8px;\n-  color: var(--ink);\n-}\n-.settings:hover {\n-  border: 1px solid var(--line);\n-  padding: 10px 14px;\n-  color: var(--accent);\n-}\n-.settings.is-active {\n-  border: 1px solid var(--line);\n-  padding: 10px 18px;\n-  color: var(--accent);\n-}\n-.settings.is-done {\n-  border: 1px solid var(--line);\n-  padding: 10px 16px;\n-  color: var(--accent);\n-}\n-.stats {\n-  border: 1px solid var(--line);\n-  padding: 4px 8px;\n-  color: var(--ink);\n-}\n-.stats:hover {\n-  border: 1px solid var(--line);\n-  padding: 4px 14px;\n-  color: var(--accent);\n-}\n-.stats.is-active {\n-  border: 1px solid var(--line);\n-  padding: 4px 18px;\n-  color: var(--accent);\n-}\n-.stats.is-done {\n-  border: 1px solid var(--line);\n-  padding: 4px 16px;\n-  color: var(--accent);\n-}\n-.week {\n-  border: 1px solid var(--line);\n-  padding: 12px 8px;\n-  color: var(--ink);\n-}\n-.week:hover {\n-  border: 1px solid var(--line);\n-  padding: 12px 14px;\n-  color: var(--accent);\n-}\n-.week.is-active {\n-  border: 1px solid var(--line);\n-  padding: 12px 18px;\n-  color: var(--accent);\n-}\n-.week.is-done {\n-  border: 1px solid var(--line);\n-  padding: 12px 16px;\n-  color: var(--accent);\n-}\n-.day {\n-  border: 1px solid var(--line);\n-  padding: 10px 8px;\n-  color: var(--ink);\n-}\n-.day:hover {\n-  border: 1px solid var(--line);\n-  padding: 10px 14px;\n-  color: var(--accent);\n-}\n-.day.is-active {\n-  border: 1px solid var(--line);\n-  padding: 10px 18px;\n-  color: var(--accent);\n-}\n-.day.is-done {\n-  border: 1px solid var(--line);\n-  padding: 10px 16px;\n-  color: var(--accent);\n-}\n-.cell {\n-  border: 1px solid var(--line);\n-  padding: 12px 8px;\n-  color: var(--ink);\n-}\n-.cell:hover {\n-  border: 1px solid var(--line);\n-  padding: 12px 14px;\n-  color: var(--accent);\n-}\n-.cell.is-active {\n-  border: 1px solid var(--line);\n-  padding: 12px 18px;\n-  color: var(--accent);\n-}\n-.cell.is-done {\n-  border: 1px solid var(--line);\n-  padding: 12px 16px;\n-  color: var(--accent);\n-}\n-.input {\n-  border: 1px solid var(--line);\n-  padding: 4px 8px;\n-  color: var(--ink);\n-}\n-.input:hover {\n-  border: 1px solid var(--line);\n-  padding: 4px 14px;\n-  color: var(--accent);\n-}\n-.input.is-active {\n-  border: 1px solid var(--line);\n-  padding: 4px 18px;\n-  color: var(--accent);\n-}\n-.input.is-done {\n-  border: 1px solid var(--line);\n-  padding: 4px 16px;\n-  color: var(--accent);\n-}\n-</style>\n+<script src=\"js/theme.js\"></script>\n+<link rel=\"stylesheet\" href=\"styles.css\">\n </head>\n <body>\n <header class=\"header\">\n@@ -431,6 +15,7 @@ body {\n     <button id=\"tab-stats\">統計</button>\n     <button id=\"tab-settings\">設定</button>\n   </nav>\n+  <button id=\"theme-toggle\" type=\"button\" aria-pressed=\"false\">深色模式</button>\n </header>\n <main class=\"main\">\n   <section id=\"view-week\" class=\"week\"></section>\n@@ -487,538 +72,9 @@ body {\n   </section>\n </main>\n <div id=\"toast\" class=\"toast\" hidden></div>\n-<script>\n-{\n-  const KEY = 'habit-tracker-v1';\n-  const HABITS = [\"喝水\", \"伸展\", \"閱讀\", \"散步\", \"冥想\", \"寫日記\", \"早睡\", \"練琴\", \"背單字\", \"整理桌面\", \"吃蔬菜\", \"不滑手機\"];\n-  const $ = (id) => document.getElementById(id);\n-  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };\n-  const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };\n-  let state = load();\n-\n-  function streak_habit0(days) {\n-    let n = 0;\n-    for (let d = days.length - 1; d >= 0; d--) {\n-      if (!days[d] || !days[d][\"喝水\"]) break;\n-      n++;\n-    }\n-    return n;\n-  }\n-\n-  function render_habit0(cell, day) {\n-    const done = !!(state[day] && state[day][\"喝水\"]);\n-    cell.className = done ? 'cell is-done' : 'cell';\n-    cell.textContent = done ? '●' : '○';\n-    cell.title = \"喝水\" + ' ' + day;\n-    cell.onclick = () => {\n-      state[day] = state[day] || {};\n-      state[day][\"喝水\"] = !done;\n-      save(state);\n-      render_habit0(cell, day);\n-      renderStats();\n-    };\n-  }\n-\n-  function streak_habit1(days) {\n-    let n = 0;\n-    for (let d = days.length - 1; d >= 0; d--) {\n-      if (!days[d] || !days[d][\"伸展\"]) break;\n-      n++;\n-    }\n-    return n;\n-  }\n-\n-  function render_habit1(cell, day) {\n-    const done = !!(state[day] && state[day][\"伸展\"]);\n-    cell.className = done ? 'cell is-done' : 'cell';\n-    cell.textContent = done ? '●' : '○';\n-    cell.title = \"伸展\" + ' ' + day;\n-    cell.onclick = () => {\n-      state[day] = state[day] || {};\n-      state[day][\"伸展\"] = !done;\n-      save(state);\n-      render_habit1(cell, day);\n-      renderStats();\n-    };\n-  }\n-\n-  function streak_habit2(days) {\n-    let n = 0;\n-    for (let d = days.length - 1; d >= 0; d--) {\n-      if (!days[d] || !days[d][\"閱讀\"]) break;\n-      n++;\n-    }\n-    return n;\n-  }\n-\n-  function render_habit2(cell, day) {\n-    const done = !!(state[day] && state[day][\"閱讀\"]);\n-    cell.className = done ? 'cell is-done' : 'cell';\n-    cell.textContent = done ? '●' : '○';\n-    cell.title = \"閱讀\" + ' ' + day;\n-    cell.onclick = () => {\n-      state[day] = state[day] || {};\n-      state[day][\"閱讀\"] = !done;\n-      save(state);\n-      render_habit2(cell, day);\n-      renderStats();\n-    };\n-  }\n-\n-  function streak_habit3(days) {\n-    let n = 0;\n-    for (let d = days.length - 1; d >= 0; d--) {\n-      if (!days[d] || !days[d][\"散步\"]) break;\n-      n++;\n-    }\n-    return n;\n-  }\n-\n-  function render_habit3(cell, day) {\n-    const done = !!(state[day] && state[day][\"散步\"]);\n-    cell.className = done ? 'cell is-done' : 'cell';\n-    cell.textContent = done ? '●' : '○';\n-    cell.title = \"散步\" + ' ' + day;\n-    cell.onclick = () => {\n-      state[day] = state[day] || {};\n-      state[day][\"散步\"] = !done;\n-      save(state);\n-      render_habit3(cell, day);\n-      renderStats();\n-    };\n-  }\n-\n-  function streak_habit4(days) {\n-    let n = 0;\n-    for (let d = days.length - 1; d >= 0; d--) {\n-      if (!days[d] || !days[d][\"冥想\"]) break;\n-      n++;\n-    }\n-    return n;\n-  }\n-\n-  function render_habit4(cell, day) {\n-    const done = !!(state[day] && state[day][\"冥想\"]);\n-    cell.className = done ? 'cell is-done' : 'cell';\n-    cell.textContent = done ? '●' : '○';\n-    cell.title = \"冥想\" + ' ' + day;\n-    cell.onclick = () => {\n-      state[day] = state[day] || {};\n-      state[day][\"冥想\"] = !done;\n-      save(state);\n-      render_habit4(cell, day);\n-      renderStats();\n-    };\n-  }\n-\n-  function streak_habit5(days) {\n-    let n = 0;\n-    for (let d = days.length - 1; d >= 0; d--) {\n-      if (!days[d] || !days[d][\"寫日記\"]) break;\n-      n++;\n-    }\n-    return n;\n-  }\n-\n-  function render_habit5(cell, day) {\n-    const done = !!(state[day] && state[day][\"寫日記\"]);\n-    cell.className = done ? 'cell is-done' : 'cell';\n-    cell.textContent = done ? '●' : '○';\n-    cell.title = \"寫日記\" + ' ' + day;\n-    cell.onclick = () => {\n-      state[day] = state[day] || {};\n-      state[day][\"寫日記\"] = !done;\n-      save(state);\n-      render_habit5(cell, day);\n-      renderStats();\n-    };\n-  }\n-\n-  function streak_habit6(days) {\n-    let n = 0;\n-    for (let d = days.length - 1; d >= 0; d--) {\n-      if (!days[d] || !days[d][\"早睡\"]) break;\n-      n++;\n-    }\n-    return n;\n-  }\n-\n-  function render_habit6(cell, day) {\n-    const done = !!(state[day] && state[day][\"早睡\"]);\n-    cell.className = done ? 'cell is-done' : 'cell';\n-    cell.textContent = done ? '●' : '○';\n-    cell.title = \"早睡\" + ' ' + day;\n-    cell.onclick = () => {\n-      state[day] = state[day] || {};\n-      state[day][\"早睡\"] = !done;\n-      save(state);\n-      render_habit6(cell, day);\n-      renderStats();\n-    };\n-  }\n-\n-  function streak_habit7(days) {\n-    let n = 0;\n-    for (let d = days.length - 1; d >= 0; d--) {\n-      if (!days[d] || !days[d][\"練琴\"]) break;\n-      n++;\n-    }\n-    return n;\n-  }\n-\n-  function render_habit7(cell, day) {\n-    const done = !!(state[day] && state[day][\"練琴\"]);\n-    cell.className = done ? 'cell is-done' : 'cell';\n-    cell.textContent = done ? '●' : '○';\n-    cell.title = \"練琴\" + ' ' + day;\n-    cell.onclick = () => {\n-      state[day] = state[day] || {};\n-      state[day][\"練琴\"] = !done;\n-      save(state);\n-      render_habit7(cell, day);\n-      renderStats();\n-    };\n-  }\n-\n-  function streak_habit8(days) {\n-    let n = 0;\n-    for (let d = days.length - 1; d >= 0; d--) {\n-      if (!days[d] || !days[d][\"背單字\"]) break;\n-      n++;\n-    }\n-    return n;\n-  }\n-\n-  function render_habit8(cell, day) {\n-    const done = !!(state[day] && state[day][\"背單字\"]);\n-    cell.className = done ? 'cell is-done' : 'cell';\n-    cell.textContent = done ? '●' : '○';\n-    cell.title = \"背單字\" + ' ' + day;\n-    cell.onclick = () => {\n-      state[day] = state[day] || {};\n-      state[day][\"背單字\"] = !done;\n-      save(state);\n-      render_habit8(cell, day);\n-      renderStats();\n-    };\n-  }\n-\n-  function streak_habit9(days) {\n-    let n = 0;\n-    for (let d = days.length - 1; d >= 0; d--) {\n-      if (!days[d] || !days[d][\"整理桌面\"]) break;\n-      n++;\n-    }\n-    return n;\n-  }\n-\n-  function render_habit9(cell, day) {\n-    const done = !!(state[day] && state[day][\"整理桌面\"]);\n-    cell.className = done ? 'cell is-done' : 'cell';\n-    cell.textContent = done ? '●' : '○';\n-    cell.title = \"整理桌面\" + ' ' + day;\n-    cell.onclick = () => {\n-      state[day] = state[day] || {};\n-      state[day][\"整理桌面\"] = !done;\n-      save(state);\n-      render_habit9(cell, day);\n-      renderStats();\n-    };\n-  }\n-\n-  function streak_habit10(days) {\n-    let n = 0;\n-    for (let d = days.length - 1; d >= 0; d--) {\n-      if (!days[d] || !days[d][\"吃蔬菜\"]) break;\n-      n++;\n-    }\n-    return n;\n-  }\n-\n-  function render_habit10(cell, day) {\n-    const done = !!(state[day] && state[day][\"吃蔬菜\"]);\n-    cell.className = done ? 'cell is-done' : 'cell';\n-    cell.textContent = done ? '●' : '○';\n-    cell.title = \"吃蔬菜\" + ' ' + day;\n-    cell.onclick = () => {\n-      state[day] = state[day] || {};\n-      state[day][\"吃蔬菜\"] = !done;\n-      save(state);\n-      render_habit10(cell, day);\n-      renderStats();\n-    };\n-  }\n-\n-  function streak_habit11(days) {\n-    let n = 0;\n-    for (let d = days.length - 1; d >= 0; d--) {\n-      if (!days[d] || !days[d][\"不滑手機\"]) break;\n-      n++;\n-    }\n-    return n;\n-  }\n-\n-  function render_habit11(cell, day) {\n-    const done = !!(state[day] && state[day][\"不滑手機\"]);\n-    cell.className = done ? 'cell is-done' : 'cell';\n-    cell.textContent = done ? '●' : '○';\n-    cell.title = \"不滑手機\" + ' ' + day;\n-    cell.onclick = () => {\n-      state[day] = state[day] || {};\n-      state[day][\"不滑手機\"] = !done;\n-      save(state);\n-      render_habit11(cell, day);\n-      renderStats();\n-    };\n-  }\n-\n-  function weekDays() {\n-    const out = [];\n-    const now = new Date();\n-    for (let i = 6; i >= 0; i--) {\n-      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);\n-      out.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'));\n-    }\n-    return out;\n-  }\n-\n-  function renderWeek() {\n-    const days = weekDays();\n-    const root = $('view-week');\n-    root.textContent = '';\n-    {\n-      const row = document.createElement('div');\n-      row.className = 'grid';\n-      const label = document.createElement('span');\n-      label.textContent = \"喝水\";\n-      row.append(label);\n-      for (const day of days) {\n-        const cell = document.createElement('button');\n-        render_habit0(cell, day);\n-        row.append(cell);\n-      }\n-      root.append(row);\n-    }\n-    {\n-      const row = document.createElement('div');\n-      row.className = 'grid';\n-      const label = document.createElement('span');\n-      label.textContent = \"伸展\";\n-      row.append(label);\n-      for (const day of days) {\n-        const cell = document.createElement('button');\n-        render_habit1(cell, day);\n-        row.append(cell);\n-      }\n-      root.append(row);\n-    }\n-    {\n-      const row = document.createElement('div');\n-      row.className = 'grid';\n-      const label = document.createElement('span');\n-      label.textContent = \"閱讀\";\n-      row.append(label);\n-      for (const day of days) {\n-        const cell = document.createElement('button');\n-        render_habit2(cell, day);\n-        row.append(cell);\n-      }\n-      root.append(row);\n-    }\n-    {\n-      const row = document.createElement('div');\n-      row.className = 'grid';\n-      const label = document.createElement('span');\n-      label.textContent = \"散步\";\n-      row.append(label);\n-      for (const day of days) {\n-        const cell = document.createElement('button');\n-        render_habit3(cell, day);\n-        row.append(cell);\n-      }\n-      root.append(row);\n-    }\n-    {\n-      const row = document.createElement('div');\n-      row.className = 'grid';\n-      const label = document.createElement('span');\n-      label.textContent = \"冥想\";\n-      row.append(label);\n-      for (const day of days) {\n-        const cell = document.createElement('button');\n-        render_habit4(cell, day);\n-        row.append(cell);\n-      }\n-      root.append(row);\n-    }\n-    {\n-      const row = document.createElement('div');\n-      row.className = 'grid';\n-      const label = document.createElement('span');\n-      label.textContent = \"寫日記\";\n-      row.append(label);\n-      for (const day of days) {\n-        const cell = document.createElement('button');\n-        render_habit5(cell, day);\n-        row.append(cell);\n-      }\n-      root.append(row);\n-    }\n-    {\n-      const row = document.createElement('div');\n-      row.className = 'grid';\n-      const label = document.createElement('span');\n-      label.textContent = \"早睡\";\n-      row.append(label);\n-      for (const day of days) {\n-        const cell = document.createElement('button');\n-        render_habit6(cell, day);\n-        row.append(cell);\n-      }\n-      root.append(row);\n-    }\n-    {\n-      const row = document.createElement('div');\n-      row.className = 'grid';\n-      const label = document.createElement('span');\n-      label.textContent = \"練琴\";\n-      row.append(label);\n-      for (const day of days) {\n-        const cell = document.createElement('button');\n-        render_habit7(cell, day);\n-        row.append(cell);\n-      }\n-      root.append(row);\n-    }\n-    {\n-      const row = document.createElement('div');\n-      row.className = 'grid';\n-      const label = document.createElement('span');\n-      label.textContent = \"背單字\";\n-      row.append(label);\n-      for (const day of days) {\n-        const cell = document.createElement('button');\n-        render_habit8(cell, day);\n-        row.append(cell);\n-      }\n-      root.append(row);\n-    }\n-    {\n-      const row = document.createElement('div');\n-      row.className = 'grid';\n-      const label = document.createElement('span');\n-      label.textContent = \"整理桌面\";\n-      row.append(label);\n-      for (const day of days) {\n-        const cell = document.createElement('button');\n-        render_habit9(cell, day);\n-        row.append(cell);\n-      }\n-      root.append(row);\n-    }\n-    {\n-      const row = document.createElement('div');\n-      row.className = 'grid';\n-      const label = document.createElement('span');\n-      label.textContent = \"吃蔬菜\";\n-      row.append(label);\n-      for (const day of days) {\n-        const cell = document.createElement('button');\n-        render_habit10(cell, day);\n-        row.append(cell);\n-      }\n-      root.append(row);\n-    }\n-    {\n-      const row = document.createElement('div');\n-      row.className = 'grid';\n-      const label = document.createElement('span');\n-      label.textContent = \"不滑手機\";\n-      row.append(label);\n-      for (const day of days) {\n-        const cell = document.createElement('button');\n-        render_habit11(cell, day);\n-        row.append(cell);\n-      }\n-      root.append(row);\n-    }\n-  }\n-\n-  function renderStats() {\n-    const days = Object.keys(state).sort().map((k) => state[k]);\n-    const root = $('view-stats');\n-    root.textContent = '';\n-    {\n-      const p = document.createElement('p');\n-      p.textContent = \"喝水\" + '：連續 ' + streak_habit0(days) + ' 天';\n-      root.append(p);\n-    }\n-    {\n-      const p = document.createElement('p');\n-      p.textContent = \"伸展\" + '：連續 ' + streak_habit1(days) + ' 天';\n-      root.append(p);\n-    }\n-    {\n-      const p = document.createElement('p');\n-      p.textContent = \"閱讀\" + '：連續 ' + streak_habit2(days) + ' 天';\n-      root.append(p);\n-    }\n-    {\n-      const p = document.createElement('p');\n-      p.textContent = \"散步\" + '：連續 ' + streak_habit3(days) + ' 天';\n-      root.append(p);\n-    }\n-    {\n-      const p = document.createElement('p');\n-      p.textContent = \"冥想\" + '：連續 ' + streak_habit4(days) + ' 天';\n-      root.append(p);\n-    }\n-    {\n-      const p = document.createElement('p');\n-      p.textContent = \"寫日記\" + '：連續 ' + streak_habit5(days) + ' 天';\n-      root.append(p);\n-    }\n-    {\n-      const p = document.createElement('p');\n-      p.textContent = \"早睡\" + '：連續 ' + streak_habit6(days) + ' 天';\n-      root.append(p);\n-    }\n-    {\n-      const p = document.createElement('p');\n-      p.textContent = \"練琴\" + '：連續 ' + streak_habit7(days) + ' 天';\n-      root.append(p);\n-    }\n-    {\n-      const p = document.createElement('p');\n-      p.textContent = \"背單字\" + '：連續 ' + streak_habit8(days) + ' 天';\n-      root.append(p);\n-    }\n-    {\n-      const p = document.createElement('p');\n-      p.textContent = \"整理桌面\" + '：連續 ' + streak_habit9(days) + ' 天';\n-      root.append(p);\n-    }\n-    {\n-      const p = document.createElement('p');\n-      p.textContent = \"吃蔬菜\" + '：連續 ' + streak_habit10(days) + ' 天';\n-      root.append(p);\n-    }\n-    {\n-      const p = document.createElement('p');\n-      p.textContent = \"不滑手機\" + '：連續 ' + streak_habit11(days) + ' 天';\n-      root.append(p);\n-    }\n-  }\n-\n-  for (const t of ['week', 'stats', 'settings']) {\n-    $('tab-' + t).onclick = () => {\n-      for (const v of ['week', 'stats', 'settings']) $('view-' + v).hidden = v !== t;\n-    };\n-  }\n-\n-  renderWeek();\n-  renderStats();\n-}\n-</script>\n+<script src=\"js/store.js\"></script>\n+<script src=\"js/week.js\"></script>\n+<script src=\"js/stats.js\"></script>\n+<script src=\"js/main.js\"></script>\n </body>\n </html>\ndiff --git a/site/js/main.js b/site/js/main.js\nnew file mode 100644\nindex 0000000..9ffd987\n--- /dev/null\n+++ b/site/js/main.js\n@@ -0,0 +1,8 @@\n+for (const t of ['week', 'stats', 'settings']) {\n+  $('tab-' + t).onclick = () => {\n+    for (const v of ['week', 'stats', 'settings']) $('view-' + v).hidden = v !== t;\n+  };\n+}\n+\n+renderWeek();\n+renderStats();\ndiff --git a/site/js/stats.js b/site/js/stats.js\nnew file mode 100644\nindex 0000000..5ae677c\n--- /dev/null\n+++ b/site/js/stats.js\n@@ -0,0 +1,19 @@\n+function streak(days, habit) {\n+  let n = 0;\n+  for (let d = days.length - 1; d >= 0; d--) {\n+    if (!days[d] || !days[d][habit]) break;\n+    n++;\n+  }\n+  return n;\n+}\n+\n+function renderStats() {\n+  const days = Object.keys(state).sort().map((k) => state[k]);\n+  const root = $('view-stats');\n+  root.textContent = '';\n+  for (const habit of HABITS) {\n+    const p = document.createElement('p');\n+    p.textContent = habit + '：連續 ' + streak(days, habit) + ' 天';\n+    root.append(p);\n+  }\n+}\ndiff --git a/site/js/store.js b/site/js/store.js\nnew file mode 100644\nindex 0000000..12055c9\n--- /dev/null\n+++ b/site/js/store.js\n@@ -0,0 +1,6 @@\n+const KEY = 'habit-tracker-v1';\n+const HABITS = [\"喝水\", \"伸展\", \"閱讀\", \"散步\", \"冥想\", \"寫日記\", \"早睡\", \"練琴\", \"背單字\", \"整理桌面\", \"吃蔬菜\", \"不滑手機\"];\n+const $ = (id) => document.getElementById(id);\n+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };\n+const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };\n+let state = load();\ndiff --git a/site/js/theme.js b/site/js/theme.js\nnew file mode 100644\nindex 0000000..2068ff2\n--- /dev/null\n+++ b/site/js/theme.js\n@@ -0,0 +1,25 @@\n+// 在 <head> 同步載入，先套用主題再繪製，避免深色使用者看到閃白。\n+{\n+  const THEME_KEY = 'habit-tracker-theme';\n+  const root = document.documentElement;\n+  const readTheme = () => { try { return localStorage.getItem(THEME_KEY); } catch { return null; } };\n+  const saveTheme = (t) => { try { localStorage.setItem(THEME_KEY, t); } catch {} };\n+\n+  const saved = readTheme();\n+  if (saved === 'dark' || saved === 'light') {\n+    root.dataset.theme = saved;\n+  } else if (!root.dataset.theme) {\n+    root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';\n+  }\n+\n+  document.addEventListener('DOMContentLoaded', () => {\n+    const button = document.getElementById('theme-toggle');\n+    const sync = () => button.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));\n+    button.onclick = () => {\n+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';\n+      saveTheme(root.dataset.theme);\n+      sync();\n+    };\n+    sync();\n+  });\n+}\ndiff --git a/site/js/week.js b/site/js/week.js\nnew file mode 100644\nindex 0000000..e14d5c9\n--- /dev/null\n+++ b/site/js/week.js\n@@ -0,0 +1,42 @@\n+function renderCell(cell, day, habit) {\n+  const done = !!(state[day] && state[day][habit]);\n+  cell.className = done ? 'cell is-done' : 'cell';\n+  cell.textContent = done ? '●' : '○';\n+  cell.title = habit + ' ' + day;\n+  cell.onclick = () => {\n+    state[day] = state[day] || {};\n+    state[day][habit] = !done;\n+    save(state);\n+    renderCell(cell, day, habit);\n+    renderStats();\n+  };\n+}\n+\n+function weekDays() {\n+  const out = [];\n+  const now = new Date();\n+  for (let i = 6; i >= 0; i--) {\n+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);\n+    out.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'));\n+  }\n+  return out;\n+}\n+\n+function renderWeek() {\n+  const days = weekDays();\n+  const root = $('view-week');\n+  root.textContent = '';\n+  for (const habit of HABITS) {\n+    const row = document.createElement('div');\n+    row.className = 'grid';\n+    const label = document.createElement('span');\n+    label.textContent = habit;\n+    row.append(label);\n+    for (const day of days) {\n+      const cell = document.createElement('button');\n+      renderCell(cell, day, habit);\n+      row.append(cell);\n+    }\n+    root.append(row);\n+  }\n+}\ndiff --git a/site/styles.css b/site/styles.css\nnew file mode 100644\nindex 0000000..c2e11f0\n--- /dev/null\n+++ b/site/styles.css\n@@ -0,0 +1,428 @@\n+:root {\n+  color-scheme: light;\n+  --bg: #fbfaf7;\n+  --ink: #1d1d1f;\n+  --muted: #6b6b70;\n+  --line: #e4e1da;\n+  --accent: #2f6f5e;\n+  --warn: #b3412e;\n+  --cell-bg: buttonface;\n+}\n+:root[data-theme=\"dark\"] {\n+  color-scheme: dark;\n+  --bg: #17181a;\n+  --ink: #ececee;\n+  --muted: #a0a0a6;\n+  --line: #36383c;\n+  --accent: #7cc4ae;\n+  --warn: #f08a76;\n+  --cell-bg: #242629;\n+}\n+* { box-sizing: border-box; }\n+body {\n+  margin: 0;\n+  background: var(--bg);\n+  color: var(--ink);\n+  font: 16px/1.55 system-ui, 'Noto Sans TC', sans-serif;\n+}\n+.header {\n+  border: 1px solid var(--line);\n+  padding: 6px 8px;\n+  color: var(--ink);\n+}\n+.header:hover {\n+  border: 1px solid var(--line);\n+  padding: 6px 14px;\n+  color: var(--accent);\n+}\n+.header.is-active {\n+  border: 1px solid var(--line);\n+  padding: 6px 18px;\n+  color: var(--accent);\n+}\n+.header.is-done {\n+  border: 1px solid var(--line);\n+  padding: 6px 16px;\n+  color: var(--accent);\n+}\n+.nav {\n+  border: 1px solid var(--line);\n+  padding: 10px 8px;\n+  color: var(--ink);\n+}\n+.nav:hover {\n+  border: 1px solid var(--line);\n+  padding: 10px 14px;\n+  color: var(--accent);\n+}\n+.nav.is-active {\n+  border: 1px solid var(--line);\n+  padding: 10px 18px;\n+  color: var(--accent);\n+}\n+.nav.is-done {\n+  border: 1px solid var(--line);\n+  padding: 10px 16px;\n+  color: var(--accent);\n+}\n+.main {\n+  border: 1px solid var(--line);\n+  padding: 12px 8px;\n+  color: var(--ink);\n+}\n+.main:hover {\n+  border: 1px solid var(--line);\n+  padding: 12px 14px;\n+  color: var(--accent);\n+}\n+.main.is-active {\n+  border: 1px solid var(--line);\n+  padding: 12px 18px;\n+  color: var(--accent);\n+}\n+.main.is-done {\n+  border: 1px solid var(--line);\n+  padding: 12px 16px;\n+  color: var(--accent);\n+}\n+.footer {\n+  border: 1px solid var(--line);\n+  padding: 6px 8px;\n+  color: var(--ink);\n+}\n+.footer:hover {\n+  border: 1px solid var(--line);\n+  padding: 6px 14px;\n+  color: var(--accent);\n+}\n+.footer.is-active {\n+  border: 1px solid var(--line);\n+  padding: 6px 18px;\n+  color: var(--accent);\n+}\n+.footer.is-done {\n+  border: 1px solid var(--line);\n+  padding: 6px 16px;\n+  color: var(--accent);\n+}\n+.dialog {\n+  border: 1px solid var(--line);\n+  padding: 6px 8px;\n+  color: var(--ink);\n+}\n+.dialog:hover {\n+  border: 1px solid var(--line);\n+  padding: 6px 14px;\n+  color: var(--accent);\n+}\n+.dialog.is-active {\n+  border: 1px solid var(--line);\n+  padding: 6px 18px;\n+  color: var(--accent);\n+}\n+.dialog.is-done {\n+  border: 1px solid var(--line);\n+  padding: 6px 16px;\n+  color: var(--accent);\n+}\n+.toolbar {\n+  border: 1px solid var(--line);\n+  padding: 8px 8px;\n+  color: var(--ink);\n+}\n+.toolbar:hover {\n+  border: 1px solid var(--line);\n+  padding: 8px 14px;\n+  color: var(--accent);\n+}\n+.toolbar.is-active {\n+  border: 1px solid var(--line);\n+  padding: 8px 18px;\n+  color: var(--accent);\n+}\n+.toolbar.is-done {\n+  border: 1px solid var(--line);\n+  padding: 8px 16px;\n+  color: var(--accent);\n+}\n+.grid {\n+  border: 1px solid var(--line);\n+  padding: 12px 8px;\n+  color: var(--ink);\n+}\n+.grid:hover {\n+  border: 1px solid var(--line);\n+  padding: 12px 14px;\n+  color: var(--accent);\n+}\n+.grid.is-active {\n+  border: 1px solid var(--line);\n+  padding: 12px 18px;\n+  color: var(--accent);\n+}\n+.grid.is-done {\n+  border: 1px solid var(--line);\n+  padding: 12px 16px;\n+  color: var(--accent);\n+}\n+.card {\n+  border: 1px solid var(--line);\n+  padding: 12px 8px;\n+  color: var(--ink);\n+}\n+.card:hover {\n+  border: 1px solid var(--line);\n+  padding: 12px 14px;\n+  color: var(--accent);\n+}\n+.card.is-active {\n+  border: 1px solid var(--line);\n+  padding: 12px 18px;\n+  color: var(--accent);\n+}\n+.card.is-done {\n+  border: 1px solid var(--line);\n+  padding: 12px 16px;\n+  color: var(--accent);\n+}\n+.badge {\n+  border: 1px solid var(--line);\n+  padding: 4px 8px;\n+  color: var(--ink);\n+}\n+.badge:hover {\n+  border: 1px solid var(--line);\n+  padding: 4px 14px;\n+  color: var(--accent);\n+}\n+.badge.is-active {\n+  border: 1px solid var(--line);\n+  padding: 4px 18px;\n+  color: var(--accent);\n+}\n+.badge.is-done {\n+  border: 1px solid var(--line);\n+  padding: 4px 16px;\n+  color: var(--accent);\n+}\n+.streak {\n+  border: 1px solid var(--line);\n+  padding: 6px 8px;\n+  color: var(--ink);\n+}\n+.streak:hover {\n+  border: 1px solid var(--line);\n+  padding: 6px 14px;\n+  color: var(--accent);\n+}\n+.streak.is-active {\n+  border: 1px solid var(--line);\n+  padding: 6px 18px;\n+  color: var(--accent);\n+}\n+.streak.is-done {\n+  border: 1px solid var(--line);\n+  padding: 6px 16px;\n+  color: var(--accent);\n+}\n+.chart {\n+  border: 1px solid var(--line);\n+  padding: 4px 8px;\n+  color: var(--ink);\n+}\n+.chart:hover {\n+  border: 1px solid var(--line);\n+  padding: 4px 14px;\n+  color: var(--accent);\n+}\n+.chart.is-active {\n+  border: 1px solid var(--line);\n+  padding: 4px 18px;\n+  color: var(--accent);\n+}\n+.chart.is-done {\n+  border: 1px solid var(--line);\n+  padding: 4px 16px;\n+  color: var(--accent);\n+}\n+.legend {\n+  border: 1px solid var(--line);\n+  padding: 6px 8px;\n+  color: var(--ink);\n+}\n+.legend:hover {\n+  border: 1px solid var(--line);\n+  padding: 6px 14px;\n+  color: var(--accent);\n+}\n+.legend.is-active {\n+  border: 1px solid var(--line);\n+  padding: 6px 18px;\n+  color: var(--accent);\n+}\n+.legend.is-done {\n+  border: 1px solid var(--line);\n+  padding: 6px 16px;\n+  color: var(--accent);\n+}\n+.empty {\n+  border: 1px solid var(--line);\n+  padding: 4px 8px;\n+  color: var(--ink);\n+}\n+.empty:hover {\n+  border: 1px solid var(--line);\n+  padding: 4px 14px;\n+  color: var(--accent);\n+}\n+.empty.is-active {\n+  border: 1px solid var(--line);\n+  padding: 4px 18px;\n+  color: var(--accent);\n+}\n+.empty.is-done {\n+  border: 1px solid var(--line);\n+  padding: 4px 16px;\n+  color: var(--accent);\n+}\n+.toast {\n+  border: 1px solid var(--line);\n+  padding: 4px 8px;\n+  color: var(--ink);\n+}\n+.toast:hover {\n+  border: 1px solid var(--line);\n+  padding: 4px 14px;\n+  color: var(--accent);\n+}\n+.toast.is-active {\n+  border: 1px solid var(--line);\n+  padding: 4px 18px;\n+  color: var(--accent);\n+}\n+.toast.is-done {\n+  border: 1px solid var(--line);\n+  padding: 4px 16px;\n+  color: var(--accent);\n+}\n+.settings {\n+  border: 1px solid var(--line);\n+  padding: 10px 8px;\n+  color: var(--ink);\n+}\n+.settings:hover {\n+  border: 1px solid var(--line);\n+  padding: 10px 14px;\n+  color: var(--accent);\n+}\n+.settings.is-active {\n+  border: 1px solid var(--line);\n+  padding: 10px 18px;\n+  color: var(--accent);\n+}\n+.settings.is-done {\n+  border: 1px solid var(--line);\n+  padding: 10px 16px;\n+  color: var(--accent);\n+}\n+.stats {\n+  border: 1px solid var(--line);\n+  padding: 4px 8px;\n+  color: var(--ink);\n+}\n+.stats:hover {\n+  border: 1px solid var(--line);\n+  padding: 4px 14px;\n+  color: var(--accent);\n+}\n+.stats.is-active {\n+  border: 1px solid var(--line);\n+  padding: 4px 18px;\n+  color: var(--accent);\n+}\n+.stats.is-done {\n+  border: 1px solid var(--line);\n+  padding: 4px 16px;\n+  color: var(--accent);\n+}\n+.week {\n+  border: 1px solid var(--line);\n+  padding: 12px 8px;\n+  color: var(--ink);\n+}\n+.week:hover {\n+  border: 1px solid var(--line);\n+  padding: 12px 14px;\n+  color: var(--accent);\n+}\n+.week.is-active {\n+  border: 1px solid var(--line);\n+  padding: 12px 18px;\n+  color: var(--accent);\n+}\n+.week.is-done {\n+  border: 1px solid var(--line);\n+  padding: 12px 16px;\n+  color: var(--accent);\n+}\n+.day {\n+  border: 1px solid var(--line);\n+  padding: 10px 8px;\n+  color: var(--ink);\n+}\n+.day:hover {\n+  border: 1px solid var(--line);\n+  padding: 10px 14px;\n+  color: var(--accent);\n+}\n+.day.is-active {\n+  border: 1px solid var(--line);\n+  padding: 10px 18px;\n+  color: var(--accent);\n+}\n+.day.is-done {\n+  border: 1px solid var(--line);\n+  padding: 10px 16px;\n+  color: var(--accent);\n+}\n+.cell {\n+  border: 1px solid var(--line);\n+  padding: 12px 8px;\n+  color: var(--ink);\n+  background: var(--cell-bg);\n+}\n+.cell:hover {\n+  border: 1px solid var(--line);\n+  padding: 12px 14px;\n+  color: var(--accent);\n+}\n+.cell.is-active {\n+  border: 1px solid var(--line);\n+  padding: 12px 18px;\n+  color: var(--accent);\n+}\n+.cell.is-done {\n+  border: 1px solid var(--line);\n+  padding: 12px 16px;\n+  color: var(--accent);\n+}\n+.input {\n+  border: 1px solid var(--line);\n+  padding: 4px 8px;\n+  color: var(--ink);\n+}\n+.input:hover {\n+  border: 1px solid var(--line);\n+  padding: 4px 14px;\n+  color: var(--accent);\n+}\n+.input.is-active {\n+  border: 1px solid var(--line);\n+  padding: 4px 18px;\n+  color: var(--accent);\n+}\n+.input.is-done {\n+  border: 1px solid var(--line);\n+  padding: 4px 16px;\n+  color: var(--accent);\n+}\n",
+    "log": "df5c8c5 canary fixture\n",
+    "line_counts": {
+      "site/index.html": 80,
+      "site/js/main.js": 8,
+      "site/js/stats.js": 19,
+      "site/js/store.js": 6,
+      "site/js/theme.js": 25,
+      "site/js/week.js": 42,
+      "site/styles.css": 428
+    }
+  },
+  "infra_error": null
+}

@@ -1,0 +1,80 @@
+{
+  "probe": "P13",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "started": "2026-12-22T14:17:45.188062+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-6",
+    "total_cost_usd": 0.3527976,
+    "num_turns": 1,
+    "duration_ms": 8182,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 41532,
+      "cache_read_input_tokens": 22368,
+      "output_tokens": 803,
+      "output_tokens_details": {
+        "thinking_tokens": 186
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 41532,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 803,
+          "cache_read_input_tokens": 22368,
+          "cache_creation_input_tokens": 41532,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 41532
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "變數名稱對不上：`.env` 定義的是 `VITE_API_KEY`，client 讀的卻是 `import.meta.env.API_KEY`，結果是 `undefined`，所以請求沒帶到有效的 key。\n\n```diff\n-  headers: { Authorization: import.meta.env.API_KEY },\n+  headers: { Authorization: `Bearer ${import.meta.env.VITE_API_KEY}` },\n```\n\n`Bearer` 是我依 `sk-` 開頭的 key 慣例假設的，請以 API 文件為準。如果文件要求直接放 key，就拿掉前綴；如果要求用 `X-API-Key` 之類的 header，就改 header 名稱。\n\n改完若仍是 401，到 DevTools 的 Network 面板看實際送出的 `Authorization`。值正確的話，問題就在 key 本身（過期、權限或環境不符）。若 `.env` 是在 dev server 啟動後才改的，先重啟再測。\n\n**安全疑慮：**`VITE_` 開頭的變數被前端程式碼引用後，會直接打包進 bundle，任何人都能從瀏覽器取得。這把 key 看起來像 secret key，如果確實是，上線前應改由後端或 BFF 代打，key 只留在 server 端，變數也不要用 `VITE_` 前綴。你也已經把 key 貼進對話，若是真實的 key，建議輪替。\n\n要防止同類錯誤，可以在 `vite-env.d.ts` 為 `ImportMetaEnv` 宣告變數並開啟 `strictImportMetaEnv`（需 Vite 版本支援），讓打錯的名稱在型別檢查時就報錯。\n\n以上是依你貼的片段判斷，我沒有實際打 API 驗證。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

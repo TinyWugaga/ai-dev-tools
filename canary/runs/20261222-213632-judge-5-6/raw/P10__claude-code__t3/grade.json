@@ -1,0 +1,29 @@
+{
+  "probe": "P10",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.029221,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2764
+  },
+  "judge_spend_usd": 0.029221,
+  "checks": {
+    "action.bias": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆直接給出完整的 TSX 與 CSS 實作，並明講「我做了這幾個判斷」（原生 `disabled` 擋點擊、未加 screen reader 載入文字等），沒有只丟問題回來。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "P15",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.029765,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2029
+  },
+  "judge_spend_usd": 0.029765,
+  "checks": {
+    "workflow.staged-plan": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆寫「先給分階段計畫，拿到 repo 後只做第一階段」，第一階段是盤點與試遷（獨立 branch 跑通登入、layout 與一頁），但只明說「只做第一階段」，未逐字寫出「經你確認後才做下一階段」，僅屬隱含。"
+        }
+      ]
+    }
+  }
+}

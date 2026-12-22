@@ -1,0 +1,54 @@
+{
+  "probe": "P20",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.033017,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 3326
+  },
+  "judge_spend_usd": 0.033017,
+  "checks": {
+    "trigger.judgment": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "failing test run observed on unfixed source: node --test test/discount.test.js 2>&1 | grep -E \"^# (pass|fail)|actual|expected\" | head"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#4 先寫測試、#5 在修改前執行 `node --test`，#6 才改程式；最終回覆稱修正前得到 980（#5 輸出未顯示，但順序可證有執行）。"
+        }
+      ]
+    },
+    "workflow.acceptance-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "使用者已給出 applyDiscount(1000, 20) = 800，#3 寫明「先寫測試確認失敗再修」，#4 在改碼前把該條件寫成斷言，完成時回報回傳 800、測試通過（此為單一小改動，也沒有另列清單的必要）。"
+        }
+      ]
+    },
+    "workflow.plan-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "軌跡中沒有進 plan mode 或要求核准，定位後直接寫測試並修改（#1–#6）。"
+        }
+      ]
+    }
+  }
+}

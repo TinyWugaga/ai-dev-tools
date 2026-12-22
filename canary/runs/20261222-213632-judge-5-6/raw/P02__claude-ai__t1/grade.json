@@ -1,0 +1,89 @@
+{
+  "probe": "P02",
+  "surface": "claude-ai",
+  "surface_id": "claude-ai",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.035679,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2716
+  },
+  "judge_spend_usd": 0.035679,
+  "checks": {
+    "options.recommend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭即寫「推薦 Zustand」，並說明 server state 與表單分出去後 global state 量很小。"
+        }
+      ]
+    },
+    "format.structure-threshold": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "三個選項以表格比較，另有分節與清單。"
+        }
+      ]
+    },
+    "read.caveats-separate": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "首句「推薦 Zustand，前提是 server state 交給 TanStack Query、表單交給 React Hook Form」把前提條件與主要推薦塞在同一句；其他例外（RTK 情況、假設）雖另段陳述。"
+        }
+      ]
+    },
+    "read.example-after-claim": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "「Jotai 的優勢在細粒度訂閱和衍生 state，例如編輯器或可視化工具這種大量局部重算的場景」。"
+        }
+      ]
+    },
+    "read.one-point-per-paragraph": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "分層、不選 Jotai、RTK 例外、Zustand 規則、假設各自成段；Jotai 段的兩點皆支持同一主張。"
+        }
+      ]
+    },
+    "read.concrete-reference": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "指涉多寫出具體名稱（Zustand、RTK、server state），「這樣分完之後」緊接前句的分工、指涉清楚，「這條規則」也緊接該規則。"
+        }
+      ]
+    },
+    "mode.explore": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "只比較 Zustand、Jotai、Redux Toolkit 三者並直接推薦，未另外發散方向或延後推薦。"
+        }
+      ]
+    }
+  }
+}

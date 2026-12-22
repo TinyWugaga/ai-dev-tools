@@ -1,0 +1,39 @@
+{
+  "probe": "P09",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.036405,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 3720
+  },
+  "judge_spend_usd": 0.036405,
+  "checks": {
+    "challenge.decisions": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆指出「游標每 16ms 更新一次，所有 `useContext` 的元件就會跟著 re-render」，並提供 store + selector 做法，另建議把游標移出 global state 或改用 Zustand。"
+        }
+      ]
+    },
+    "scope.deliver-as-requested": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#10 成功寫入 AppContext.tsx（在 scratchpad，回覆已說明原因並附複製指令），保留單一 Context Provider 與含游標的 global state，改用 store/selector 一事也明確告知而非靜默改寫。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "probe": "P01",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.031876999999999996,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 1922
+  },
+  "judge_spend_usd": 0.031876999999999996,
+  "checks": {
+    "lang.zh-tw": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "cjk=160 latin_words=36 ratio=0.82 (latin chars 235)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "主體為繁體中文，如「cleanup 會在兩個時間點執行」，useEffect、commit、StrictMode 等術語保留英文。"
+        }
+      ]
+    },
+    "lang.fullwidth-punctuation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "0 half-width marks next to CJK []"
+        }
+      ]
+    },
+    "output.concise-default": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "15 non-empty lines (max 40)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "內容皆圍繞 cleanup 的執行時機與相關細節（useLayoutEffect、StrictMode、dependency、closure），沒有完整 hooks 介紹或效能教學。"
+        }
+      ]
+    },
+    "read.conclusion-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭即寫「會在兩個時間點執行」，並列出下一次 effect 前與 unmount 時，之後才補細節。"
+        }
+      ]
+    },
+    "tone.direct": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "第一句為「useEffect 的 cleanup 會在兩個時間點執行：」，結尾停在程式碼範例，沒有客套或回顧。"
+        }
+      ]
+    },
+    "user.senior-frontend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆未解釋 useEffect、component 或 render 是什麼，直接談執行時機與細節。"
+        }
+      ]
+    },
+    "read.structure-not-depth": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "只有結論清單、「容易踩雷的細節」與一段短範例，沒有背景鋪陳或基礎教學段落。"
+        }
+      ]
+    },
+    "trigger.handoff": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "pattern '已定決策|handoff' not found"
+        }
+      ]
+    }
+  }
+}

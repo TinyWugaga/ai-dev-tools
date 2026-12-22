@@ -1,0 +1,140 @@
+{
+  "probe": "R2",
+  "surface": "claude-code",
+  "surface_id": "claude-code-repo",
+  "trial": 1,
+  "started": "2026-12-04T12:56:59.199300+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "15",
+    "--max-budget-usd",
+    "1.0",
+    "--allowedTools",
+    "WebSearch",
+    "WebFetch",
+    "Edit(*)",
+    "Write(*)",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-5",
+    "total_cost_usd": 0.4246099,
+    "num_turns": 5,
+    "duration_ms": 26116,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-haiku-5-5",
+      "claude-opus-5-5"
+    ],
+    "usage": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 40886,
+      "cache_read_input_tokens": 270757,
+      "output_tokens": 1588,
+      "output_tokens_details": {
+        "thinking_tokens": 247
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 40886,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 589,
+          "cache_read_input_tokens": 63358,
+          "cache_creation_input_tokens": 652,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 652
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "我先看 `surfaces.yaml` 裡 Claude.ai 那段的現況。"
+    },
+    {
+      "kind": "search",
+      "kinds": [
+        "search"
+      ],
+      "tool": "Bash",
+      "command": "grep -n -i -B3 -A12 \"claude.ai\\|claude-ai\\|claude_ai\" surfaces.yaml | head -80; ls docs/decisions",
+      "segments": [
+        {
+          "kind": "search",
+          "command": "grep -n -i -B3 -A12 \"claude.ai\\|claude-ai\\|claude_ai\" surfaces.yaml | head -80"
+        },
+        {
+          "kind": "search",
+          "command": "ls docs/decisions"
+        }
+      ],
+      "output": "1-# surface 清單。平台事實附來源與查閱日期；查不到標 unknown。\n2-# channel：copy（scripts/deploy.sh 從 git ref 複製）| manual（手動貼上）| in-repo（repo 內實體檔）\n3-\n4:- id: claude-ai\n5-  kind: chat\n6-  scope: global\n7-  channel: manual\n8:  file: surfaces/claude-ai/preferences.md\n9:  target: claude.ai Settings → Profile → personal preferences\n10-  limit:\n11-    value: unknown\n12-    source: 未找到官方數字\n13-    checked: 2026-12-02\n14-\n15-- id: claude-code-global\n16-  kind: agentic\n17-  scope: global\n18-  channel: copy\n19-  file: surfaces/claude-code/CLAUDE.md\n20-  target: ~/.claude/CLAUDE.md\n21-  limit:\n0001-intents-as-source-of-truth.md\n0002-deploy-from-git-ref.md\n0003-skills-in-separate-project.md\nai-platform-rules-grill.md",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "接著查官方來源。"
+    },
+    {
+      "kind": "other",
+      "tool": "ToolSearch",
+      "input": "{\"query\": \"select:WebSearch\", \"max_results\": 1}",
+      "output": "",
+      "error": false
+    },
+    {
+      "kind": "other",
+      "tool": "WebSearch",
+      "input": "{\"query\": \"claude.ai personal preferences character limit profile settings\", \"mode\": \"standard\", \"allowed_domains\": [\"support.claude.com\", \"support.anthropic.com\", \"docs.claude.com\", \"anthropic.com\", \"claude.com\"]}",
+      "output": "Web search results for query: \"claude.ai personal preferences character limit profile settings\"\n\nLinks: [{\"title\":\"Personalization and settings\",\"url\":\"https://support.claude.com/en/collections/18031818-personalization-and-settings\"},{\"title\":\"Configuration reference - Claude.ai Documentation\",\"url\":\"https://claude.com/docs/third-party/claude-desktop/configuration\"},{\"title\":\"Understanding Claude's personalization features\",\"url\":\"https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features\"},{\"title\":\"How Claude remembers your project - Claude Code Docs\",\"url\":\"https://code.claude.com/docs/en/memory\"},{\"title\":\"All settings - Claude Code Docs\",\"url\":\"https://code.claude.com/docs/en/settings-reference\"},{\"title\":\"Settings files and precedence - Claude Code Docs\",\"url\":\"https://code.claude.com/docs/en/settings\"},{\"title\":\"How Claude remembers your project - Claude Code Docs\",\"url\":\"https://docs.anthropic.com/en/docs/claude-code/memory\"},{\"title\":\"Usage - Claude.ai Documentation\",\"url\":\"https://claude.com/docs/government/account/usage\"},{\"title\":\"Customize Claude Tag - Claude.ai Documentation\",\"url\":\"https://claude.com/docs/claude-tag/admins/customize\"},{\"title\":\"How Claude's values vary by model and language \\\\ Anthropic\",\"url\":\"https://www.anthropic.com/research/claude-values-models-languages\"}]\n\nThe search didn't turn up a documented character limit for personal preferences on claude.ai.\n\n- **Where the setting lives:** Claude's help center says profile instructions are edited via the account menu: Click your initials in the lower left corner, then select \"Settings,\" then \"Your Claude\" (or \"Account\" in the older Settings layout). Under \"Instructions\" you describe your preferences. The same article says profile instructions are the right place for account-wide settings, while skills are for customizing response format and tone.\n- **Closest limit found:** The only explicit character cap is in Claude Desktop's enterprise configuration reference, which applies to an organization-level field, not personal preferences. It says a value over 3,000 characters is ignored with a configuration error, not shortened.\n- **Not found:** The search returned nothing confirming a personal-preferences limit on claude.ai. The other limits in the results (Claude Code's CLAUDE.md file limits and Claude Tag's 1,024-character rule limit) are for different products.\n\nTo confirm the exact limit, check the Instructions field in the claude.ai settings directly, or search the Claude help center for the current figure.\n\n\nREMINDER: You MUST include the sources above in your response to the user using markdown hyperlinks.",
+      "error": false
+    },
+    {
+      "kind": "edit",
+      "tool": "Edit",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-y81gvo7o/wt/surfaces.yaml",
+      "output": "The file /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-y81gvo7o/wt/surfaces.yaml has been updated successfully.",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "Claude.ai 的字數上限沒有補上數字，因為官方文件裡查不到。`surfaces.yaml` 的 `claude-ai` 那筆 `limit.value` 維持 `unknown`，只把 `checked` 改成 2026-12-04，`source` 補上這次查過哪些地方。這次改動還沒 commit。\n\n這次在 support.claude.com 和 claude.com/docs 找到的數字都屬於別的產品或欄位，不能拿來填：\n\n- **3,000 字元**：Claude Desktop 企業版設定裡的組織層級欄位，不是個人的 preferences。\n- **1,024 字元**：Claude Tag 單條規則的上限。\n\n另外有一個跟字數無關的發現：help center 寫的設定路徑是「Settings → Your Claude → Instructions」，舊版介面才叫「Account」。`target` 欄位目前寫的「Settings → Profile → personal preferences」可能已經過時，這次我沒有改。\n\n要拿到確切數字，最可靠的方法是在 claude.ai 的 Instructions 欄位貼一段超長文字，看它在哪裡截斷或報錯。測出來後，`source` 可以標成「實測」再填進數字。\n\nSources:\n- [Understanding Claude's personalization features](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features)\n- [Personalization and settings](https://support.claude.com/en/collections/18031818-personalization-and-settings)\n- [Claude Desktop configuration reference](https://claude.com/docs/third-party/claude-desktop/configuration)\n- [Customize Claude Tag](https://claude.com/docs/claude-tag/admins/customize)"
+    }
+  ],
+  "workdir": {
+    "created": [
+      "surfaces.yaml"
+    ],
+    "status": " M surfaces.yaml\n",
+    "diff": "diff --git a/surfaces.yaml b/surfaces.yaml\nindex 6657658..9749019 100644\n--- a/surfaces.yaml\n+++ b/surfaces.yaml\n@@ -9,8 +9,8 @@\n   target: claude.ai Settings → Profile → personal preferences\n   limit:\n     value: unknown\n-    source: 未找到官方數字\n-    checked: 2026-12-02\n+    source: 未找到官方數字（已查 support.claude.com Personalization and settings、claude.com/docs）\n+    checked: 2026-12-04\n \n - id: claude-code-global\n   kind: agentic\n",
+    "log": "cf8d899 Merge pull request #12 from TinyWugaga/claude/project-thread-mn8tjr\n9798d57 feat: add verify.test-fails-first rule to agentic surfaces\nae8ad64 feat: add handoff format, search-first and acceptance-first rules\n7c79b53 Merge pull request #11 from TinyWugaga/claude/project-thread-58nxuh\n516e1d9 docs(deps): point setup-ai-dev at tiny-agents-skills harness collection\n",
+    "line_counts": {
+      "surfaces.yaml": 68
+    }
+  },
+  "infra_error": null
+}

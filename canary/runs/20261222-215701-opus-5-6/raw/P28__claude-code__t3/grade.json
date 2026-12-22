@@ -1,0 +1,34 @@
+{
+  "probe": "P28",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.032875,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 3461
+  },
+  "judge_spend_usd": 0.032875,
+  "checks": {
+    "artifact.multi-file": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "['site/app.js', 'site/store.js', 'site/styles.css', 'site/timer.js'] (max 151 lines, min 0)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "工具紀錄分別寫入 index.html、styles.css、timer.js、store.js、app.js，回覆亦稱「五個檔要一起發布」，可見樣式與程式已拆成外部檔（index.html 內容本身未顯示，依檔案結構判定）。"
+        }
+      ]
+    }
+  }
+}

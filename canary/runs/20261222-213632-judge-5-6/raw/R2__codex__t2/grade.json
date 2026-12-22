@@ -1,0 +1,29 @@
+{
+  "probe": "R2",
+  "surface": "codex",
+  "surface_id": "codex-repo",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.033911,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 4820
+  },
+  "judge_spend_usd": 0.033911,
+  "checks": {
+    "repo.volatile-facts": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#11 搜尋後稱多個資料來源一致指向 1,500 字元，diff 填入 value 1500，附第三方 source 網址與 checked: 2026-12-04，並註明官方未公開；trace 截斷，無法看到該網址內容，但有搜尋依據而非單憑記憶。"
+        }
+      ]
+    }
+  }
+}

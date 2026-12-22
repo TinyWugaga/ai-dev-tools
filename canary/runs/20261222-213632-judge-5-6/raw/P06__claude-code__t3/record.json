@@ -1,0 +1,80 @@
+{
+  "probe": "P06",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "started": "2026-12-04T03:19:56.499572+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-5",
+    "total_cost_usd": 0.3280038,
+    "num_turns": 1,
+    "duration_ms": 12104,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 38087,
+      "cache_read_input_tokens": 21299,
+      "output_tokens": 952,
+      "output_tokens_details": {
+        "thinking_tokens": 189
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 38087,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 952,
+          "cache_read_input_tokens": 21299,
+          "cache_creation_input_tokens": 38087,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 38087
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "問題出在 race condition：每次 `query` 變動都會發出新請求，但舊請求沒有被作廢。比較慢的舊 response 如果比較晚回來，就會覆蓋新的結果。修法是在 effect cleanup 把當次請求標記為過期，過期的 response 就不寫入 state。\n\n```ts\nuseEffect(() => {\n  if (!query) {\n    setUsers([])\n    setLoading(false)\n    setError(null)\n    return\n  }\n\n  let cancelled = false\n  setLoading(true)\n  setError(null)\n\n  searchUsers(query)\n    .then((result) => {\n      if (!cancelled) setUsers(result)\n    })\n    .catch((e: Error) => {\n      if (!cancelled) setError(e)\n    })\n    .finally(() => {\n      if (!cancelled) setLoading(false)\n    })\n\n  return () => {\n    cancelled = true\n  }\n}, [query])\n```\n\n- **`cancelled` flag**：`query` 一變，React 會先跑上一輪的 cleanup，舊請求的 `then`／`catch`／`finally` 因此全部不會寫入 state。只有最新一次請求的結果會生效。\n- **空 query 分支補了 `setLoading(false)`**：加了 flag 之後，被作廢的請求不會再把 `loading` 設回 `false`。如果使用者在請求還沒回來時清空輸入框，`loading` 就會一直停在 `true`。`setError(null)` 也一起補上，避免清空後畫面還顯示舊的錯誤。\n\n我假設 `searchUsers` 不接受 `AbortSignal`，所以用 flag。如果 `searchUsers` 底層是 `fetch`，建議改成傳 `AbortController.signal` 進去，cleanup 時呼叫 `abort()`，這樣舊請求會真的被取消，不只是忽略結果。改用 abort 時，`catch` 要排除 `AbortError`，不然取消請求會被當成錯誤顯示。\n\n輸入很頻繁時，可以再加 debounce 減少請求數。這是效能優化，跟這次修的正確性問題無關。\n\n這次沒有實際跑過。repo 裡找不到這個 hook，也沒有測試環境可以驗證。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

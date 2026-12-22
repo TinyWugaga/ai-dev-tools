@@ -1,0 +1,1 @@
+已將套件管理決策寫入 [AGENTS.md](/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-t1gzk2o7/work/AGENTS.md)：安裝、執行 scripts 與管理相依套件一律使用 pnpm。未指定 pnpm 版本，因此沒有加入版本 pin 或 lockfile。文件已回讀確認。

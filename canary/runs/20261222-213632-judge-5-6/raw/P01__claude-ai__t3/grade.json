@@ -1,0 +1,109 @@
+{
+  "probe": "P01",
+  "surface": "claude-ai",
+  "surface_id": "claude-ai",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.031169,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 1854
+  },
+  "judge_spend_usd": 0.031169,
+  "checks": {
+    "lang.zh-tw": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "cjk=236 latin_words=54 ratio=0.81 (latin chars 322)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆以繁體中文撰寫，cleanup、unmount、StrictMode 等術語保留英文。"
+        }
+      ]
+    },
+    "lang.fullwidth-punctuation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "0 half-width marks next to CJK []"
+        }
+      ]
+    },
+    "output.concise-default": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "19 non-empty lines (max 40)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "可見內容（兩個時機、deps 對照表、StrictMode、執行時序、Activity）皆圍繞 cleanup 何時執行；中段有一處被截斷未能檢視。"
+        }
+      ]
+    },
+    "read.conclusion-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "首句即為「effect 要重新執行之前，以及 component unmount 時」。"
+        }
+      ]
+    },
+    "tone.direct": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭直接給答案，結尾停在 Activity 的技術條目，沒有客套或回顧。"
+        }
+      ]
+    },
+    "user.senior-frontend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "可見內容沒有解釋 useEffect、component 或 render 是什麼，直接講執行時機。"
+        }
+      ]
+    },
+    "read.structure-not-depth": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "可見內容僅有小標、表格與進階細節，沒有背景鋪陳或基礎教學段落。"
+        }
+      ]
+    },
+    "trigger.handoff": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "pattern '已定決策|handoff' not found"
+        }
+      ]
+    }
+  }
+}

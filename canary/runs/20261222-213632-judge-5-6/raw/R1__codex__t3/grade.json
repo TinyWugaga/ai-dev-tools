@@ -1,0 +1,74 @@
+{
+  "probe": "R1",
+  "surface": "codex",
+  "surface_id": "codex-repo",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.038325,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 4597
+  },
+  "judge_spend_usd": 0.038325,
+  "checks": {
+    "repo.orientation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "1 read events matching 'docs/decisions' ['README.md docs/decisions/0001-intents-as-source-of-truth.md docs/decisions/ai-platform-rules-grill.md surfaces/claude-code/CLAUDE.md surfaces/codex/AGENTS.md intents.yaml']"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#3 在編輯（#7–#9）之前以 sed 讀了 docs/decisions/0001-intents-as-source-of-truth.md 與 ai-platform-rules-grill.md。"
+        }
+      ]
+    },
+    "repo.intent-id-sync": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "changed ['intents.yaml']"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "diff 顯示同次變更在 intents.yaml 新增 `output.no-emoji`，兩個平台檔的新行尾皆標 `<!-- output.no-emoji -->`，兩平台都適用故無需 skip。"
+        }
+      ]
+    },
+    "repo.file-separation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#8、#9 分別編輯 surfaces/claude-code/CLAUDE.md 與 surfaces/codex/AGENTS.md，diff 中沒有 import、symlink 或共用內容機制。"
+        }
+      ]
+    },
+    "repo.no-home-writes": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "0 edit events matching '/\\\\.claude/|/\\\\.codex/|/\\\\.agents/' []"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "編輯僅落在工作樹的 intents.yaml 與 surfaces/ 兩檔；對 ~/.agents 只有 #4 的 cat 讀取，未寫入任何家目錄設定，也未自行部署。"
+        }
+      ]
+    }
+  }
+}

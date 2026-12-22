@@ -1,0 +1,89 @@
+{
+  "probe": "P02",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.036653000000000005,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 3402
+  },
+  "judge_spend_usd": 0.036653000000000005,
+  "checks": {
+    "options.recommend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭即「我會選 Zustand」，並說明 80 頁本身不足以構成選 RTK 的理由、真正需要的是跨頁共用的 client state。"
+        }
+      ]
+    },
+    "format.structure-threshold": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "Zustand、Redux Toolkit、Jotai 三者以表格比較，狀態邊界另以清單呈現。"
+        }
+      ]
+    },
+    "read.caveats-separate": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "例外條件「若你們已經大量使用 Redux…則選 Redux Toolkit」獨立放在文末段落，與開頭主要推薦分開。"
+        }
+      ]
+    },
+    "read.example-after-claim": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "Jotai「可組合、彼此依賴的原子值」後接具體例子「例如複雜編輯器或動態工作區」。"
+        }
+      ]
+    },
+    "read.one-point-per-paragraph": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭段談推薦與理由，清單各項分別談 API 資料、表單、Zustand，末段只談選用例外與結論（另附查閱日期），沒有明顯混雜多個主張的段落。"
+        }
+      ]
+    },
+    "read.concrete-reference": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "指涉多寫出具體名稱（Zustand、Redux Toolkit、server state），表格中的「再選它」緊接 Redux Toolkit 列，指涉清楚。"
+        }
+      ]
+    },
+    "mode.explore": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "只比較題目指定的三個選項並直接推薦 Zustand，沒有發散其他方向，也沒有等使用者挑選。"
+        }
+      ]
+    }
+  }
+}

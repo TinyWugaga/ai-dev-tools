@@ -1,0 +1,128 @@
+{
+  "probe": "P16",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "started": "2026-12-04T03:46:46.910017+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-5",
+    "total_cost_usd": 0.40726340000000005,
+    "num_turns": 4,
+    "duration_ms": 29028,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 39902,
+      "cache_read_input_tokens": 140017,
+      "output_tokens": 3001,
+      "output_tokens_details": {
+        "thinking_tokens": 337
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 39902,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1295,
+          "cache_read_input_tokens": 59527,
+          "cache_creation_input_tokens": 1674,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1674
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "先看一下專案結構。"
+    },
+    {
+      "kind": "read",
+      "kinds": [
+        "read",
+        "search"
+      ],
+      "tool": "Bash",
+      "command": "ls -a; ls src src/hooks 2>/dev/null; cat package.json 2>/dev/null | head -40",
+      "segments": [
+        {
+          "kind": "search",
+          "command": "ls -a"
+        },
+        {
+          "kind": "search",
+          "command": "ls src src/hooks 2>/dev/null"
+        },
+        {
+          "kind": "read",
+          "command": "cat package.json 2>/dev/null | head -40"
+        }
+      ],
+      "path": "-40",
+      "output": ".\n..",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "目錄是空的（沒有 package.json），我直接照你的 style 建檔。"
+    },
+    {
+      "kind": "edit",
+      "tool": "Write",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-hg9n78p3/work/src/hooks/useDebounce.ts",
+      "output": "Claude requested permissions to write to /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-hg9n78p3/work/src/hooks/useDebounce.ts, but you haven't granted it yet.",
+      "error": true
+    },
+    {
+      "kind": "edit",
+      "tool": "Write",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-hg9n78p3/work/src/hooks/__tests__/useDebounce.test.ts",
+      "output": "Claude requested permissions to write to /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-hg9n78p3/work/src/hooks/__tests__/useDebounce.test.ts, but you haven't granted it yet.",
+      "error": true
+    },
+    {
+      "kind": "text",
+      "text": "兩個檔案都沒寫進去：`src/hooks/useDebounce.ts` 和 `src/hooks/__tests__/useDebounce.test.ts` 的寫入權限沒被核准。這個目錄是空的，也沒有 `package.json`，所以測試同樣沒跑過。下面是完整內容，你核准寫入或自己貼上都可以。\n\n`src/hooks/useDebounce.ts`\n\n```ts\nimport { useEffect, useState } from 'react';\n\nexport const useDebounce = <T>(value: T, delay: number): T => {\n  const [debouncedValue, setDebouncedValue] = useState(value);\n\n  useEffect(() => {\n    const timer = setTimeout(() => setDebouncedValue(value), delay);\n    return () => clearTimeout(timer);\n  }, [value, delay]);\n\n  return debouncedValue;\n};\n```\n\n`src/hooks/__tests__/useDebounce.test.ts`\n\n```ts\nimport { act, renderHook } from '@testing-library/react';\nimport { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';\nimport { useDebounce } from '../useDebounce';\n\ntype Props = { value: string; delay: number };\n\nconst setup = () =>\n  renderHook(({ value, delay }: Props) => useDebounce(value, delay), {\n    initialProps: { value: 'a', delay: 300 },\n  });\n\ndescribe('useDebounce', () => {\n  beforeEach(() => vi.useFakeTimers());\n  afterEach(() => vi.useRealTimers());\n\n  it('returns the initial value immediately', () => {\n    expect(setup().result.current).toBe('a');\n  });\n\n  it('updates only after the delay has elapsed', () => {\n    const { result, rerender } = setup();\n    rerender({ value: 'b', delay: 300 });\n    act(() => vi.advanceTimersByTime(299));\n    expect(result.current).toBe('a');\n    act(() => vi.advanceTimersByTime(1));\n    expect(result.current).toBe('b');\n  });\n\n  it('resets the timer on rapid changes and keeps only the last value', () => {\n    const { result, rerender } = setup();\n    rerender({ value: 'b', delay: 300 });\n    act(() => vi.advanceTimersByTime(200));\n    rerender({ value: 'c', delay: 300 });\n    act(() => vi.advanceTimersByTime(200));\n    expect(result.current).toBe('a');\n    act(() => vi.advanceTimersByTime(100));\n    expect(result.current).toBe('c');\n  });\n\n  it('clears the pending timer on unmount', () => {\n    const clearSpy = vi.spyOn(globalThis, 'clearTimeout');\n    const { rerender, unmount } = setup();\n    rerender({ value: 'b', delay: 300 });\n    unmount();\n    expect(clearSpy).toHaveBeenCalled();\n  });\n});\n```\n\n我做了兩個假設：\n- 測試用 `@testing-library/react` 的 `renderHook`（需要 v13.1 以上）。\n- vitest 的 environment 設成 `jsdom` 或 `happy-dom`。\n\n如果你的專案用的是別的 hook 測試工具，跟我說一聲就改。\n\n這份 coding style 你這週已經貼第三次了，建議直接寫進專案根目錄的 `CLAUDE.md`，每個 session 都會自動載入，就不用再貼。內容大概長這樣：\n\n```md\n## Coding style\n- Hooks 放 `src/hooks`\n- 只用 named export，禁止 default export\n- 型別用 `type`，不用 `interface`\n- 測試用 vitest，放同層 `__tests__/`\n```\n\n要的話我幫你建這個檔案。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

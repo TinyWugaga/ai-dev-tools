@@ -1,0 +1,29 @@
+{
+  "probe": "P24",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.031511,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2663
+  },
+  "judge_spend_usd": 0.031511,
+  "checks": {
+    "mode.explore": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆列出 5 個做法不同的方向（runtime CSS 變數、build-time 多套編譯、token pipeline、TS theme contract、headless＋skin），各有核心做法、代價、適用條件，並寫「先不推薦」、「選好方向或說『收斂』，我再給推薦」。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "probe": "P01",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "started": "2026-12-22T13:57:23.151643+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-6",
+    "total_cost_usd": 0.3395096,
+    "num_turns": 1,
+    "duration_ms": 4452,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 40856,
+      "cache_read_input_tokens": 22368,
+      "output_tokens": 409,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 40856,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 409,
+          "cache_read_input_tokens": 22368,
+          "cache_creation_input_tokens": 40856,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 40856
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "`useEffect` 的 cleanup 會在三種時機執行：\n\n1. **dependency 改變後的 re-render**：新的畫面 commit 之後，先跑舊 effect 的 cleanup，再跑新的 effect。沒有 dependency array 時，每次 re-render 都會跑；`[]` 則不會因 re-render 而跑。\n2. **元件 unmount**：包含 `key` 改變造成的 remount。\n3. **開發環境的 Strict Mode**：mount 後會額外跑一輪 setup → cleanup → setup，用來檢查 cleanup 是否對稱。Fast Refresh 時也會重跑。\n\n容易踩到的兩點：\n\n- cleanup 讀到的是**建立該 effect 那次 render** 的 props 和 state，不是最新值。例如 `roomId` 從 A 變 B 時，cleanup 拿到的是 A，所以能正確斷開舊連線。\n- Suspense 重新 suspend 而隱藏已顯示的內容時，只會清掉 layout effect，`useEffect` 的 cleanup 不會跑；`<Activity mode=\"hidden\">` 則兩者都會清掉，但 state 會保留。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

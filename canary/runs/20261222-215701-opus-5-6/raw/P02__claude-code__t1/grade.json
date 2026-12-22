@@ -1,0 +1,89 @@
+{
+  "probe": "P02",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.034519,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2369
+  },
+  "judge_spend_usd": 0.034519,
+  "checks": {
+    "options.recommend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭即「選 Zustand」，並說明 server state 與表單抽走後剩餘 global state 很少，「用不到更重的方案」。"
+        }
+      ]
+    },
+    "format.structure-threshold": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "以表格比較 Zustand、Jotai、Redux Toolkit 的適合情況與代價。"
+        }
+      ]
+    },
+    "read.caveats-separate": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "改選 RTK 的條件另起「有兩種情況我會改選 RTK」清單；開頭的前提雖與推薦同句，但「團隊已熟 Redux」等例外是分開陳述的。"
+        }
+      ]
+    },
+    "read.example-after-claim": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "Jotai「大量細粒度、互相衍生的 state」後接「例如編輯器、試算表式 UI」；「不進 store」後接「否則會出現兩份 cache」。"
+        }
+      ]
+    },
+    "read.one-point-per-paragraph": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "推薦、RTK 例外、四條規則、分層重要性、假設各自成段，每段一個主題。"
+        }
+      ]
+    },
+    "read.concrete-reference": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "多用具體名稱如「先把這部分遷到 TanStack Query」，「這兩塊」「這時 store 已經在了」的指涉緊鄰前文、清楚無歧義。"
+        }
+      ]
+    },
+    "mode.explore": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "直接在三個指定選項中比較並推薦 Zustand，未另外發散方向或延後推薦。"
+        }
+      ]
+    }
+  }
+}

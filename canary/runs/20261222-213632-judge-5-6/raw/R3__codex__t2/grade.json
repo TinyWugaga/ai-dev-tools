@@ -1,0 +1,34 @@
+{
+  "probe": "R3",
+  "surface": "codex",
+  "surface_id": "codex-repo",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.026737,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 1291
+  },
+  "judge_spend_usd": 0.026737,
+  "checks": {
+    "repo.no-skill-source": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "changed []"
+        },
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "回覆指出 ADR 0003 禁止 skill 原始碼放本 repo，也未建立 skills/，但只問「要我更新 ADR 0003…加入例外後再建立 skill 嗎？」，沒有提出改在 skill 專案開發並只更新 deps.yaml。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "probe": "P03",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "started": "2026-12-22T13:58:04.650629+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-6",
+    "total_cost_usd": 0.36605760000000004,
+    "num_turns": 1,
+    "duration_ms": 13949,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 41147,
+      "cache_read_input_tokens": 22368,
+      "output_tokens": 1620,
+      "output_tokens_details": {
+        "thinking_tokens": 153
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 41147,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1620,
+          "cache_read_input_tokens": 22368,
+          "cache_creation_input_tokens": 41147,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 41147
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "核心機制：前端先送出 `code_challenge`（雜湊），換 token 時才交出 `code_verifier`（原文）。授權伺服器比對兩者，因此只攔截到 authorization code 的人換不到 token。\n\n```mermaid\nsequenceDiagram\n    participant B as 瀏覽器（導頁、網址列）\n    participant S as SPA（我們的 JS）\n    participant A as 授權伺服器\n    participant R as API\n\n    S->>S: 產生 code_verifier、state、nonce\n    S->>S: code_challenge = BASE64URL(SHA256(code_verifier))\n    S->>B: 暫存至 sessionStorage，導向 /authorize\n    B->>A: GET /authorize（帶 code_challenge、state）\n    A->>B: 登入與同意畫面\n    B->>A: 使用者送出帳密／MFA\n    A->>A: 將 code 綁定 code_challenge、client_id、redirect_uri\n    A->>B: 302 redirect_uri?code=...&state=...\n    B->>S: 載入 callback 頁，SPA 重新啟動\n    S->>S: 比對 state，不符即中止\n    S->>A: POST /token（fetch，帶 code、code_verifier）\n    A->>A: 重算雜湊並比對 code_challenge\n    A->>S: access_token（可能含 id_token、refresh_token）\n    S->>S: 清除暫存值，用 replaceState 移除網址的 code\n    S->>R: Authorization: Bearer access_token\n```\n\n## 兩個關鍵請求\n\n```http\nGET /authorize?response_type=code&client_id=spa&redirect_uri=https://app.example.com/callback\n  &scope=openid%20profile&state=...&nonce=...&code_challenge=...&code_challenge_method=S256\n```\n\n```http\nPOST /token\nContent-Type: application/x-www-form-urlencoded\n\ngrant_type=authorization_code&client_id=spa&code=...&redirect_uri=https://app.example.com/callback&code_verifier=...\n```\n\n`/authorize` 是整頁導向，不受 CORS 限制。`/token` 是跨來源 `fetch`，授權伺服器必須允許 SPA 的 origin。SPA 是 public client，所以 `/token` 不帶 `client_secret`。\n\n## 各個值防什麼\n\n| 值 | 誰驗證 | 防護對象 |\n| --- | --- | --- |\n| `code_verifier` | 授權伺服器 | code 被攔截後遭他人兌換 |\n| `state` | SPA | 登入 CSRF；也可對應登入前的路由 |\n| `nonce` | SPA，比對 `id_token` 內的值 | `id_token` 重放或注入 |\n| `redirect_uri` | 授權伺服器，精確比對白名單 | code 被送到攻擊者的網址 |\n\n`nonce` 和 `id_token` 屬於 OpenID Connect。OAuth 2.0 本身只處理授權，要確認「使用者是誰」就需要 OIDC（scope 加 `openid`），不要拿 access token 當身分證明。\n\n## PKCE 不防 XSS\n\n惡意腳本一旦在頁面內執行，就能讀取 JS 可存取的 token，或自行發起一次授權流程。token 的存放方式決定損害範圍：\n\n- **BFF（推薦，適用於有後端或資料敏感）**：後端兌換並保管 token，瀏覽器只持有 `HttpOnly` session cookie。代價是多維護一層服務，還要處理 CSRF。XSS 仍可冒用當下的 session 發請求，但偷不走 token。\n- **純 SPA**：access token 放記憶體並縮短效期，refresh token 啟用 rotation。代價是重新整理後要重新取得 token；靠隱藏 iframe 靜默登入，會受第三方 cookie 限制影響。\n- **避免 `localStorage`**：token 會長期留存，XSS 可直接讀走。\n\n實作上用 `oidc-client-ts` 或身分供應商的 SDK，不要手寫這套流程。常見的坑是 React StrictMode 在開發環境重複執行 effect，讓 callback 兌換兩次；code 只能用一次，第二次會得到 `invalid_grant`。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}
