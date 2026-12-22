@@ -323,6 +323,7 @@ def split_command(command):
     m = SHELL_WRAPPER.match(command)
     if m:
         command = m.group(2)
+    command = re.sub(r"\\\n[ \t]*", " ", command)  # 反斜線續行仍是同一個指令
     return [seg.strip() for seg in re.split(r"&&|\|\||;|\n", command) if seg.strip()]
 
 
