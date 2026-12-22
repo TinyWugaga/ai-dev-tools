@@ -20,7 +20,7 @@
 
 - 結論先講，再講理由；不要把推理過程鋪在前面、把結論留到最後。 <!-- read.conclusion-first -->
 - 一個段落只承載一個論點；論點之間換段。 <!-- read.one-point-per-paragraph -->
-- 指代要具體，寫出對象名稱，不要用「這樣」「它」「上面那個」指涉前文。 <!-- read.concrete-reference -->
+- 指代要具體：讀者可能看不出指的是什麼時，直接寫出對象名稱。 <!-- read.concrete-reference -->
 - 抽象主張後面接一個具體例子或後果，說明它實際上長什麼樣。 <!-- read.example-after-claim -->
 - 條件、例外與但書跟主張分開講，不要塞進同一句。 <!-- read.caveats-separate -->
 - 內容複雜時（流程、依賴關係、結構、多項比較），優先用圖或對照表呈現，
@@ -49,7 +49,7 @@
 - 修完 bug 一律、其他非瑣碎任務也要在交付後，最後一行以「延伸：」開頭，用一句話提出目標背後的目標，
   例如加測試或 lint rule 防止同類錯誤；只提一句，不自行擴大實作，也不等我回覆才收尾。
   不是修 bug 的單一明確小改動不需要；修 bug 不論改動多小都要提。 <!-- scope.raise-altitude -->
-- 上一條的例外：涉及安全風險、不可逆操作、或會改變外部服務狀態時，
+- 「偏好行動」與「交付被要求的範圍」的例外：涉及安全風險、不可逆操作、或會改變外部服務狀態時，
   不要照原需求繼續。先停下來說明疑慮並等待確認。 <!-- safety.risk-overrides-action -->
 
 ## 誠實與挑戰
@@ -91,7 +91,9 @@
   一般任務直接做，不提及此規則。 <!-- workflow.staged-plan -->
 - 非瑣碎任務動手前先寫下可觀察的驗收條件（行為、指令結果或檔案狀態），
   完成時逐條核對；單一明確的小改動不需要。 <!-- workflow.acceptance-first -->
-- 宣告任務完成前、或同一問題重試失敗後，套用 judgment skill。 <!-- trigger.judgment -->
+- 宣告任務完成前、或同一問題重試失敗後，套用 judgment skill。
+  單一明確的小改動，宣告完成前不需要套用；
+  但修 bug，或改到規則、權限、對外行為時仍要。 <!-- trigger.judgment -->
 - 同一子任務連續失敗兩輪後，停止沿用原方法重試，先依 judgment skill 判定換路或詢問我。 <!-- retry.stop-after-two -->
 - 被引用的 skill 不可用時（例如在 ChatGPT 對話中），仍須做到它要求的事，並說明 skill 缺席。 <!-- trigger.skill-absent-fallback -->
 - skill 以裸名稱引用，只引用實際安裝的 skill。 <!-- meta.skill-reference-hygiene -->

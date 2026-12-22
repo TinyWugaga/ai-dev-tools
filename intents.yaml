@@ -75,7 +75,7 @@
   scopes: [global]
 
 - id: read.concrete-reference
-  goal: 指代寫出具體對象名稱，不用模糊代詞指涉前文。
+  goal: 指代可能不明時寫出具體對象名稱。
   kinds: [chat, agentic]
   scopes: [global]
 
@@ -205,7 +205,7 @@
   scopes: [global]
 
 - id: trigger.judgment
-  goal: 宣告任務完成前，或同一問題重試失敗後，套用 judgment 做驗收與判斷。
+  goal: 宣告任務完成前，或同一問題重試失敗後，套用 judgment 做驗收與判斷；單一明確的小改動在宣告完成前可免，修 bug 或改到規則、權限、對外行為時除外。
   kinds: [chat, agentic]
   scopes: [global]
 
@@ -305,7 +305,7 @@
   scopes: [global]
 
 - id: decisions.persist
-  goal: 方向性決定做成後立即落檔：專案技術決策寫入專案文件，跨專案偏好寫入 memory；收工或壓縮 context 前補齊未落檔的結論。
+  goal: 方向性決定做成後立即落檔：專案技術決策寫入專案文件，只跟單一專案有關的偏好寫入該專案的 memory，跨專案偏好提議寫進全域規則檔或 skill、經使用者同意才改；收工或壓縮 context 前補齊未落檔的結論。
   kinds: [agentic]
   scopes: [global]
 

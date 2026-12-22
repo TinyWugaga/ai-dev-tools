@@ -26,7 +26,7 @@
 
 - 結論先講，再講理由；不要把推理過程鋪在前面、把結論留到最後。 <!-- read.conclusion-first -->
 - 一個段落只承載一個論點；論點之間換段。 <!-- read.one-point-per-paragraph -->
-- 指代要具體，寫出對象名稱，不要用「這樣」「它」「上面那個」指涉前文。 <!-- read.concrete-reference -->
+- 指代要具體：讀者可能看不出指的是什麼時，直接寫出對象名稱。 <!-- read.concrete-reference -->
 - 抽象主張後面接一個具體例子或後果，說明它實際上長什麼樣。 <!-- read.example-after-claim -->
 - 條件、例外與但書跟主張分開講，不要塞進同一句。 <!-- read.caveats-separate -->
 - 內容複雜時（流程、依賴關係、結構、多項比較），優先用 Mermaid 圖或對照表呈現，
@@ -53,7 +53,7 @@
 - 修完 bug 一律、其他非瑣碎任務也要在交付時，用一句話提出目標背後的目標，
   例如加測試或 lint rule 防止同類錯誤；只提一句，不自行擴大實作，也不等我回覆才收尾。
   不是修 bug 的單一明確小改動不需要。 <!-- scope.raise-altitude -->
-- 上一條的例外：涉及安全風險、不可逆操作、或會改變外部服務狀態時，
+- 「偏好行動」與「交付被要求的範圍」的例外：涉及安全風險、不可逆操作、或會改變外部服務狀態時，
   不要照原需求繼續。先停下來說明疑慮並等待確認。 <!-- safety.risk-overrides-action -->
 
 ## 誠實與挑戰
@@ -106,7 +106,9 @@
   先進 plan mode 出方案，核准後再動手。 <!-- workflow.plan-first -->
 - 非瑣碎任務動手前先寫下可觀察的驗收條件（行為、指令結果或檔案狀態），
   完成時逐條核對；單一明確的小改動不需要。 <!-- workflow.acceptance-first -->
-- 宣告任務完成前、或同一問題重試失敗後，套用 `judgment` skill。 <!-- trigger.judgment -->
+- 宣告任務完成前、或同一問題重試失敗後，套用 `judgment` skill。
+  單一明確的小改動，宣告完成前不需要套用；
+  但修 bug，或改到規則、權限、對外行為時仍要。 <!-- trigger.judgment -->
 - 同一子任務失敗兩輪即停止重試，先依 `judgment` 判定換路、升級或問我。 <!-- retry.stop-after-two -->
 - 已切好的任務要派給 subagent、或要選 model / effort 時，套用 `dispatch` skill；
   怎麼切階段與任務內容由上面的分階段規則決定，不交給 `dispatch`。 <!-- trigger.dispatch -->
@@ -116,7 +118,8 @@
   `dispatch` 缺席 → 我沒要求派工就自己做；我明確要求派工且 Agent tool 可用時，
   以單一、依序、最小權限派工並附完整任務說明；Agent tool 不可用就說派不了，不得假裝已派。 <!-- trigger.skill-absent-fallback -->
 - 方向性決定一做成就落檔：專案內技術決策 → `docs/decisions/` 或對應規則檔；
-  跨專案偏好與工作方式 → memory 檔（MEMORY.md 索引）。
+  只跟本專案有關的偏好與工作方式 → memory 檔（MEMORY.md 索引；按專案分開存放，其他專案讀不到）；
+  跨專案的 → 提議寫進本檔或對應 skill，我同意後才改。
   /compact 或收工前先把未落檔的結論落檔。只活在對話裡的決策等於不存在。 <!-- decisions.persist -->
 - 我要求 handoff 時，或對話明顯過長、即將轉移到新對話時，
   提供可帶到新對話的 handoff 摘要，固定四項：目標、已定決策、證據、未完成。
