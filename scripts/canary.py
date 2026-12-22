@@ -5,6 +5,7 @@
   canary.py run [--pilot] [--probe ID ...] [--surface claude-code|codex] [--trials N] [--label L] [--dry-run]
   canary.py import --run RUN --probe ID --file reply.md [--surface claude-ai] [--trial N]
   canary.py grade --run RUN                  對尚未判定的紀錄跑 script 與 judge
+  canary.py rejudge-baseline [--add RUN]     換 judge model 時，用新 judge 重判 baseline 的既有 trace（付費）
   canary.py report --run RUN                 重算 summary.json／summary.md
   canary.py compare BASE HEAD                以 intent × surface 的 verdict 比對兩個 run
   canary.py rationale [--run RUN]            由 git blame 產生 rationale/<surface>.yaml，--run 會寫入 verdict
@@ -520,6 +521,8 @@ def claude_version_warnings(version, surfaces):
     # judge 對所有 surface 都用 claude，所以只測 codex 時也要警告
     if v < (2, 1, 353):
         warnings.append("claude %s < 2.1.353：judge 在 --tools \"\" 下可能捏造 tool call 或測試結果，judge 判定不可靠" % text)
+    if v == (2, 1, 353):
+        warnings.append("claude 2.1.353：--json-schema 被 content filter 中止時仍回報成功（2.1.354 修正），沒有 verdict 的 judge 結果要重判")
     return warnings
 
 
@@ -530,6 +533,17 @@ def codex_config_model():
         if m:
             return m.group(1)
     return "default (not set in config.toml)"
+
+
+def claude_config_model():
+    """使用者設定裡的 model 與 effort；沒寫就是 CLI 預設。effort 不在 stream-json 輸出裡，只能從設定記。"""
+    out = {"env": {k: os.environ[k] for k in ("ANTHROPIC_MODEL", "CLAUDE_CODE_EFFORT_LEVEL") if os.environ.get(k)}}
+    try:
+        cfg = json.loads((HOME / ".claude" / "settings.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return out
+    out.update({k: cfg[k] for k in ("model", "effortLevel", "modelSettings") if k in cfg})
+    return out
 
 
 def cmd_run(args):
@@ -569,6 +583,7 @@ def cmd_run(args):
             "warnings": claude_version_warnings(claude_version, surfaces),
             "codex_version": tool_version(["codex", "--version"]),
             "codex_config_model": codex_config_model(),
+            "claude_config_model": claude_config_model(),
             "judge_model": doc["judge"]["model"],
             "trials": trials, "pass_threshold": min(trials, doc["defaults"]["pass_threshold"]),
             "probes": ids, "surfaces": surfaces,
@@ -923,6 +938,64 @@ def grade_run(run_dir, doc, regrade=False, keep_judge=False, only=None):
             grade_record(rec_dir, doc, keep_judge)
 
 
+def baseline_records(extra):
+    """baseline 加 overrides（後者優先），再加 --add 的 run；同名 record 以後面的為準。"""
+    base = json.loads((CANARY / "baseline.json").read_text(encoding="utf-8"))
+    sources = [(base["run_id"], None)]
+    sources += [(o["run_id"], o["probes"]) for o in base.get("overrides", [])]
+    sources += [(r, None) for r in extra]
+    picked = {}
+    for run_id, only in sources:
+        if not (RUNS / run_id / "raw").is_dir():
+            sys.exit("error   run %s not found" % run_id)
+        for d in sorted((RUNS / run_id / "raw").glob("*")):
+            if (d / "record.json").exists() and (not only or d.name.split("__")[0] in only):
+                picked[d.name] = (run_id, d)
+    return picked
+
+
+def cmd_rejudge_baseline(args):
+    """用現在的 judge 重判 baseline 的既有 trace，寫成新的 run；原 run 是證據，不覆寫。"""
+    doc = probes_doc()
+    known = probe_map(doc)
+    picked = {n: v for n, v in baseline_records(args.add or []).items() if n.split("__")[0] in known}
+    if args.dry_run:
+        for run_id in sorted({r for r, _ in picked.values()}):
+            print("source  %s  %d records" % (run_id, sum(r == run_id for r, _ in picked.values())))
+        print("dry-run up to %d judge calls (%s)" % (len(picked), doc["judge"]["model"]))
+        return 0
+    run_id = "%s-%s" % (dt.datetime.now().strftime("%Y%m%d-%H%M%S"), args.label)
+    run_dir = RUNS / run_id
+    metas = {r: json.loads((RUNS / r / "meta.json").read_text(encoding="utf-8")) for r, _ in picked.values()}
+
+    def merged(field):
+        return ", ".join(sorted({str(m[field]) for m in metas.values() if m.get(field)}))
+
+    claude_version = tool_version(["claude", "--version"])
+    dump_json(run_dir / "meta.json", {
+        "run_id": run_id, "created": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "rejudged_from": {n: r for n, (r, _) in sorted(picked.items())},
+        "rules_commit": merged("rules_commit"), "rules_ref": "rejudge",
+        "claude_version": merged("claude_version"), "codex_version": merged("codex_version"),
+        "codex_config_model": merged("codex_config_model"),
+        "judge_claude_version": claude_version, "warnings": claude_version_warnings(claude_version, []),
+        "probes_sha": sh(["git", "-C", str(REPO), "hash-object", str(CANARY / "probes.yaml")]).stdout.strip(),
+        "judge_model": doc["judge"]["model"],
+        "trials": doc["defaults"]["trials"], "pass_threshold": doc["defaults"]["pass_threshold"],
+    })
+    for name, (_, src) in picked.items():
+        dst = run_dir / "raw" / name
+        dst.mkdir(parents=True)
+        for f in ("record.json", "final.md"):
+            shutil.copy(src / f, dst / f)
+    print("run-id  %s  (resume with: grade --run %s)" % (run_id, run_id))
+    for line in claude_version_warnings(claude_version, []):
+        print("warning %s" % line)
+    grade_run(run_dir, doc)
+    write_report(run_dir, doc)
+    return 0
+
+
 def judge_failed(path):
     if not path.exists():
         return True
@@ -1187,6 +1260,10 @@ def main():
     g.add_argument("--regrade", action="store_true", help="re-run script checks and the judge")
     g.add_argument("--scripts-only", action="store_true", help="re-run script checks, keep previous judge results (no model calls)")
     g.add_argument("--record", action="append", help="limit to these record names, e.g. P01__claude-code__t1")
+    rb = sub.add_parser("rejudge-baseline")
+    rb.add_argument("--label", default="rejudge-baseline")
+    rb.add_argument("--add", action="append", metavar="RUN", help="also include every record of this run, e.g. a manual run")
+    rb.add_argument("--dry-run", action="store_true")
     rp = sub.add_parser("report")
     rp.add_argument("--run", required=True)
     c = sub.add_parser("compare")
@@ -1200,6 +1277,7 @@ def main():
     sub.add_parser("manual-sheet")
     args = ap.parse_args()
     handler = {"precheck": cmd_precheck, "run": cmd_run, "import": cmd_import, "grade": cmd_grade,
+               "rejudge-baseline": cmd_rejudge_baseline,
                "report": cmd_report, "compare": cmd_compare, "rationale": cmd_rationale,
                "manual-sheet": cmd_manual_sheet}[args.cmd]
     sys.exit(handler(args) or 0)

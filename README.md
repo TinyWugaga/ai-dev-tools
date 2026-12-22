@@ -36,6 +36,7 @@ scripts/canary.py run --pilot         # 6 個 probe × 2 CLI × 1 次
 scripts/canary.py run --label baseline
 scripts/canary.py run --intent trigger.judgment   # 只跑檢查這條 intent 的 probe
 scripts/canary.py compare <base-run> <head-run> [--probe P17] [--rejudge]   # --rejudge 對只靠 judge 的差異重判一次（付費）
+scripts/canary.py rejudge-baseline --dry-run         # 換 judge model 時重判 baseline 的既有 trace；拿掉 --dry-run 會付費
 scripts/canary.py rationale --run <run-id>
 ```
 
