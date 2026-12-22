@@ -58,7 +58,7 @@
     codex-global: Codex 沒有 claude.ai artifact 發布工具。
 
 - id: artifact.size-check
-  goal: 修改既有網頁 artifact 前先看檔案清單與大小；手寫的單一文字檔超過約 60 KB 或 800 行（target，非平台限制）時，先做不改行為的拆檔並發一版，再做原本的修改。行數會被長行或壓縮騙過，以位元組為主。打包或壓縮過的產物不直接改，改原始碼後重新建置；原始碼在 git repo 的 artifact 改 repo 再發布。
+  goal: 修改既有網頁 artifact 前先看檔案清單與大小；手寫的單一文字檔超過約 60 KB 或 800 行（target，非平台限制；任一超過就算）時，先做不改行為的拆檔並發一版，再做原本的修改。兩個都要量：行數少的檔可能因長行或壓縮而位元組超標，位元組小的檔也可能行數超標。打包或壓縮過的產物不直接改，改原始碼後重新建置；原始碼在 git repo 的 artifact 改 repo 再發布。
   kinds: [chat, agentic]
   scopes: [global]
   skip:
