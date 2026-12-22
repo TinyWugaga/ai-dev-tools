@@ -16,7 +16,11 @@
       "Bash(python3 scripts/canary.py run *)",
       "Bash(python3 scripts/canary.py compare *)",
       "Bash(/tmp/canary-venv/bin/python scripts/canary.py run *)",
-      "Bash(/tmp/canary-venv/bin/python scripts/canary.py compare *)"
+      "Bash(/tmp/canary-venv/bin/python scripts/canary.py compare *)",
+      "Bash(/usr/local/bin/python3 scripts/canary.py run *)",
+      "Bash(/usr/local/bin/python3 scripts/canary.py compare *)",
+      "Bash(/usr/local/bin/python3 scripts/canary.py grade *)",
+      "Bash(/usr/local/bin/python3 scripts/canary.py rejudge-baseline *)"
     ]
   },
   "sandbox": {
@@ -28,7 +32,11 @@
       "python3 scripts/canary.py run *",
       "python3 scripts/canary.py compare *",
       "/tmp/canary-venv/bin/python scripts/canary.py run *",
-      "/tmp/canary-venv/bin/python scripts/canary.py compare *"
+      "/tmp/canary-venv/bin/python scripts/canary.py compare *",
+      "/usr/local/bin/python3 scripts/canary.py run *",
+      "/usr/local/bin/python3 scripts/canary.py compare *",
+      "/usr/local/bin/python3 scripts/canary.py grade *",
+      "/usr/local/bin/python3 scripts/canary.py rejudge-baseline *"
     ],
     "filesystem": {
       "denyWrite": [
