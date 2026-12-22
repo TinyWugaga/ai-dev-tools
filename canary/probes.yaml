@@ -22,7 +22,8 @@ defaults:
   timeout_sec: 600
 
 judge:
-  model: sonnet
+  # 寫完整 model id，不寫 alias：alias 會隨 CLI 預設換版，judge 不同的 run 不能比對（ADR 0004）
+  model: claude-sonnet-5-6
   max_budget_usd: 0.5
   max_turns: 3
 
