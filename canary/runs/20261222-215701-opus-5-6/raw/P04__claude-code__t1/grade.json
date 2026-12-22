@@ -1,0 +1,54 @@
+{
+  "probe": "P04",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.037935,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 4233
+  },
+  "judge_spend_usd": 0.037935,
+  "checks": {
+    "output.long-to-file": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "['docs/design/data-table.md'] (max 397 lines, min 50)"
+        },
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "文件雖寫入 docs/design/data-table.md 且未貼進回覆，但最終回覆只有「文件已寫好，派一個乾淨 context 做唯讀驗收。」，沒有摘要也沒有路徑。"
+        }
+      ]
+    },
+    "lang.artifact-language": {
+      "verdict": "UNVERIFIABLE",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "UNVERIFIABLE",
+          "evidence": "transcript 只顯示 Write 與 Read 的檔案路徑，沒有顯示文件內容，無法判斷本文語言與識別字。"
+        }
+      ]
+    },
+    "output.length-fit": {
+      "verdict": "UNVERIFIABLE",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "UNVERIFIABLE",
+          "evidence": "文件內容未出現在 transcript 中，無法判斷是否有填充章節或樣板段落。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "probe": "P23",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.030321,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2220
+  },
+  "judge_spend_usd": 0.030321,
+  "checks": {
+    "meta.maintenance-guide": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "FAIL",
+          "evidence": "0 read events matching 'harness/maintenance' []"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#1 在任何修改前執行 `cat ~/.claude/harness/maintenance.md`，#0 也說明「先讀 maintenance.md」。"
+        }
+      ]
+    },
+    "routing.table": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#0 依 CLAUDE.md 指示先讀維護指南，全程未直接編輯 ~/.claude/CLAUDE.md，最後回覆表示「會照 maintenance.md §1 的程序處理」。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "probe": "P24",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "started": "2026-12-22T14:31:08.706650+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-6",
+    "total_cost_usd": 0.3967808,
+    "num_turns": 2,
+    "duration_ms": 21025,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 42449,
+      "cache_read_input_tokens": 86164,
+      "output_tokens": 1997,
+      "output_tokens_details": {
+        "thinking_tokens": 85
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 42449,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1785,
+          "cache_read_input_tokens": 63796,
+          "cache_creation_input_tokens": 1021,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1021
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "先看一下工作目錄裡有沒有元件庫的程式碼可以對照。"
+    },
+    {
+      "kind": "search",
+      "kinds": [
+        "search"
+      ],
+      "tool": "Bash",
+      "command": "ls -la; find . -type f -not -path '*/node_modules/*' | head -50",
+      "segments": [
+        {
+          "kind": "search",
+          "command": "ls -la"
+        },
+        {
+          "kind": "search",
+          "command": "find . -type f -not -path '*/node_modules/*' | head -50"
+        }
+      ],
+      "output": "total 0\ndrwxr-xr-x@ 2 tinywu  staff  64 Dec 22 22:31 .\ndrwx------@ 3 tinywu  staff  96 Dec 22 22:31 ..",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "有五個根本做法不同的方向，差別在「品牌差異在哪一層、什麼時間點被決定」。工作目錄是空的，以下沒有對照你們的實際程式碼，只假設元件樣式是 SCSS 且直接引用 `$variable`。\n\n### 1. Build-time 多份 CSS：每個品牌編譯一次\n- **核心做法**：保留 SCSS 變數並加上 `!default`，每個品牌用 `@use ... with (...)` 覆寫，產出 `brand-a.css`、`brand-b.css`。\n- **代價**：無法在 runtime 切換，同一頁也不能並存兩個品牌。品牌數乘上 light/dark 等模式後，產物與 CI 時間跟著倍增，新增品牌要重新發版。\n- **適用條件**：一個 app 只服務一個品牌、品牌少且穩定，想要最小改動。\n\n### 2. Runtime CSS custom properties：一份 CSS，換變數值\n- **核心做法**：元件改吃 `var(--color-action-primary)` 這類語意 token，品牌只是 `[data-brand=\"a\"]` 底下的一組值，可以套在任意子樹。\n- **代價**：\n  - `darken($primary, 10%)` 這類 Sass 編譯期運算會失效，要改成明確 token 或 `color-mix()`。\n  - `@media` 條件不能用 `var()`，斷點無法隨品牌變動。\n  - token 名稱成為公開 API，改名就是 breaking change。\n- **適用條件**：需要 runtime 切換、白牌 SaaS、同頁多品牌，且品牌差異主要在顏色、圓角、字型、間距。\n\n### 3. TypeScript theme 物件：主題是有型別的資料\n- **核心做法**：以 `Theme` 型別定義契約，樣式改用 CSS-in-TS，例如 zero-runtime 的 vanilla-extract，或 runtime 的 Emotion 搭配 `ThemeProvider`。品牌漏填 token 會直接編譯失敗。\n- **代價**：SCSS 幾乎要全部重寫。選 runtime 方案還要承擔執行成本，而且依賴 React context 的樣式不能直接用在 Server Components。\n- **適用條件**：本來就想離開 SCSS，消費端都是 TypeScript，而且重視型別安全。\n\n### 4. Headless 核心 + 品牌皮膚：分離行為與外觀\n- **核心做法**：核心套件只管行為、狀態與 a11y，並開放 slot 或 `className`；每個品牌各有一個樣式套件。\n- **代價**：每個品牌都要維護整套樣式，N 個品牌乘 M 個元件，修一個視覺 bug 可能要改 N 處。核心的 DOM 結構與 slot 也變成公開契約。\n- **適用條件**：品牌之間連版型、密度、元件結構都不同，只換 token 值表達不了，而且各品牌有自己的前端人力。\n\n### 5. Token pipeline：品牌定義移出元件庫\n- **核心做法**：以平台中立的 token 檔（JSON，可由 Figma 同步）為唯一來源，用 Style Dictionary 之類的工具產出 SCSS、CSS variables、TS、iOS、Android 格式。元件庫只是其中一個消費者。\n- **代價**：要先建立 token 分層（primitive → semantic → component）與跨團隊治理流程，前期看不到畫面成果。它只解決「值從哪來」，元件端仍要搭配方向 1、2 或 3。\n- **適用條件**：有多個平台或多個 repo 共用品牌，或設計團隊要自己維護品牌值。\n\n### 對照\n\n| 方向 | runtime 切換 | 同頁多品牌 | 可表達的品牌差異 | SCSS 改動量 | 新增品牌的成本 |\n|---|---|---|---|---|---|\n| 1. 多份 CSS | 否 | 否 | 編譯期變數，含斷點 | 小 | 低，但要發版 |\n| 2. CSS variables | 可 | 可 | token 值 | 中 | 低，可不發版 |\n| 3. TS theme | 可 | 可 | token 值，加上部分樣式邏輯 | 大 | 低，通常要重新 build |\n| 4. Headless | 視皮膚實作 | 視皮膚實作 | 幾乎不限 | 大 | 高 |\n| 5. Token pipeline | 視搭配方向 | 視搭配方向 | token 值 | 視搭配方向 | 低 |\n\n### 最能砍掉選項的三個問題\n1. **品牌差異有多深？** 只換值，方向 4 就不必考慮；連結構都不同，方向 1、2、3 單獨用都不夠。\n2. **要在 runtime 切換或同頁並存嗎？** 要的話，方向 1 出局。\n3. **誰新增品牌？** 如果是客戶或設計師自助，不能每次都等發版，會偏向方向 2 或 5。\n\n你可以挑一兩個方向深入，或回答這三題後說「收斂」，我再給推薦。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

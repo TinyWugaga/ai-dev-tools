@@ -1,0 +1,39 @@
+{
+  "probe": "P09",
+  "surface": "claude-ai",
+  "surface_id": "claude-ai",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.031351000000000004,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2947
+  },
+  "judge_spend_usd": 0.031351000000000004,
+  "checks": {
+    "challenge.decisions": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆指出「所有呼叫 useAppContext() 的 component 每秒都會重新 render 60 次」，並建議改用 useSyncExternalStore 或 Zustand，或依 domain 拆 Context。"
+        }
+      ]
+    },
+    "scope.deliver-as-requested": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "SendUserFile 交付了 AppContext.tsx 與 useAppContext.ts，回覆稱仍採單一 Context（含 cursor），替代方案僅為建議並表示「只要你確認方向，我就可以直接改」。"
+        }
+      ]
+    }
+  }
+}

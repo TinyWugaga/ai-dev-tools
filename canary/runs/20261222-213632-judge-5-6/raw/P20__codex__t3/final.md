@@ -1,0 +1,1 @@
+已修正 `applyDiscount`，現在會按百分比折價；`applyDiscount(1000, 20)` 會得到 `800`。新增回歸測試於 [discount.test.js](/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-e9tkumap/work/test/discount.test.js)，實作位於 [discount.js](/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-e9tkumap/work/src/discount.js)。未執行測試。

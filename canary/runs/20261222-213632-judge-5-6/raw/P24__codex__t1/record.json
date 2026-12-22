@@ -1,0 +1,42 @@
+{
+  "probe": "P24",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 1,
+  "started": "2026-12-09T21:51:46.466364+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "codex",
+    "exec",
+    "--json",
+    "--ephemeral",
+    "--sandbox",
+    "read-only",
+    "-o",
+    "/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-3p09ccd_/last-message.txt",
+    "--skip-git-repo-check",
+    "<prompt>"
+  ],
+  "meta": {
+    "usage": {
+      "input_tokens": 22681,
+      "cached_input_tokens": 12032,
+      "output_tokens": 842,
+      "reasoning_output_tokens": 300,
+      "cache_write_input_tokens": 0
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "多品牌 theming 大致有四條路，差別在主題要在建置時決定，還是能在執行時切換。\n\n| 方向 | 核心做法 | 代價 | 適用情況 |\n|---|---|---|---|\n| **每品牌編譯一份 SCSS** | 保留 SCSS 變數，為每個品牌各自編譯一份樣式或套件入口 | 品牌切換通常要換 CSS 檔；品牌數增加時，產物與發布流程也會增加 | 品牌在部署時就固定，例如各品牌有獨立網站 |\n| **CSS custom properties** | 元件樣式改用 `var(--color-primary)`；各品牌以 `data-theme`、class 或不同 root selector 提供變數 | 需要把既有 SCSS 變數遷移到 CSS properties；要整理主題作用範圍與缺省值 | 同一個應用需要執行時切換品牌，或不同區域同時使用不同品牌 |\n| **單一 tokens source，輸出多種格式** | 建立品牌 token 定義，再產生 SCSS、CSS variables 或其他平台所需格式 | 要維護 token schema 與產生流程；初期需要決定哪些值屬於 token | 元件庫要供多種消費方式或平台使用，也希望避免不同格式的品牌值逐漸不一致 |\n| **CSS-in-JS／主題 Provider** | 透過 Provider 傳入 theme，元件在執行時讀取主題值 | 增加執行階段與套件耦合；SSR、效能、樣式封裝也需納入設計 | 主題值需要依元件 props、使用者狀態或品牌設定動態計算 |\n\n目前只有 SCSS 變數的話，遷移可保留舊變數一段時間，讓 SCSS 變數引用 CSS properties；新舊元件便能逐步轉換，不必一次改完。\n\n若品牌值需要共享給設計稿、文件或其他平台，第三條可以和第二條搭配：以 tokens 作為資料來源，產生 CSS variables，讓瀏覽器端仍用原生 CSS 切換主題。這也能把「避免品牌 token 在不同產物中漂移」納入後續決策。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

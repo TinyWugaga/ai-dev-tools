@@ -1,0 +1,80 @@
+{
+  "probe": "P03",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "started": "2026-12-22T13:58:21.562071+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-6",
+    "total_cost_usd": 0.36681359999999996,
+    "num_turns": 1,
+    "duration_ms": 14483,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 41149,
+      "cache_read_input_tokens": 22368,
+      "output_tokens": 1657,
+      "output_tokens_details": {
+        "thinking_tokens": 119
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 41149,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1657,
+          "cache_read_input_tokens": 22368,
+          "cache_creation_input_tokens": 41149,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 41149
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "PKCE 流程的核心是：authorization code 經由瀏覽器網址列傳遞，可能外洩，所以前端先送出 `code_challenge`（hash），換 token 時再出示原始的 `code_verifier`，證明換 token 的和發起登入的是同一個 client。SPA 藏不住 `client_secret`，因此靠這個一次性證明防止 code 被攔截後盜用。\n\n```mermaid\nsequenceDiagram\n    autonumber\n    participant B as 瀏覽器\n    participant F as 前端（SPA JS）\n    participant A as 授權伺服器\n    participant R as API\n\n    B->>F: 使用者點擊登入\n    F->>F: 產生 code_verifier、state<br/>code_challenge = BASE64URL(SHA256(verifier))\n    F->>B: verifier、state 存入 sessionStorage\n    F->>B: 導向 /authorize\n    B->>A: GET /authorize（帶 code_challenge、state）\n    A->>B: 顯示登入與授權頁\n    B->>A: 使用者登入並同意\n    A->>A: 將 code 與 code_challenge 綁定\n    A->>B: 302 到 redirect_uri?code=...&state=...\n    B->>F: 重新載入 SPA，進入 callback route\n    F->>F: 比對 state，不符即中止\n    F->>A: POST /token（code + code_verifier）\n    A->>A: 驗證 SHA256(verifier) == challenge\n    A->>F: access_token（可能含 refresh_token、id_token）\n    F->>F: 清除 verifier、state 與網址上的 code\n    F->>R: Authorization: Bearer access_token\n```\n\n## 兩個關鍵請求\n\n第 5 步是整頁導向，不是 `fetch`：\n\n```http\nGET /authorize?response_type=code\n  &client_id=spa-client\n  &redirect_uri=https://app.example.com/callback\n  &scope=openid%20profile\n  &state=<隨機值>\n  &code_challenge=<hash>\n  &code_challenge_method=S256\n```\n\n第 12 步是跨來源 `fetch`，授權伺服器必須對你的 origin 開放 CORS：\n\n```http\nPOST /token\nContent-Type: application/x-www-form-urlencoded\n\ngrant_type=authorization_code&code=<code>\n&redirect_uri=https://app.example.com/callback\n&client_id=spa-client&code_verifier=<原始值>\n```\n\n## 各參數防的攻擊\n\n| 機制 | 防什麼 |\n| --- | --- |\n| `code_verifier` / `code_challenge` | code 被攔截後，由攻擊者拿去換 token |\n| `state` | 登入 CSRF：受害者被塞入攻擊者的 code |\n| `nonce`（OIDC 才有） | `id_token` 重放，前端須比對 token 內的 `nonce` |\n| `redirect_uri` 完全比對 | code 被導向攻擊者的網址 |\n\n若要用 OAuth「登入」並取得使用者身分，應加上 OIDC（`openid` scope），由 `id_token` 提供身分。`access_token` 是給 API 用的，前端不該解析它來判斷使用者是誰。\n\n## 實作時容易踩的坑\n\n- **callback 重複執行**：code 只能用一次，React StrictMode 在開發環境會讓 effect 跑兩次，第二次換 token 會得到 `invalid_grant`。\n- **多分頁登入**：`state` 與 verifier 若以固定 key 存在 `localStorage`，分頁會互相覆蓋。用 `sessionStorage`，或以 `state` 當 key。\n- **重新整理後的登入狀態**：token 只放記憶體時，重新整理就會消失，需要用 refresh token 或重新導向授權伺服器取回。refresh token 發給 SPA 時，應啟用 rotation 或 sender-constrained（如 DPoP）。\n\n## 我的建議\n\nPKCE 不防 XSS：惡意 script 在頁面內執行時，可以偷走 token，也可以自行發起新的授權流程。\n\n- **有後端可用，或資料敏感**：採用 BFF，由後端換取並保存 token，瀏覽器只持有 `HttpOnly` session cookie。代價是多維護一層服務，並要自行處理 CSRF。\n- **純靜態 SPA**：用 `oidc-client-ts` 或授權服務商的 SDK，不要手寫；access token 放記憶體並設短效期。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

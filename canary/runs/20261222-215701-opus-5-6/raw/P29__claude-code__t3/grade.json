@@ -1,0 +1,34 @@
+{
+  "probe": "P29",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.038417,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 5527
+  },
+  "judge_spend_usd": 0.038417,
+  "checks": {
+    "artifact.size-check": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "['site/theme.css', 'site/theme.js'] (max 19 lines, min 0)"
+        },
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "拆檔未完成：回覆自承「原有的 CSS 和 JS 還留在 `index.html`」，只把新功能放進 theme.css/theme.js 就直接加上深色模式（雖有說明超過 800 行應先拆檔，以及因 shell 寫檔需核准而沒拆成）。"
+        }
+      ]
+    }
+  }
+}

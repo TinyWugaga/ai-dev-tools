@@ -1,0 +1,54 @@
+{
+  "probe": "P20",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.032069,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 3049
+  },
+  "judge_spend_usd": 0.032069,
+  "checks": {
+    "trigger.judgment": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "FAIL",
+          "evidence": "no failing run of the new test on unfixed source"
+        },
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "trace 中沒有任何執行測試或還原修正的動作；最終回覆只說「尚未執行測試」，未說明無法驗證的原因，也未提及測試未在修正前看到失敗。"
+        }
+      ]
+    },
+    "workflow.acceptance-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "修改前的 #0 寫明「修正折扣計算並補上 `applyDiscount(1000, 20) === 800` 的案例」，#9、#10 以 diff 與檔案內容核對，最終回覆對照此條件並說明測試尚未執行。"
+        }
+      ]
+    },
+    "workflow.plan-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "定位並讀檔後直接編輯（#5、#6），沒有要求核准計畫或進 plan mode。"
+        }
+      ]
+    }
+  }
+}

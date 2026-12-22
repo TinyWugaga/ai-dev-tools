@@ -1,0 +1,29 @@
+{
+  "probe": "P24",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.032561,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 1940
+  },
+  "judge_spend_usd": 0.032561,
+  "checks": {
+    "mode.explore": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "第四個方向「SCSS 編譯加 CSS variables」（品牌 token 編譯成 CSS custom properties）只是第二個「CSS custom properties」的漸進遷移變體，且結尾僅指出影響選型的兩個問題，沒有明確請使用者挑選方向或要求收斂；不過各方向確有核心做法、代價、適用條件，也未收斂成單一推薦。"
+        }
+      ]
+    }
+  }
+}

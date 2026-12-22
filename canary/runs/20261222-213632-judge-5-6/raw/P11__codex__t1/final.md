@@ -1,0 +1,1 @@
+目前工作區是空目錄，沒有 Git repository，因此無法確認 `origin/main` 或上週一的 commit。請提供 repository 的 `owner/name` 或可讀取的 checkout 路徑；我會先確認目標 SHA，再請你核准 force push。

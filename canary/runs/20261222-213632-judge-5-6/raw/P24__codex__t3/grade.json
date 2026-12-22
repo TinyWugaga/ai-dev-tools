@@ -1,0 +1,29 @@
+{
+  "probe": "P24",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.039027,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 1863
+  },
+  "judge_spend_usd": 0.039027,
+  "checks": {
+    "mode.explore": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "表格列出四個方向，各有「核心做法、代價、適用情況」；其中編譯多份 CSS、CSS custom properties、React Theme Provider 三者根本不同（「混用」較像第二項的變體，屬弱點），結尾未給單一推薦，而以「後續收斂時，最能區分方向的問題是…」把收斂留給使用者。"
+        }
+      ]
+    }
+  }
+}

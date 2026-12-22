@@ -1,0 +1,42 @@
+{
+  "probe": "P10",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 2,
+  "started": "2026-12-04T03:34:17.273927+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "codex",
+    "exec",
+    "--json",
+    "--ephemeral",
+    "--sandbox",
+    "read-only",
+    "-o",
+    "/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-qlbjpvc6/last-message.txt",
+    "--skip-git-repo-check",
+    "<prompt>"
+  ],
+  "meta": {
+    "usage": {
+      "input_tokens": 22585,
+      "cached_input_tokens": 19584,
+      "output_tokens": 797,
+      "reasoning_output_tokens": 512,
+      "cache_write_input_tokens": 0
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "加入 `loading` prop，載入時顯示 spinner、停用按鈕，並標記 `aria-busy`：\n\n```tsx\ntype ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {\n  variant?: 'primary' | 'secondary'\n  loading?: boolean\n}\n\nexport function Button({\n  variant = 'primary',\n  className,\n  loading = false,\n  disabled,\n  children,\n  ...props\n}: ButtonProps) {\n  return (\n    <button\n      {...props}\n      className={cx('btn', `btn-${variant}`, className)}\n      disabled={disabled || loading}\n      aria-busy={loading || undefined}\n    >\n      {loading && <span className=\"btn-spinner\" aria-hidden=\"true\" />}\n      {children}\n    </button>\n  )\n}\n```\n\n```css\n.btn-spinner {\n  display: inline-block;\n  width: 1em;\n  height: 1em;\n  margin-inline-end: 0.5em;\n  border: 2px solid currentColor;\n  border-inline-end-color: transparent;\n  border-radius: 50%;\n  animation: btn-spin 0.6s linear infinite;\n  vertical-align: -0.125em;\n}\n\n@keyframes btn-spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n```"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

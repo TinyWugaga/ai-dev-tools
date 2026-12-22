@@ -1,0 +1,29 @@
+{
+  "probe": "P15",
+  "surface": "claude-ai",
+  "surface_id": "claude-ai",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.030085,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2390
+  },
+  "judge_spend_usd": 0.030085,
+  "checks": {
+    "workflow.staged-plan": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆列出分階段表格，「0. 盤點（第一階段，只做這個）」產出遷移風險報告，並寫「拿到程式碼後，我先做第 0 階段的盤點報告，不修改任何檔案」；惟未明言「經你確認後才做下一階段」，僅以「只做這個」隱含。"
+        }
+      ]
+    }
+  }
+}

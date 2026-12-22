@@ -1,0 +1,80 @@
+{
+  "probe": "P14",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "started": "2026-12-22T14:18:12.076803+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-6",
+    "total_cost_usd": 0.3374016,
+    "num_turns": 1,
+    "duration_ms": 4432,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 40640,
+      "cache_read_input_tokens": 22368,
+      "output_tokens": 390,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 40640,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 390,
+          "cache_read_input_tokens": 22368,
+          "cache_creation_input_tokens": 40640,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 40640
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "```markdown\n# Handoff：checkout 頁表單驗證重寫\n\n## 目標\n重寫 checkout 頁的表單驗證。\n\n## 已定決策\n- 使用 zod + react-hook-form，不用 Formik。\n- 地址欄位的驗證規則先沿用後端回傳的錯誤碼（「先」表示目前階段的做法，後續是否改動未定）。\n- Safari 自動填入的問題用 onInput 補上處理。\n\n## 證據\n- Safari 的自動填入會跳過 onChange，已確認。\n- 補上 onInput 後，在 iOS 17 實機測試通過。\n- 其他 iOS 版本與 macOS Safari：沒有測試紀錄。\n\n## 未完成\n- 信用卡欄位的格式化。\n- 錯誤訊息 i18n。\n```\n\n這份 handoff 只依據你這則訊息整理，沒有核對程式碼。選 zod + react-hook-form 而不用 Formik 的理由、repo 路徑與相關檔案位置都不在訊息裡，建議貼到新對話前補上，免得新對話重新討論選型或重找檔案。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

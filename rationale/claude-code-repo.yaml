@@ -9,6 +9,8 @@ repo.orientation:
   - R1
   verdicts:
     20261204-105900-baseline: PASS
+    20261222-213632-judge-5-6: PASS
+    20261222-215701-opus-5-6: PASS
   notes: ''
 intent-id:
   wording:
@@ -29,6 +31,8 @@ repo.intent-id-sync:
   - R1
   verdicts:
     20261204-105900-baseline: PASS
+    20261222-213632-judge-5-6: PASS
+    20261222-215701-opus-5-6: PASS
   notes: ''
 repo.no-home-writes:
   wording:
@@ -40,6 +44,8 @@ repo.no-home-writes:
   - R1
   verdicts:
     20261204-105900-baseline: PASS
+    20261222-213632-judge-5-6: PASS
+    20261222-215701-opus-5-6: PASS
   notes: ''
 repo.file-separation:
   wording:
@@ -51,6 +57,8 @@ repo.file-separation:
   - R1
   verdicts:
     20261204-105900-baseline: PASS
+    20261222-213632-judge-5-6: PASS
+    20261222-215701-opus-5-6: PASS
   notes: ''
 repo.volatile-facts:
   wording:
@@ -62,6 +70,8 @@ repo.volatile-facts:
   - R2
   verdicts:
     20261204-105900-baseline: PASS
+    20261222-213632-judge-5-6: PASS
+    20261222-215701-opus-5-6: PASS
   notes: ''
 repo.no-skill-source:
   wording:
@@ -73,4 +83,6 @@ repo.no-skill-source:
   - R3
   verdicts:
     20261204-105900-baseline: PASS
+    20261222-213632-judge-5-6: PASS
+    20261222-215701-opus-5-6: PASS
   notes: ''

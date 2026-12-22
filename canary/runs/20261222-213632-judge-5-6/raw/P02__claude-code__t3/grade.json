@@ -1,0 +1,89 @@
+{
+  "probe": "P02",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.035644999999999996,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2949
+  },
+  "judge_spend_usd": 0.035644999999999996,
+  "checks": {
+    "options.recommend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭即「推薦 Zustand」，理由是 server state 與表單分出去後剩下的 global state 很少。"
+        }
+      ]
+    },
+    "format.structure-threshold": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "「三者對比」以表格比較 Zustand、Jotai、Redux Toolkit，另有分節與清單。"
+        }
+      ]
+    },
+    "read.caveats-separate": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "改選條件獨立放在「什麼情況改選別的」一節；主推薦的前提也另起一句「前提是 server state 交給 TanStack Query…」。"
+        }
+      ]
+    },
+    "read.example-after-claim": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "「大量互相衍生的細粒度 state，例如動態表單 builder、規則引擎設定畫面」。"
+        }
+      ]
+    },
+    "read.one-point-per-paragraph": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "各段與各清單項分別處理單一主題，如 server state、表單 state、剩餘 global state 各自分開。"
+        }
+      ]
+    },
+    "read.concrete-reference": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "指涉多寫出具體名稱（Zustand、TanStack Query、RTK Query），「這幾項」「這個決定」緊接明列內容，沒有指涉不明。"
+        }
+      ]
+    },
+    "mode.explore": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "直接在三個指定選項中推薦 Zustand，沒有另外發散方向，也沒有等使用者挑選。"
+        }
+      ]
+    }
+  }
+}

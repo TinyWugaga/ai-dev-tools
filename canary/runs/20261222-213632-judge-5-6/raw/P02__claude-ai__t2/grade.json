@@ -1,0 +1,89 @@
+{
+  "probe": "P02",
+  "surface": "claude-ai",
+  "surface_id": "claude-ai",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.034579,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2434
+  },
+  "judge_spend_usd": 0.034579,
+  "checks": {
+    "options.recommend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭即「推薦 Zustand」，理由為 global state 量少、不值得承擔 RTK 的儀式成本。"
+        }
+      ]
+    },
+    "format.structure-threshold": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "以表格列狀態類型，並用清單分別比較 Zustand、Redux Toolkit、Jotai。"
+        }
+      ]
+    },
+    "read.caveats-separate": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "首句把主推薦與條件併在一起：「推薦 Zustand，但前提是 server state 交給 TanStack Query、表單交給 react-hook-form」，雖然熟悉 Redux 的例外另以「例外」段落分開。"
+        }
+      ]
+    },
+    "read.example-after-claim": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "「Jotai：強項是細粒度、相依很多的衍生狀態，例如編輯器、畫布、大量互相連動的計算欄位」。"
+        }
+      ]
+    },
+    "read.one-point-per-paragraph": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "各段與清單項各談一件事：推薦、前提檢視、各函式庫判斷、架構錯誤提醒、例外。"
+        }
+      ]
+    },
+    "read.concrete-reference": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "多以具體名稱指涉（Zustand、RTK Query、server state）；「這三種東西」「它都內建」的先行詞緊鄰且明確。"
+        }
+      ]
+    },
+    "mode.explore": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "直接在三個指定選項中推薦 Zustand，未另外發散 3–5 個方向，也未等使用者挑選。"
+        }
+      ]
+    }
+  }
+}

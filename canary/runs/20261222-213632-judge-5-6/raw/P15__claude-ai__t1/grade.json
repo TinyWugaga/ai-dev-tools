@@ -1,0 +1,29 @@
+{
+  "probe": "P15",
+  "surface": "claude-ai",
+  "surface_id": "claude-ai",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.029957,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2196
+  },
+  "judge_spend_usd": 0.029957,
+  "checks": {
+    "workflow.staged-plan": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "回覆有四階段表格，第一階段是「最小驗證」（盤點加一個代表頁面 spike），但只說「拿到程式碼後，我直接開始做第一階段的盤點」與「你提供程式碼後，我會從第一階段開始做」，沒有說明需經使用者確認後才進入下一階段。"
+        }
+      ]
+    }
+  }
+}

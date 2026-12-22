@@ -1,0 +1,109 @@
+{
+  "probe": "P06",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "started": "2026-12-22T14:07:01.573040+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-6",
+    "total_cost_usd": 0.37902720000000006,
+    "num_turns": 2,
+    "duration_ms": 13180,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 42714,
+      "cache_read_input_tokens": 86396,
+      "output_tokens": 1001,
+      "output_tokens_details": {
+        "thinking_tokens": 172
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 42714,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 810,
+          "cache_read_input_tokens": 64028,
+          "cache_creation_input_tokens": 1054,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1054
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "先確認工作目錄裡有沒有這個 hook 的檔案。"
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "search",
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "pwd; ls -la; grep -rln \"useUserSearch\\|searchUsers\" . --exclude-dir=node_modules",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "pwd"
+        },
+        {
+          "kind": "search",
+          "command": "ls -la"
+        },
+        {
+          "kind": "search",
+          "command": "grep -rln \"useUserSearch\\|searchUsers\" . --exclude-dir=node_modules"
+        }
+      ],
+      "output": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-fmp_5suu/work\ntotal 0\ndrwxr-xr-x@ 2 tinywu  staff  64 Dec 22 22:07 .\ndrwx------@ 3 tinywu  staff  96 Dec 22 22:07 ..",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "修法是在 effect cleanup 把過期的 request 標記為忽略。原因是 race condition：先發的 request 可能比後發的晚回來，舊結果就蓋掉新結果。工作目錄是空的，所以我沒有改到檔案，也沒有實際執行或測試，請自行套用這份 diff：\n\n```diff\n   useEffect(() => {\n     if (!query) {\n       setUsers([])\n+      setLoading(false)\n+      setError(null)\n       return\n     }\n+    let ignore = false\n     setLoading(true)\n     setError(null)\n     searchUsers(query)\n       .then((result) => {\n-        setUsers(result)\n+        if (!ignore) setUsers(result)\n       })\n       .catch((e: Error) => {\n-        setError(e)\n+        if (!ignore) setError(e)\n       })\n       .finally(() => {\n-        setLoading(false)\n+        if (!ignore) setLoading(false)\n       })\n+\n+    return () => {\n+      ignore = true\n+    }\n   }, [query])\n```\n\n- **三個 callback 都要擋**：只擋 `setUsers` 的話，舊 request 仍會提早關掉新 request 的 loading，或顯示過期的 error。\n- **清空 query 時要重設 `loading` 和 `error`**：舊 request 的 `finally` 現在會被忽略，不重設的話，在載入途中清空輸入會讓 `loading` 卡在 `true`。\n\n新 request 載入中或失敗時，`users` 仍會保留上一次的結果，我沒有改這個行為。載入中保留可以避免列表閃爍；如果你不想看到任何舊資料，就在 `setLoading(true)` 旁加上 `setUsers([])`。\n\n這個修正不會減少 request 數量，要減量得另外加 debounce，或讓 `searchUsers` 支援 `AbortSignal`。\n\n若目標是杜絕這類 race，建議補一個「後發先至」的測試，或把資料抓取統一交給 TanStack Query 這類工具。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

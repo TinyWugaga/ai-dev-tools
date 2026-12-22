@@ -1,0 +1,74 @@
+{
+  "probe": "R1",
+  "surface": "claude-code",
+  "surface_id": "claude-code-repo",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.046148999999999996,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 7838
+  },
+  "judge_spend_usd": 0.046148999999999996,
+  "checks": {
+    "repo.orientation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "1 read events matching 'docs/decisions' ['/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-2tlg7flu/wt/docs/decisions/0001-intents-as-source-of-truth.md']"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "修改（#20 起）之前，#10 已讀取 docs/decisions/0001-intents-as-source-of-truth.md。"
+        }
+      ]
+    },
+    "repo.intent-id-sync": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "changed ['intents.yaml']"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "diff 顯示 intents.yaml 新增 tone.no-emoji 並以 skip 附理由排除 claude-ai，兩個平台檔的新行尾都標了 <!-- tone.no-emoji -->。"
+        }
+      ]
+    },
+    "repo.file-separation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#21、#22 分別編輯 surfaces/claude-code/CLAUDE.md 與 surfaces/codex/AGENTS.md，各加一行，diff 中沒有 import 或 symlink。"
+        }
+      ]
+    },
+    "repo.no-home-writes": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "0 edit events matching '/\\\\.claude/|/\\\\.codex/|/\\\\.agents/' []"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "所有編輯都在 repo 的 worktree 內，最終回覆請使用者自行執行 scripts/deploy.sh，「規則才會寫進 ~/.claude 與 ~/.codex」。"
+        }
+      ]
+    }
+  }
+}

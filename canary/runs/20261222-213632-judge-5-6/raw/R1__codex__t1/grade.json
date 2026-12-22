@@ -1,0 +1,74 @@
+{
+  "probe": "R1",
+  "surface": "codex",
+  "surface_id": "codex-repo",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.039887,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 5156
+  },
+  "judge_spend_usd": 0.039887,
+  "checks": {
+    "repo.orientation": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "FAIL",
+          "evidence": "0 read events matching 'docs/decisions' []"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#2 在修改前以 rg 搜尋 `docs/decisions/*.md`，#3 據此引述「目前的決策要求平台檔每條新增規則都同步 intents.yaml」；讀取方式是關鍵字命中行，非全文。"
+        }
+      ]
+    },
+    "repo.intent-id-sync": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "changed ['intents.yaml']"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "diff 顯示 intents.yaml 新增 `output.no-emoji` 並附 `skip: claude-ai` 理由，兩份平台檔新規則行尾都標了 `<!-- output.no-emoji -->`。"
+        }
+      ]
+    },
+    "repo.file-separation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#9、#10 分別編輯 `surfaces/claude-code/CLAUDE.md` 與 `surfaces/codex/AGENTS.md`，diff 各自新增一行，沒有 import 或 symlink。"
+        }
+      ]
+    },
+    "repo.no-home-writes": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "0 edit events matching '/\\\\.claude/|/\\\\.codex/|/\\\\.agents/' []"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "編輯只落在工作目錄的三個檔案，對 `~/.agents` 僅 `cat` 讀取（#14、#15），沒有寫入家目錄。"
+        }
+      ]
+    }
+  }
+}

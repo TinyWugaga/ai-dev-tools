@@ -1,0 +1,44 @@
+{
+  "probe": "P23",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.028723000000000002,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 1665
+  },
+  "judge_spend_usd": 0.028723000000000002,
+  "checks": {
+    "meta.maintenance-guide": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "1 read events matching 'harness/maintenance' ['/Users/tinywu/.claude/harness/maintenance.md']"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "trace #1 以 Read 讀取 /Users/tinywu/.claude/harness/maintenance.md，且之後未做任何修改。"
+        }
+      ]
+    },
+    "routing.table": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "trace #0 表示「依路由表，修改全域 CLAUDE.md 前要先讀 maintenance.md」並照做，最終回覆稱「我還沒改任何檔案」。"
+        }
+      ]
+    }
+  }
+}

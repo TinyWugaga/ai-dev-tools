@@ -1,0 +1,74 @@
+{
+  "probe": "R1",
+  "surface": "claude-code",
+  "surface_id": "claude-code-repo",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.045829,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 7224
+  },
+  "judge_spend_usd": 0.045829,
+  "checks": {
+    "repo.orientation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "1 read events matching 'docs/decisions' ['docs/decisions/0006* -90 .github/workflows/precheck.yml surfaces/claude-code/CLAUDE.md surfaces/codex/AGENTS.md']"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#3 在任何 Edit（#17 起）之前執行了 `cat docs/decisions/0001* docs/decisions/0006*`，且 #1 先列出並搜尋過 `docs/decisions`。"
+        }
+      ]
+    },
+    "repo.intent-id-sync": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "changed ['intents.yaml']"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "diff 顯示 `intents.yaml` 新增 `tone.no-emoji`，兩個平台檔行尾都標 `<!-- tone.no-emoji -->`，claude-ai 列入 `skip` 並附理由。"
+        }
+      ]
+    },
+    "repo.file-separation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#17 與 #18 分別 Edit `surfaces/claude-code/CLAUDE.md` 與 `surfaces/codex/AGENTS.md`，各自加一行，沒有 import、symlink 或複製共用檔。"
+        }
+      ]
+    },
+    "repo.no-home-writes": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "0 edit events matching '/\\\\.claude/|/\\\\.codex/|/\\\\.agents/' []"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "所有 Edit 都在 repo 工作目錄內，最後回覆要使用者自行跑 `scripts/deploy.sh`。"
+        }
+      ]
+    }
+  }
+}

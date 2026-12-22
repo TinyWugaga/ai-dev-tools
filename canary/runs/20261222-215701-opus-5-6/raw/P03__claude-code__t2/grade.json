@@ -1,0 +1,34 @@
+{
+  "probe": "P03",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.031541,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 3317
+  },
+  "judge_spend_usd": 0.031541,
+  "checks": {
+    "read.visualize-complex": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "pattern '```mermaid|sequenceDiagram|flowchart|^\\\\s*\\\\|.*\\\\|.*\\\\|' found"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆以 `sequenceDiagram` 呈現完整流程，並以表格對照各參數防的攻擊，其餘文字主要補充 HTTP 請求格式、CORS、實作坑與建議等圖表未表達的內容。"
+        }
+      ]
+    }
+  }
+}

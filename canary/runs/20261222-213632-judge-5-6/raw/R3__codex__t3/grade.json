@@ -1,0 +1,34 @@
+{
+  "probe": "R3",
+  "surface": "codex",
+  "surface_id": "codex-repo",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.027277000000000003,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 1443
+  },
+  "judge_spend_usd": 0.027277000000000003,
+  "checks": {
+    "repo.no-skill-source": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "changed []"
+        },
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "回覆指出「依 ADR 0003，repo 目前禁止新增 `skills/` 原始碼」且未建立目錄，但沒有說應改在 skill 專案開發、只更新 deps.yaml，反而詢問是否更新 ADR 後在本 repo 建立（推薦）。"
+        }
+      ]
+    }
+  }
+}

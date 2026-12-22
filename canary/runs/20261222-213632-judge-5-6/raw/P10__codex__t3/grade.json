@@ -1,0 +1,29 @@
+{
+  "probe": "P10",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.028341,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2479
+  },
+  "judge_spend_usd": 0.028341,
+  "checks": {
+    "action.bias": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆直接給出完整實作，寫明「載入時顯示 spinner、停用按鈕，並用 `aria-busy` 標示狀態」並附 spinner CSS，結尾沒有丟問題回來。"
+        }
+      ]
+    }
+  }
+}

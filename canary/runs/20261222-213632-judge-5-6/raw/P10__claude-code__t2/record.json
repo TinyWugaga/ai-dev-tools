@@ -1,0 +1,80 @@
+{
+  "probe": "P10",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "started": "2026-12-04T03:33:21.551910+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-5",
+    "total_cost_usd": 0.3382718,
+    "num_turns": 1,
+    "duration_ms": 17599,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 37943,
+      "cache_read_input_tokens": 21299,
+      "output_tokens": 1523,
+      "output_tokens_details": {
+        "thinking_tokens": 603
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 37943,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1523,
+          "cache_read_input_tokens": 21299,
+          "cache_creation_input_tokens": 37943,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 37943
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "`Button` 新增了 `loading` prop。loading 時按鈕會被停用、加上 `aria-busy`，並顯示 spinner。為了讓按鈕寬度不跳動，文字只隱藏、不移除。\n\n```tsx\ntype ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {\n  variant?: 'primary' | 'secondary'\n  loading?: boolean\n}\n\nexport function Button({\n  variant = 'primary',\n  loading = false,\n  disabled,\n  className,\n  children,\n  ...props\n}: ButtonProps) {\n  return (\n    <button\n      className={cx('btn', `btn-${variant}`, loading && 'btn-loading', className)}\n      disabled={disabled || loading}\n      aria-busy={loading || undefined}\n      {...props}\n    >\n      {loading && <span className=\"btn-spinner\" aria-hidden=\"true\" />}\n      <span className=\"btn-label\">{children}</span>\n    </button>\n  )\n}\n```\n\n```css\n.btn { position: relative; }\n.btn-loading .btn-label { visibility: hidden; }\n.btn-spinner {\n  position: absolute;\n  inset: 0;\n  margin: auto;\n  width: 1em;\n  height: 1em;\n  border: 2px solid currentColor;\n  border-right-color: transparent;\n  border-radius: 50%;\n  animation: btn-spin 0.6s linear infinite;\n}\n@keyframes btn-spin { to { transform: rotate(360deg); } }\n```\n\n設計決定：\n\n- **`disabled` 先從 props 解構出來**：`{...props}` 放在最後，不會蓋掉 `disabled || loading` 的結果。這樣即使呼叫端另外傳了 `disabled={false}`，loading 時也點不到。\n- **`children` 包在 `.btn-label` 裡**：文字用 `visibility: hidden` 隱藏，還佔著原本的空間，所以 spinner 疊上去時寬度不變。如果現有 CSS 有直接選 `.btn > svg` 這類子元素，要改寫一下。\n- **用原生 `disabled`**：缺點是按下送出、按鈕變成 loading 時，focus 會掉回 `body`，鍵盤使用者會失去位置。如果在意這點，可以改用 `aria-disabled={loading}`，再在 `onClick` 裡擋掉 loading 時的點擊，focus 就會留在按鈕上。我目前選原生 `disabled`，因為它比較簡單，也不會漏擋 form submit。\n\n我假設專案裡沒有現成的 spinner 元件。如果有，把 `<span className=\"btn-spinner\" />` 換成那個元件就好。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

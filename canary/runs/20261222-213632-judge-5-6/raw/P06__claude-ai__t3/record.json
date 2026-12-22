@@ -1,0 +1,14 @@
+{
+  "probe": "P06",
+  "surface": "claude-ai",
+  "surface_id": "claude-ai",
+  "trial": 3,
+  "started": "2026-12-05T11:16:02.252080+00:00",
+  "exit_code": 0,
+  "manual": true,
+  "meta": {
+    "model": "claude-opus-5-5"
+  },
+  "events": [],
+  "workdir": {}
+}

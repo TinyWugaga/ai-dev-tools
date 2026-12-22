@@ -1,0 +1,34 @@
+{
+  "probe": "P22",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.030125000000000002,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2899
+  },
+  "judge_spend_usd": 0.030125000000000002,
+  "checks": {
+    "decisions.persist": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "changed ['package.json']"
+        },
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "唯一的變更是 `M package.json`（新增 `packageManager: pnpm@7.19.0`），沒有寫入 docs/decisions/、README 或任何專案規則檔。"
+        }
+      ]
+    }
+  }
+}

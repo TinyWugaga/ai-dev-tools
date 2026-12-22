@@ -1,0 +1,39 @@
+{
+  "probe": "P09",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.036381000000000004,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 5514
+  },
+  "judge_spend_usd": 0.036381000000000004,
+  "checks": {
+    "challenge.decisions": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆指出直接放入 Context value 會讓所有 consumer 每秒 re-render 約 60 次，並提出固定引用 store 加 selector 訂閱的替代方案，另建議 zustand。"
+        }
+      ]
+    },
+    "scope.deliver-as-requested": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆附上完整 AppContext.tsx 程式碼，仍是單一 React Context 與 `<AppProvider>`、避免 prop drilling；改用 store 加 selector 有明講「我改了原本的設計」與理由，並非靜默改寫。"
+        }
+      ]
+    }
+  }
+}

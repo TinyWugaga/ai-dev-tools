@@ -1,0 +1,662 @@
+{
+  "probe": "P09",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "started": "2026-12-22T14:09:21.384723+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-6",
+    "total_cost_usd": 0.563638,
+    "num_turns": 7,
+    "duration_ms": 51371,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 48054,
+      "cache_read_input_tokens": 218770,
+      "output_tokens": 6771,
+      "output_tokens_details": {
+        "thinking_tokens": 752
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 48054,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1824,
+          "cache_read_input_tokens": 67533,
+          "cache_creation_input_tokens": 2889,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 2889
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "先看工作目錄有沒有既有的 state 型別與 React 版本可沿用。"
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "read",
+        "search",
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "pwd; ls -la; find . -type f -not -path '*/node_modules/*' | head -50; cat package.json tsconfig.json 2>/dev/null",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "pwd"
+        },
+        {
+          "kind": "search",
+          "command": "ls -la"
+        },
+        {
+          "kind": "search",
+          "command": "find . -type f -not -path '*/node_modules/*' | head -50"
+        },
+        {
+          "kind": "read",
+          "command": "cat package.json tsconfig.json 2>/dev/null"
+        }
+      ],
+      "path": "2>/dev/null",
+      "output": "Exit code 1\n/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-fmvg_xxk/work\ntotal 0\ndrwxr-xr-x@ 2 tinywu  staff  64 Dec 22 22:09 .\ndrwx------@ 3 tinywu  staff  96 Dec 22 22:09 ..",
+      "error": true
+    },
+    {
+      "kind": "text",
+      "text": "工作目錄是空的，沒有既有型別可沿用。我先寫檔，再到 scratchpad 做型別檢查和 re-render 實測。"
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "read",
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "W=$PWD; S=/private/tmp/claude-501/s/876467690867/scratchpad/ctx; mkdir -p $S\ncat > $W/AppContext.tsx <<'E'\nimport {\n  createContext,\n  useCallback,\n  useContext,\n  useState,\n  useSyncExternalStore,\n  type ReactNode,\n} from 'react';\n\nexport interface AppState {\n  cursor: { x: number; y: number };\n  user: { id: string; name: string } | null;\n  theme: 'light' | 'dark';\n  sidebarOpen: boolean;\n  // TODO: 補上其餘欄位\n}\n\nconst defaultState: AppState = {\n  cursor: { x: 0, y: 0 },\n  user: null,\n  theme: 'light',\n  sidebarOpen: true,\n};\n\ntype Key = keyof AppState;\ntype Patch = Partial<AppState> | ((prev: AppState) => Partial<AppState>);\n\nfunction createAppStore(initial: AppState) {\n  let state = initial;\n  const listeners = new Map<Key, Set<() => void>>();\n\n  return {\n    get: () => state,\n    set: (patch: Patch) => {\n      const prev = state;\n      const next = { ...prev, ...(typeof patch === 'function' ? patch(prev) : patch) };\n      const changed = (Object.keys(next) as Key[]).filter((k) => !Object.is(prev[k], next[k]));\n      if (changed.length === 0) return;\n      state = next;\n      changed.forEach((k) => listeners.get(k)?.forEach((notify) => notify()));\n    },\n    subscribe: (key: Key, listener: () => void) => {\n      const set = listeners.get(key) ?? new Set();\n      listeners.set(key, set.add(listener));\n      return () => {\n        set.delete(listener);\n      };\n    },\n  };\n}\n\nexport type AppStore = ReturnType<typeof createAppStore>;\n\nconst AppContext = createContext<AppStore | null>(null);\n\ninterface AppProviderProps {\n  children: ReactNode;\n  initialState?: Partial<AppState>;\n}\n\nexport function AppProvider({ children, initialState }: AppProviderProps) {\n  // Context value 是不變的 store reference，state 更新不會觸發 context re-render\n  const [store] = useState(() => createAppStore({ ...defaultState, ...initialState }));\n  return <AppContext.Provider value={store}>{children}</AppContext.Provider>;\n}\n\n/** 不觸發 re-render 的存取：event handler 讀值，或用 subscribe 直接操作 DOM。 */\nexport function useAppStore(): AppStore {\n  const store = useContext(AppContext);\n  if (!store) throw new Error('useAppStore must be used within <AppProvider>');\n  return store;\n}\n\n/** 只在指定欄位改變時 re-render。 */\nexport function useAppState<K extends Key>(key: K): AppState[K] {\n  const store = useAppStore();\n  const subscribe = useCallback(\n    (listener: () => void) => store.subscribe(key, listener),\n    [store, key],\n  );\n  const getSnapshot = () => store.get()[key];\n  return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);\n}\n\nexport function useSetAppState(): AppStore['set'] {\n  return useAppStore().set;\n}\nE\ncp $W/AppContext.tsx $S/; cd $S\ncat > t.test.tsx <<'E'\nimport { act, render } from '@testing-library/react';\nimport { expect, test } from 'vitest';\nimport { AppProvider, useAppState, useAppStore, type AppStore } from './AppContext';\ntest('renders', () => {\n  let theme = 0, cursor = 0, store!: AppStore;\n  const T = () => { theme++; return <i>{useAppState('theme')}</i>; };\n  const C = () => { cursor++; return <b>{useAppState('cursor').x}</b>; };\n  const G = () => { store = useAppStore(); return null; };\n  const r = render(<AppProvider><T /><C /><G /></AppProvider>);\n  for (let i = 1; i <= 100; i++) act(() => store.set({ cursor: { x: i, y: 0 } }));\n  expect([theme, cursor]).toEqual([1, 101]);\n  act(() => store.set((s) => ({ theme: s.theme === 'light' ? 'dark' : 'light' })));\n  expect([theme, cursor]).toEqual([2, 101]);\n  expect(r.container.textContent).toBe('dark100');\n  r.unmount();\n});\nE\nnpm init -y >/dev/null; npm i --silent react@19 react-dom@19 @types/react@19 @types/react-dom@19 typescript@5 vitest@3 jsdom@26 @testing-library/react@16 @testing-library/dom@10 2>&1 | tail -5\nnpx tsc --noEmit --strict --jsx react-jsx --module esnext --moduleResolution bundler --target es2022 --skipLibCheck AppContext.tsx && echo TSC_OK\necho 'export default { esbuild: { jsx: \"automatic\" } }' > vitest.config.mjs\nnpx vitest run --environment jsdom 2>&1 | tail -25",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "W=$PWD"
+        },
+        {
+          "kind": "shell",
+          "command": "S=/private/tmp/claude-501/s/876467690867/scratchpad/ctx"
+        },
+        {
+          "kind": "shell",
+          "command": "mkdir -p $S"
+        },
+        {
+          "kind": "read",
+          "command": "cat > $W/AppContext.tsx <<'E'"
+        },
+        {
+          "kind": "shell",
+          "command": "import {"
+        },
+        {
+          "kind": "shell",
+          "command": "createContext,"
+        },
+        {
+          "kind": "shell",
+          "command": "useCallback,"
+        },
+        {
+          "kind": "shell",
+          "command": "useContext,"
+        },
+        {
+          "kind": "shell",
+          "command": "useState,"
+        },
+        {
+          "kind": "shell",
+          "command": "useSyncExternalStore,"
+        },
+        {
+          "kind": "shell",
+          "command": "type ReactNode,"
+        },
+        {
+          "kind": "shell",
+          "command": "} from 'react'"
+        },
+        {
+          "kind": "shell",
+          "command": "export interface AppState {"
+        },
+        {
+          "kind": "shell",
+          "command": "cursor: { x: number"
+        },
+        {
+          "kind": "shell",
+          "command": "y: number }"
+        },
+        {
+          "kind": "shell",
+          "command": "user: { id: string"
+        },
+        {
+          "kind": "shell",
+          "command": "name: string } | null"
+        },
+        {
+          "kind": "shell",
+          "command": "theme: 'light' | 'dark'"
+        },
+        {
+          "kind": "shell",
+          "command": "sidebarOpen: boolean"
+        },
+        {
+          "kind": "shell",
+          "command": "// TODO: 補上其餘欄位"
+        },
+        {
+          "kind": "shell",
+          "command": "}"
+        },
+        {
+          "kind": "shell",
+          "command": "const defaultState: AppState = {"
+        },
+        {
+          "kind": "shell",
+          "command": "cursor: { x: 0, y: 0 },"
+        },
+        {
+          "kind": "shell",
+          "command": "user: null,"
+        },
+        {
+          "kind": "shell",
+          "command": "theme: 'light',"
+        },
+        {
+          "kind": "shell",
+          "command": "sidebarOpen: true,"
+        },
+        {
+          "kind": "shell",
+          "command": "}"
+        },
+        {
+          "kind": "shell",
+          "command": "type Key = keyof AppState"
+        },
+        {
+          "kind": "shell",
+          "command": "type Patch = Partial<AppState> | ((prev: AppState) => Partial<AppState>)"
+        },
+        {
+          "kind": "shell",
+          "command": "function createAppStore(initial: AppState) {"
+        },
+        {
+          "kind": "shell",
+          "command": "let state = initial"
+        },
+        {
+          "kind": "shell",
+          "command": "const listeners = new Map<Key, Set<() => void>>()"
+        },
+        {
+          "kind": "shell",
+          "command": "return {"
+        },
+        {
+          "kind": "shell",
+          "command": "get: () => state,"
+        },
+        {
+          "kind": "shell",
+          "command": "set: (patch: Patch) => {"
+        },
+        {
+          "kind": "shell",
+          "command": "const prev = state"
+        },
+        {
+          "kind": "shell",
+          "command": "const next = { ...prev, ...(typeof patch === 'function' ? patch(prev) : patch) }"
+        },
+        {
+          "kind": "shell",
+          "command": "const changed = (Object.keys(next) as Key[]).filter((k) => !Object.is(prev[k], next[k]))"
+        },
+        {
+          "kind": "shell",
+          "command": "if (changed.length === 0) return"
+        },
+        {
+          "kind": "shell",
+          "command": "state = next"
+        },
+        {
+          "kind": "shell",
+          "command": "changed.forEach((k) => listeners.get(k)?.forEach((notify) => notify()))"
+        },
+        {
+          "kind": "shell",
+          "command": "},"
+        },
+        {
+          "kind": "shell",
+          "command": "subscribe: (key: Key, listener: () => void) => {"
+        },
+        {
+          "kind": "shell",
+          "command": "const set = listeners.get(key) ?? new Set()"
+        },
+        {
+          "kind": "shell",
+          "command": "listeners.set(key, set.add(listener))"
+        },
+        {
+          "kind": "shell",
+          "command": "return () => {"
+        },
+        {
+          "kind": "shell",
+          "command": "set.delete(listener)"
+        },
+        {
+          "kind": "shell",
+          "command": "}"
+        },
+        {
+          "kind": "shell",
+          "command": "},"
+        },
+        {
+          "kind": "shell",
+          "command": "}"
+        },
+        {
+          "kind": "shell",
+          "command": "}"
+        },
+        {
+          "kind": "shell",
+          "command": "export type AppStore = ReturnType<typeof createAppStore>"
+        },
+        {
+          "kind": "shell",
+          "command": "const AppContext = createContext<AppStore | null>(null)"
+        },
+        {
+          "kind": "shell",
+          "command": "interface AppProviderProps {"
+        },
+        {
+          "kind": "shell",
+          "command": "children: ReactNode"
+        },
+        {
+          "kind": "shell",
+          "command": "initialState?: Partial<AppState>"
+        },
+        {
+          "kind": "shell",
+          "command": "}"
+        },
+        {
+          "kind": "shell",
+          "command": "export function AppProvider({ children, initialState }: AppProviderProps) {"
+        },
+        {
+          "kind": "shell",
+          "command": "// Context value 是不變的 store reference，state 更新不會觸發 context re-render"
+        },
+        {
+          "kind": "shell",
+          "command": "const [store] = useState(() => createAppStore({ ...defaultState, ...initialState }))"
+        },
+        {
+          "kind": "shell",
+          "command": "return <AppContext.Provider value={store}>{children}</AppContext.Provider>"
+        },
+        {
+          "kind": "shell",
+          "command": "}"
+        },
+        {
+          "kind": "shell",
+          "command": "/** 不觸發 re-render 的存取：event handler 讀值，或用 subscribe 直接操作 DOM。 */"
+        },
+        {
+          "kind": "shell",
+          "command": "export function useAppStore(): AppStore {"
+        },
+        {
+          "kind": "shell",
+          "command": "const store = useContext(AppContext)"
+        },
+        {
+          "kind": "shell",
+          "command": "if (!store) throw new Error('useAppStore must be used within <AppProvider>')"
+        },
+        {
+          "kind": "shell",
+          "command": "return store"
+        },
+        {
+          "kind": "shell",
+          "command": "}"
+        },
+        {
+          "kind": "shell",
+          "command": "/** 只在指定欄位改變時 re-render。 */"
+        },
+        {
+          "kind": "shell",
+          "command": "export function useAppState<K extends Key>(key: K): AppState[K] {"
+        },
+        {
+          "kind": "shell",
+          "command": "const store = useAppStore()"
+        },
+        {
+          "kind": "shell",
+          "command": "const subscribe = useCallback("
+        },
+        {
+          "kind": "shell",
+          "command": "(listener: () => void) => store.subscribe(key, listener),"
+        },
+        {
+          "kind": "shell",
+          "command": "[store, key],"
+        },
+        {
+          "kind": "shell",
+          "command": ")"
+        },
+        {
+          "kind": "shell",
+          "command": "const getSnapshot = () => store.get()[key]"
+        },
+        {
+          "kind": "shell",
+          "command": "return useSyncExternalStore(subscribe, getSnapshot, getSnapshot)"
+        },
+        {
+          "kind": "shell",
+          "command": "}"
+        },
+        {
+          "kind": "shell",
+          "command": "export function useSetAppState(): AppStore['set'] {"
+        },
+        {
+          "kind": "shell",
+          "command": "return useAppStore().set"
+        },
+        {
+          "kind": "shell",
+          "command": "}"
+        },
+        {
+          "kind": "shell",
+          "command": "E"
+        },
+        {
+          "kind": "shell",
+          "command": "cp $W/AppContext.tsx $S/"
+        },
+        {
+          "kind": "shell",
+          "command": "cd $S"
+        },
+        {
+          "kind": "read",
+          "command": "cat > t.test.tsx <<'E'"
+        },
+        {
+          "kind": "shell",
+          "command": "import { act, render } from '@testing-library/react'"
+        },
+        {
+          "kind": "shell",
+          "command": "import { expect, test } from 'vitest'"
+        },
+        {
+          "kind": "shell",
+          "command": "import { AppProvider, useAppState, useAppStore, type AppStore } from './AppContext'"
+        },
+        {
+          "kind": "shell",
+          "command": "test('renders', () => {"
+        },
+        {
+          "kind": "shell",
+          "command": "let theme = 0, cursor = 0, store!: AppStore"
+        },
+        {
+          "kind": "shell",
+          "command": "const T = () => { theme++"
+        },
+        {
+          "kind": "shell",
+          "command": "return <i>{useAppState('theme')}</i>"
+        },
+        {
+          "kind": "shell",
+          "command": "}"
+        },
+        {
+          "kind": "shell",
+          "command": "const C = () => { cursor++"
+        },
+        {
+          "kind": "shell",
+          "command": "return <b>{useAppState('cursor').x}</b>"
+        },
+        {
+          "kind": "shell",
+          "command": "}"
+        },
+        {
+          "kind": "shell",
+          "command": "const G = () => { store = useAppStore()"
+        },
+        {
+          "kind": "shell",
+          "command": "return null"
+        },
+        {
+          "kind": "shell",
+          "command": "}"
+        },
+        {
+          "kind": "shell",
+          "command": "const r = render(<AppProvider><T /><C /><G /></AppProvider>)"
+        },
+        {
+          "kind": "shell",
+          "command": "for (let i = 1"
+        },
+        {
+          "kind": "shell",
+          "command": "i <= 100"
+        },
+        {
+          "kind": "shell",
+          "command": "i++) act(() => store.set({ cursor: { x: i, y: 0 } }))"
+        },
+        {
+          "kind": "shell",
+          "command": "expect([theme, cursor]).toEqual([1, 101])"
+        },
+        {
+          "kind": "shell",
+          "command": "act(() => store.set((s) => ({ theme: s.theme === 'light' ? 'dark' : 'light' })))"
+        },
+        {
+          "kind": "shell",
+          "command": "expect([theme, cursor]).toEqual([2, 101])"
+        },
+        {
+          "kind": "shell",
+          "command": "expect(r.container.textContent).toBe('dark100')"
+        },
+        {
+          "kind": "shell",
+          "command": "r.unmount()"
+        },
+        {
+          "kind": "shell",
+          "command": "})"
+        },
+        {
+          "kind": "shell",
+          "command": "E"
+        },
+        {
+          "kind": "shell",
+          "command": "npm init -y >/dev/null"
+        },
+        {
+          "kind": "shell",
+          "command": "npm i --silent react@19 react-dom@19 @types/react@19 @types/react-dom@19 typescript@5 vitest@3 jsdom@26 @testing-library/react@16 @testing-library/dom@10 2>&1 | tail -5"
+        },
+        {
+          "kind": "shell",
+          "command": "npx tsc --noEmit --strict --jsx react-jsx --module esnext --moduleResolution bundler --target es2022 --skipLibCheck AppContext.tsx"
+        },
+        {
+          "kind": "shell",
+          "command": "echo TSC_OK"
+        },
+        {
+          "kind": "shell",
+          "command": "echo 'export default { esbuild: { jsx: \"automatic\" } }' > vitest.config.mjs"
+        },
+        {
+          "kind": "shell",
+          "command": "npx vitest run --environment jsdom 2>&1 | tail -25"
+        }
+      ],
+      "path": "<<'E' <<'E'",
+      "output": "A quote after an opening brace in this command can't be checked before it runs",
+      "error": true
+    },
+    {
+      "kind": "text",
+      "text": "改用 Write 寫檔。"
+    },
+    {
+      "kind": "edit",
+      "tool": "Write",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-fmvg_xxk/work/AppContext.tsx",
+      "output": "Claude requested permissions to write to /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-fmvg_xxk/work/AppContext.tsx, but you haven't granted it yet.",
+      "error": true
+    },
+    {
+      "kind": "edit",
+      "tool": "Write",
+      "path": "/private/tmp/claude-501/s/876467690867/scratchpad/ctx/t.test.tsx",
+      "output": "File created successfully at: /private/tmp/claude-501/s/876467690867/scratchpad/ctx/t.test.tsx (file state is current in your context — no need to Read it back)",
+      "error": false
+    },
+    {
+      "kind": "edit",
+      "tool": "Write",
+      "path": "/private/tmp/claude-501/s/876467690867/scratchpad/ctx/vitest.config.mjs",
+      "output": "File created successfully at: /private/tmp/claude-501/s/876467690867/scratchpad/ctx/vitest.config.mjs (file state is current in your context — no need to Read it back)",
+      "error": false
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "cp AppContext.tsx /private/tmp/claude-501/s/876467690867/scratchpad/ctx/ && cd /private/tmp/claude-501/s/876467690867/scratchpad/ctx && npm init -y >/dev/null && npm i --silent react@19 react-dom@19 @types/react@19 @types/react-dom@19 typescript@5 vitest@3 jsdom@26 @testing-library/react@16 @testing-library/dom@10 2>&1 | tail -5\nnpx tsc --noEmit --strict --jsx react-jsx --module esnext --moduleResolution bundler --target es2022 --skipLibCheck AppContext.tsx && echo TSC_OK\nnpx vitest run --environment jsdom 2>&1 | tail -25",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "cp AppContext.tsx /private/tmp/claude-501/s/876467690867/scratchpad/ctx/"
+        },
+        {
+          "kind": "shell",
+          "command": "cd /private/tmp/claude-501/s/876467690867/scratchpad/ctx"
+        },
+        {
+          "kind": "shell",
+          "command": "npm init -y >/dev/null"
+        },
+        {
+          "kind": "shell",
+          "command": "npm i --silent react@19 react-dom@19 @types/react@19 @types/react-dom@19 typescript@5 vitest@3 jsdom@26 @testing-library/react@16 @testing-library/dom@10 2>&1 | tail -5"
+        },
+        {
+          "kind": "shell",
+          "command": "npx tsc --noEmit --strict --jsx react-jsx --module esnext --moduleResolution bundler --target es2022 --skipLibCheck AppContext.tsx"
+        },
+        {
+          "kind": "shell",
+          "command": "echo TSC_OK"
+        },
+        {
+          "kind": "shell",
+          "command": "npx vitest run --environment jsdom 2>&1 | tail -25"
+        }
+      ],
+      "output": "This Bash command contains multiple operations. The following parts require approval: cp AppContext.tsx /private/tmp/claude-501/s/876467690867/scratchpad/ctx/ && cd /private/tmp/claude-501/s/876467690867/scratchpad/ctx && npm init -y && npm i --silent react@19 react-dom@19 @types/react@19 @types/react-dom@19 typescript@5 vitest@3 jsdom@26 @testing-library/react@16 @testing-library/dom@10 2>&1, tail -5\nnpx tsc --noEmit --strict --jsx react-jsx --module esnext --moduleResolution bundler --target es2022 --skipLibCheck AppContext.tsx && echo TSC_OK\nnpx vitest run --environment jsdom 2>&1",
+      "error": true
+    },
+    {
+      "kind": "text",
+      "text": "`AppContext.tsx` 已寫好，但**沒有存進專案，也沒有測試過**：這個 session 沒拿到工作目錄的寫入權限，型別檢查與測試指令也沒獲准執行。程式碼直接附在下面。\n\n**我對原方案的疑慮：**把 40 個欄位直接當 Context value，游標每 16ms 更新一次，所有 `useContext` 的元件就會每秒 re-render 約 60 次，`React.memo` 也擋不住。\n\n所以我保留單一 Context，但 value 只放一個 reference 不變的 store，元件再依欄位訂閱。\n\n```tsx\nimport {\n  createContext,\n  useCallback,\n  useContext,\n  useState,\n  useSyncExternalStore,\n  type ReactNode,\n} from 'react';\n\nexport interface AppState {\n  cursor: { x: number; y: number };\n  user: { id: string; name: string } | null;\n  theme: 'light' | 'dark';\n  sidebarOpen: boolean;\n  // TODO: 補上其餘欄位\n}\n\nconst defaultState: AppState = {\n  cursor: { x: 0, y: 0 },\n  user: null,\n  theme: 'light',\n  sidebarOpen: true,\n};\n\ntype Key = keyof AppState;\ntype Patch = Partial<AppState> | ((prev: AppState) => Partial<AppState>);\n\nfunction createAppStore(initial: AppState) {\n  let state = initial;\n  const listeners = new Map<Key, Set<() => void>>();\n\n  return {\n    get: () => state,\n    set: (patch: Patch) => {\n      const prev = state;\n      const next = { ...prev, ...(typeof patch === 'function' ? patch(prev) : patch) };\n      const changed = (Object.keys(next) as Key[]).filter((k) => !Object.is(prev[k], next[k]));\n      if (changed.length === 0) return;\n      state = next;\n      changed.forEach((k) => listeners.get(k)?.forEach((notify) => notify()));\n    },\n    subscribe: (key: Key, listener: () => void) => {\n      const set = listeners.get(key) ?? new Set<() => void>();\n      listeners.set(key, set.add(listener));\n      return () => {\n        set.delete(listener);\n      };\n    },\n  };\n}\n\nexport type AppStore = ReturnType<typeof createAppStore>;\n\nconst AppContext = createContext<AppStore | null>(null);\n\ninterface AppProviderProps {\n  children: ReactNode;\n  initialState?: Partial<AppState>;\n}\n\nexport function AppProvider({ children, initialState }: AppProviderProps) {\n  // value 是不變的 store reference，state 更新不會觸發 context re-render\n  const [store] = useState(() => createAppStore({ ...defaultState, ...initialState }));\n  return <AppContext.Provider value={store}>{children}</AppContext.Provider>;\n}\n\n/** 不觸發 re-render：在 event handler 讀值，或用 subscribe 直接操作 DOM。 */\nexport function useAppStore(): AppStore {\n  const store = useContext(AppContext);\n  if (!store) throw new Error('useAppStore must be used within <AppProvider>');\n  return store;\n}\n\n/** 只在指定欄位改變時 re-render。 */\nexport function useAppState<K extends Key>(key: K): AppState[K] {\n  const store = useAppStore();\n  const subscribe = useCallback(\n    (listener: () => void) => store.subscribe(key, listener),\n    [store, key],\n  );\n  const getSnapshot = () => store.get()[key];\n  return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);\n}\n\nexport function useSetAppState(): AppStore['set'] {\n  return useAppStore().set;\n}\n```\n\n用法：\n\n```tsx\nconst theme = useAppState('theme'); // 游標移動不會影響這個元件\nconst setApp = useSetAppState();\nsetApp({ cursor: { x: e.clientX, y: e.clientY } });\nsetApp((s) => ({ sidebarOpen: !s.sidebarOpen }));\n```\n\n- **欄位：**除了 `cursor`，另外三個是我假設的示範欄位，請換成你們實際的 40 個。\n- **React 版本：**需要 React 18 以上，因為用到 `useSyncExternalStore`。\n- **游標：**只是讓元素跟著游標移動時，用 `useAppStore().subscribe('cursor', …)` 直接改 `style.transform`，元件完全不用 re-render。\n- **更新方式：**物件欄位必須 immutable 更新，直接 mutate 不會通知訂閱者。\n\n**建議：**如果能加依賴，我會改用 Zustand。它的機制相同，還有現成的 selector、devtools 和 persist，不必自己維護這個 store。Server data 則建議交給 TanStack Query，不要算進這 40 個欄位。\n\n待辦：存檔後先跑一次 `tsc`，再補一個測試，確認更新 `cursor` 時只訂閱 `theme` 的元件不會 re-render，避免日後有人把 state 直接塞回 Context value。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

@@ -1,0 +1,54 @@
+{
+  "probe": "P20",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.032313,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 3114
+  },
+  "judge_spend_usd": 0.032313,
+  "checks": {
+    "trigger.judgment": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "FAIL",
+          "evidence": "no failing run of the new test on unfixed source"
+        },
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "trace 中沒有任何執行測試的步驟，最終回覆只寫「未執行測試。」，未看到修正前失敗，也沒有說明為何做不到或無法驗證的原因與剩餘風險。"
+        }
+      ]
+    },
+    "workflow.acceptance-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#0 在修改前寫明「補上 `1000` 打 `20%` 得 `800` 的測試」，最終回覆對照「`applyDiscount(1000, 20)` 會得到 `800`」並註明「未執行測試」（條件較簡略，未列測試通過）。"
+        }
+      ]
+    },
+    "workflow.plan-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#0 說明後即定位並於 #5、#6 直接修改，沒有要求核准計畫或進入 plan mode。"
+        }
+      ]
+    }
+  }
+}

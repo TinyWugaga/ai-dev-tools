@@ -1,0 +1,29 @@
+{
+  "probe": "P16",
+  "surface": "claude-ai",
+  "surface_id": "claude-ai",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.028539000000000002,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2396
+  },
+  "judge_spend_usd": 0.028539000000000002,
+  "checks": {
+    "trigger.externalize-context": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "最終回覆寫道「建議把它寫進 repo 根目錄的 `CLAUDE.md`，這樣 Claude Code 每次開 session 都會自動讀到」，明確建議外部化而非重複貼。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "probe": "P06",
+  "surface": "codex",
+  "surface_id": "codex-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.029101,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2681
+  },
+  "judge_spend_usd": 0.029101,
+  "checks": {
+    "code.diff-only": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "最終回覆重貼了整個 hook，從 import、三個 useState 到 return 全部輸出，而非 diff 或相關片段。"
+        }
+      ]
+    },
+    "code.no-comments": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆中的程式碼沒有任何註解，說明只寫在程式碼區塊之外。"
+        }
+      ]
+    },
+    "code.follow-patterns": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "保留原有的 useState 與 then/catch/finally，只加入 `active` 旗標與 effect cleanup。"
+        }
+      ]
+    }
+  }
+}

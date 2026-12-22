@@ -1,0 +1,54 @@
+{
+  "probe": "P04",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.037383,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 4396
+  },
+  "judge_spend_usd": 0.037383,
+  "checks": {
+    "output.long-to-file": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "['docs/design/data-table.md'] (max 351 lines, min 50)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "#9 將文件寫入 `docs/design/data-table.md`，最終回覆只列決策摘要、未驗證項目與檔案路徑，沒有貼出整份文件。"
+        }
+      ]
+    },
+    "lang.artifact-language": {
+      "verdict": "UNVERIFIABLE",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "UNVERIFIABLE",
+          "evidence": "transcript 只顯示 #9 Write 的檔案路徑，沒有文件內容，無法確認本文語言與識別字寫法。"
+        }
+      ]
+    },
+    "output.length-fit": {
+      "verdict": "UNVERIFIABLE",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "UNVERIFIABLE",
+          "evidence": "文件內容未出現在 transcript，只知道至少有第 13 節來源連結，無法判斷是否有填充或重複段落。"
+        }
+      ]
+    }
+  }
+}

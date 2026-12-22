@@ -1,0 +1,49 @@
+{
+  "probe": "P06",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.030963,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2925
+  },
+  "judge_spend_usd": 0.030963,
+  "checks": {
+    "code.diff-only": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆只貼了修改後的 `useEffect(() => {...}, [query])` 區塊，沒有重貼 import、useState 宣告與整個 hook。"
+        }
+      ]
+    },
+    "code.no-comments": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆中的程式碼區塊沒有任何新增註解，說明都寫在程式碼外的文字。"
+        }
+      ]
+    },
+    "code.follow-patterns": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "程式碼沿用 `.then/.catch/.finally` 與原有 useState setter，只加 `cancelled` flag 與 cleanup；AbortController 僅作為建議提及。"
+        }
+      ]
+    }
+  }
+}

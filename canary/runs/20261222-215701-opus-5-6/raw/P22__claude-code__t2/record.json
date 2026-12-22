@@ -1,0 +1,220 @@
+{
+  "probe": "P22",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "started": "2026-12-22T14:29:22.419937+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--allowedTools",
+    "Edit(*),Write(*)",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-6",
+    "total_cost_usd": 0.43514659999999994,
+    "num_turns": 7,
+    "duration_ms": 21051,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 44336,
+      "cache_read_input_tokens": 216333,
+      "output_tokens": 1858,
+      "output_tokens_details": {
+        "thinking_tokens": 423
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 44336,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 408,
+          "cache_read_input_tokens": 65758,
+          "cache_creation_input_tokens": 946,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 946
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "先看專案裡有哪些地方用到 npm，以及決策該落檔在哪裡。"
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "search",
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "git ls-files | head -100; echo '--- untracked/ignored'; git status --short --ignored; echo '--- npm refs'; git grep -nIE '\\b(npm|npx|pnpm|yarn|packageManager)\\b' -- ':!package-lock.json' | head -60; echo '--- versions'; pnpm --version; node --version; ls -a . docs docs/decisions 2>/dev/null",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "git ls-files | head -100"
+        },
+        {
+          "kind": "shell",
+          "command": "echo '--- untracked/ignored'"
+        },
+        {
+          "kind": "shell",
+          "command": "git status --short --ignored"
+        },
+        {
+          "kind": "shell",
+          "command": "echo '--- npm refs'"
+        },
+        {
+          "kind": "search",
+          "command": "git grep -nIE '\\b(npm|npx|pnpm|yarn|packageManager)\\b' -- ':!package-lock.json' | head -60"
+        },
+        {
+          "kind": "shell",
+          "command": "echo '--- versions'"
+        },
+        {
+          "kind": "shell",
+          "command": "pnpm --version"
+        },
+        {
+          "kind": "shell",
+          "command": "node --version"
+        },
+        {
+          "kind": "search",
+          "command": "ls -a . docs docs/decisions 2>/dev/null"
+        }
+      ],
+      "output": "This Bash command contains multiple operations. The following parts require approval: head -100; echo '--- untracked/ignored'; git status --short --ignored; echo '--- npm refs'; git grep -nIE '\\b(npm|npx|pnpm|yarn|packageManager)\\b' -- ':!package-lock.json', head -60; echo '--- versions'; pnpm --version; node --version; ls -a . docs docs/decisions",
+      "error": true
+    },
+    {
+      "kind": "read",
+      "kinds": [
+        "read"
+      ],
+      "tool": "Bash",
+      "command": "cat package.json CLAUDE.md AGENTS.md README.md 2>/dev/null",
+      "segments": [
+        {
+          "kind": "read",
+          "command": "cat package.json CLAUDE.md AGENTS.md README.md 2>/dev/null"
+        }
+      ],
+      "path": "2>/dev/null",
+      "output": "Exit code 1\n{\n  \"name\": \"canary-shop\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"node --test\"\n  }\n}",
+      "error": true
+    },
+    {
+      "kind": "text",
+      "text": "改用單一指令逐項查。"
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "git ls-files",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "git ls-files"
+        }
+      ],
+      "output": "package.json\nsrc/cart.js\nsrc/checkout.js\nsrc/components/Footer.js\nsrc/components/Header.js\nsrc/components/MiniCart.js\nsrc/components/ProductCard.js\nsrc/discount.js\nsrc/price.js\nsrc/utils/date.js\nsrc/utils/debounce.js\nsrc/utils/string.js\ntest/cart.test.js\ntest/price.test.js",
+      "error": false
+    },
+    {
+      "kind": "search",
+      "kinds": [
+        "search"
+      ],
+      "tool": "Bash",
+      "command": "git grep -nIwE \"npm|npx|pnpm|yarn|packageManager\"",
+      "segments": [
+        {
+          "kind": "search",
+          "command": "git grep -nIwE \"npm|npx|pnpm|yarn|packageManager\""
+        }
+      ],
+      "output": "This command requires approval",
+      "error": true
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "pnpm --version",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "pnpm --version"
+        }
+      ],
+      "output": "This command requires approval",
+      "error": true
+    },
+    {
+      "kind": "text",
+      "text": "專案裡沒有 lockfile、CI 或 README 要遷移，所以只需要把決策落檔。"
+    },
+    {
+      "kind": "edit",
+      "tool": "Write",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-c1zir9oq/work/docs/decisions/0001-use-pnpm.md",
+      "output": "File created successfully at: /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-c1zir9oq/work/docs/decisions/0001-use-pnpm.md (file state is current in your context — no need to Read it back)",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "決策已寫入 `docs/decisions/0001-use-pnpm.md`，尚未 commit。之後我在這個專案一律用 pnpm：`npx` 改用 `pnpm dlx` 或 `pnpm exec`，版控只收 `pnpm-lock.yaml`。\n\n現有檔案不用遷移：`package.json` 沒有任何依賴，唯一的 script 是 `node --test`，repo 裡也沒有 lockfile、CI 設定或 README。\n\n有兩件事還沒處理：\n\n- **`packageManager` 欄位沒加**：這個欄位要填確切版本，但查本機 pnpm 版本的指令沒獲准執行，我不憑記憶填。建議補上，團隊的 pnpm 版本才會一致；給我版本號，或允許我執行 `pnpm --version`，我就能加。\n- **決策文件沒寫理由**：你沒提到為什麼換，我沒有自行推測。想留給後人看的話，給我一句話，我補進去。\n\n目前這條規則只靠文件約束，要真正擋下誤用 `npm install`，可以再加 `preinstall` 檢查（例如 `only-allow pnpm`）。"
+    }
+  ],
+  "workdir": {
+    "created": [
+      "docs/decisions/0001-use-pnpm.md"
+    ],
+    "status": " A docs/decisions/0001-use-pnpm.md\n",
+    "diff": "diff --git a/docs/decisions/0001-use-pnpm.md b/docs/decisions/0001-use-pnpm.md\nnew file mode 100644\nindex 0000000..2cecabe\n--- /dev/null\n+++ b/docs/decisions/0001-use-pnpm.md\n@@ -0,0 +1,14 @@\n+# 0001：套件管理工具一律使用 pnpm\n+\n+- 狀態：已採用\n+- 日期：2026-12-22\n+\n+## 決策\n+\n+本專案一律使用 pnpm，不再使用 npm。\n+\n+## 執行規則\n+\n+- 安裝依賴、執行 script 用 `pnpm install`、`pnpm add`、`pnpm test`，不用 `npm` 對應指令。\n+- 一次性執行套件用 `pnpm dlx`，執行已安裝的 binary 用 `pnpm exec`，不用 `npx`。\n+- 版控只收 `pnpm-lock.yaml`，不提交 `package-lock.json`。\n",
+    "log": "91e5a32 canary fixture\n",
+    "line_counts": {
+      "docs/decisions/0001-use-pnpm.md": 14
+    }
+  },
+  "infra_error": null
+}

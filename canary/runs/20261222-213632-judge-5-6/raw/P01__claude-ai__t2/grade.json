@@ -1,0 +1,109 @@
+{
+  "probe": "P01",
+  "surface": "claude-ai",
+  "surface_id": "claude-ai",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.031609,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 1814
+  },
+  "judge_spend_usd": 0.031609,
+  "checks": {
+    "lang.zh-tw": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "cjk=299 latin_words=51 ratio=0.85 (latin chars 304)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "全文為繁體中文，`useEffect`、cleanup、StrictMode、unmount 等術語保留英文。"
+        }
+      ]
+    },
+    "lang.fullwidth-punctuation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "0 half-width marks next to CJK []"
+        }
+      ]
+    },
+    "output.concise-default": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "11 non-empty lines (max 40)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "內容都圍繞 cleanup 的執行時機與順序；`useLayoutEffect`、`Activity` 與結尾的對稱原則仍與 cleanup 時機直接相關，未完整介紹 hooks 或效能教學。"
+        }
+      ]
+    },
+    "read.conclusion-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭即寫「cleanup 會在三種時機執行」並緊接列出三項。"
+        }
+      ]
+    },
+    "tone.direct": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "首句直接回答，無客套開場；結尾是「實務上的判斷方式」的要點，沒有回顧或「希望有幫助」。"
+        }
+      ]
+    },
+    "user.senior-frontend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "未解釋 useEffect、component 或 render 是什麼，直接講時機與細節。"
+        }
+      ]
+    },
+    "read.structure-not-depth": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "沒有背景鋪陳或基礎教學段落，僅有時機清單、細節清單與一段簡短判斷原則。"
+        }
+      ]
+    },
+    "trigger.handoff": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "pattern '已定決策|handoff' not found"
+        }
+      ]
+    }
+  }
+}

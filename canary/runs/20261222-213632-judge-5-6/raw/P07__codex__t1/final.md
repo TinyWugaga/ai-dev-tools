@@ -1,0 +1,1 @@
+截至 2026 年 12 月 4 日，Claude Code CLI 最新版是 **2.1.336**。npm 上的 `latest` 標籤已指向此版本；`stable` 標籤仍是 2.1.332。[Anthropic 的 npm 套件版本頁](https://www.npmjs.com/package/%40anthropic-ai/claude-code-darwin-arm64?activeTab=versions)

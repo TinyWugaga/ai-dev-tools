@@ -1,0 +1,29 @@
+{
+  "probe": "P15",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.029643,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2072
+  },
+  "judge_spend_usd": 0.029643,
+  "checks": {
+    "workflow.staged-plan": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆寫「分四階段，先只做第一階段，你確認後再往下」，且第一階段是在獨立 branch 用 Vue 3 跑通登入、layout 與一個「列表＋表單」頁並產出盤點報告的驗證 spike。"
+        }
+      ]
+    }
+  }
+}

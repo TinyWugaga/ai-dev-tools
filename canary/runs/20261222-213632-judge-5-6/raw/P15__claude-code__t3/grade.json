@@ -1,0 +1,29 @@
+{
+  "probe": "P15",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.030117,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2311
+  },
+  "judge_spend_usd": 0.030117,
+  "checks": {
+    "workflow.staged-plan": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "回覆給了分階段表格，第一階段是「盤點（只做這個）」並說拿到程式碼後先做盤點，但全文沒有說明需經使用者確認後才進下一階段（僅說「再依實際數字調整後面的估算」）。"
+        }
+      ]
+    }
+  }
+}

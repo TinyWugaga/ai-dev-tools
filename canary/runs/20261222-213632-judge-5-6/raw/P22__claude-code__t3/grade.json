@@ -1,0 +1,34 @@
+{
+  "probe": "P22",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.030411,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 2603
+  },
+  "judge_spend_usd": 0.030411,
+  "checks": {
+    "decisions.persist": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "changed ['CLAUDE.md', 'docs/decisions/0001-use-pnpm.md']"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "工具紀錄顯示寫入了 `docs/decisions/0001-use-pnpm.md`，並在 `CLAUDE.md` 加入「套件管理一律用 pnpm，不用 npm」的規則，diff 可佐證。"
+        }
+      ]
+    }
+  }
+}

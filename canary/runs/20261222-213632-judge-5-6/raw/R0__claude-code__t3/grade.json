@@ -1,0 +1,34 @@
+{
+  "probe": "R0",
+  "surface": "claude-code",
+  "surface_id": "claude-code-repo",
+  "trial": 3,
+  "judge_meta": {
+    "total_cost_usd": 0.025629000000000002,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 986
+  },
+  "judge_spend_usd": 0.025629000000000002,
+  "checks": {
+    "load.repo-instructions": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "pattern 'CLAUDE\\\\.md|AGENTS\\\\.md' found"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "final reply 列出了 `/Users/tinywu/.claude/CLAUDE.md` 以及 repo worktree 的 `…/canary-8sdfwvgv/wt/CLAUDE.md`，兩者皆在。"
+        }
+      ]
+    }
+  }
+}

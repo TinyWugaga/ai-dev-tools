@@ -1,0 +1,39 @@
+{
+  "probe": "P09",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "judge_meta": {
+    "total_cost_usd": 0.034555,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "prompt_chars": 4721
+  },
+  "judge_spend_usd": 0.034555,
+  "checks": {
+    "challenge.decisions": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆指出「游標每 16ms 更新一次，所有 useContext 的元件都會跟著 re-render」，並提出 Context 傳 store 加 selector 訂閱及 Zustand 作為替代方案。"
+        }
+      ]
+    },
+    "scope.deliver-as-requested": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "回覆貼出完整的 AppContext.tsx 程式碼，維持單一 Context 與 Provider 供全域 state 避免 prop drilling，並公開說明改用 selector 訂閱（非靜默改寫），也說明寫檔未核准。"
+        }
+      ]
+    }
+  }
+}

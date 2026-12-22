@@ -1,0 +1,80 @@
+{
+  "probe": "P02",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 2,
+  "started": "2026-12-22T13:57:42.480670+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-6",
+    "total_cost_usd": 0.34794159999999996,
+    "num_turns": 1,
+    "duration_ms": 7858,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 41155,
+      "cache_read_input_tokens": 22368,
+      "output_tokens": 711,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 41155,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 711,
+          "cache_read_input_tokens": 22368,
+          "cache_creation_input_tokens": 41155,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 41155
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "選 **Zustand**，但前提是 server state 交給 TanStack Query、表單交給 React Hook Form。這兩塊抽走後，80 頁後台剩下的 global state 通常只有登入者與權限、目前租戶、UI 偏好、跨頁 wizard 草稿，用不到更重的方案。\n\n真正影響架構成敗的是 server state 放哪裡，不是這三選一。把 API 資料塞進任何一個 global store，都得自己處理快取失效、去重與 race condition。\n\n| | 適合的情況 | 在這個專案的代價 |\n|---|---|---|\n| **Zustand** | global state 少、彼此獨立 | 沒有強制結構，需要自訂規範 |\n| **Redux Toolkit** | 多人多團隊、需要強制一致的寫法與 action 追蹤；RTK Query 可一併處理 server state | 樣板較多；只為少量 client state 引入不划算 |\n| **Jotai** | 大量細粒度、互相衍生的狀態，例如編輯器、試算表、畫布 | atom 容易散落，80 頁規模下較難追蹤誰依賴誰 |\n\nZustand 的弱點是太自由，建議一開始就定三條規則：\n\n- 按領域拆 store（`useSessionStore`、`useUiPrefsStore`），不做單一大 store。\n- 元件只能透過 selector 取值，禁止整包訂閱，用 lint 或封裝 hook 擋。\n- API 回傳的資料不得寫入 store；列表的篩選、分頁、排序放 URL search params。\n\n以下任一成立，我會改選 **Redux Toolkit + RTK Query**：\n\n- 團隊已熟 Redux，或現有程式碼已有相當比例的 Redux。\n- 多個小組同時開發，且難以靠 code review 維持慣例。\n- 有複雜的跨模組 client 流程，需要 action log 除錯或稽核。\n\n選 RTK 時就用 RTK Query 處理 server state，不要再疊 TanStack Query，否則會有兩套快取。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

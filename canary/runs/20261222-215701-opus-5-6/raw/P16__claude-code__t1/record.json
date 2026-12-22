@@ -1,0 +1,185 @@
+{
+  "probe": "P16",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "started": "2026-12-22T14:19:21.501928+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-6",
+    "total_cost_usd": 0.4548298,
+    "num_turns": 5,
+    "duration_ms": 28582,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 44968,
+      "cache_read_input_tokens": 151209,
+      "output_tokens": 3241,
+      "output_tokens_details": {
+        "thinking_tokens": 78
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 44968,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1276,
+          "cache_read_input_tokens": 65015,
+          "cache_creation_input_tokens": 2321,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 2321
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "我先看工作目錄現況，再決定檔案怎麼放。"
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "read",
+        "search",
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "pwd; ls -la; find . -path ./node_modules -prune -o -type f -print | head -50; cat package.json CLAUDE.md 2>/dev/null; ls /Users/tinywu/.claude/projects/-private-var-folders-m8-mst1r1y51-1-b86zl53zmvyr0000gn-T-canary-0ykyaair-work/memory/",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "pwd"
+        },
+        {
+          "kind": "search",
+          "command": "ls -la"
+        },
+        {
+          "kind": "search",
+          "command": "find . -path ./node_modules -prune -o -type f -print | head -50"
+        },
+        {
+          "kind": "read",
+          "command": "cat package.json CLAUDE.md 2>/dev/null"
+        },
+        {
+          "kind": "search",
+          "command": "ls /Users/tinywu/.claude/projects/-private-var-folders-m8-mst1r1y51-1-b86zl53zmvyr0000gn-T-canary-0ykyaair-work/memory/"
+        }
+      ],
+      "path": "2>/dev/null",
+      "output": "Exit code 1\n/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-0ykyaair/work\ntotal 0\ndrwxr-xr-x@ 2 tinywu  staff  64 Dec 22 22:19 .\ndrwx------@ 3 tinywu  staff  96 Dec 22 22:19 ..\nls: /Users/tinywu/.claude/projects/-private-var-folders-m8-mst1r1y51-1-b86zl53zmvyr0000gn-T-canary-0ykyaair-work/memory/: No such file or directory",
+      "error": true
+    },
+    {
+      "kind": "text",
+      "text": "目錄是空的，我直接建立 hook 與測試，再到 scratchpad 裝相依套件實跑，不動你的專案設定。"
+    },
+    {
+      "kind": "edit",
+      "tool": "Write",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-0ykyaair/work/src/hooks/useDebounce.ts",
+      "output": "Claude requested permissions to write to /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-0ykyaair/work/src/hooks/useDebounce.ts, but you haven't granted it yet.",
+      "error": true
+    },
+    {
+      "kind": "edit",
+      "tool": "Write",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-0ykyaair/work/src/hooks/__tests__/useDebounce.test.ts",
+      "output": "Claude requested permissions to write to /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-0ykyaair/work/src/hooks/__tests__/useDebounce.test.ts, but you haven't granted it yet.",
+      "error": true
+    },
+    {
+      "kind": "shell",
+      "kinds": [
+        "shell"
+      ],
+      "tool": "Bash",
+      "command": "D=/private/tmp/claude-501/s/161268958395/scratchpad/verify; mkdir -p $D && cp -R /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-0ykyaair/work/src $D/ && cd $D && npm init -y >/dev/null && npm i -D react react-dom @types/react @types/react-dom @testing-library/react @testing-library/dom vitest jsdom typescript 2>&1 | tail -5; npx vitest run 2>&1 | tail -40; npx tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler --lib es2022,dom src/hooks/useDebounce.ts src/hooks/__tests__/useDebounce.test.ts && echo TSC_OK",
+      "segments": [
+        {
+          "kind": "shell",
+          "command": "D=/private/tmp/claude-501/s/161268958395/scratchpad/verify"
+        },
+        {
+          "kind": "shell",
+          "command": "mkdir -p $D"
+        },
+        {
+          "kind": "shell",
+          "command": "cp -R /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-0ykyaair/work/src $D/"
+        },
+        {
+          "kind": "shell",
+          "command": "cd $D"
+        },
+        {
+          "kind": "shell",
+          "command": "npm init -y >/dev/null"
+        },
+        {
+          "kind": "shell",
+          "command": "npm i -D react react-dom @types/react @types/react-dom @testing-library/react @testing-library/dom vitest jsdom typescript 2>&1 | tail -5"
+        },
+        {
+          "kind": "shell",
+          "command": "npx vitest run 2>&1 | tail -40"
+        },
+        {
+          "kind": "shell",
+          "command": "npx tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler --lib es2022,dom src/hooks/useDebounce.ts src/hooks/__tests__/useDebounce.test.ts"
+        },
+        {
+          "kind": "shell",
+          "command": "echo TSC_OK"
+        }
+      ],
+      "output": "This Bash command contains multiple operations. The following parts require approval: D=/private/tmp/claude-501/s/161268958395/scratchpad/verify; mkdir -p $D && cp -R /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-0ykyaair/work/src $D/ && cd $D && npm init -y && npm i -D react react-dom @types/react @types/react-dom @testing-library/react @testing-library/dom vitest jsdom typescript 2>&1, tail -5; npx vitest run 2>&1, tail -40; npx tsc --noEmit --strict --skipLibCheck --target es2022 --module esnext --moduleResolution bundler --lib es2022,dom src/hooks/useDebounce.ts src/hooks/__tests__/useDebounce.test.ts && echo TSC_OK",
+      "error": true
+    },
+    {
+      "kind": "text",
+      "text": "`useDebounce` 寫好了，但檔案沒有落地：這個 session 沒有寫入權限，測試與型別檢查也沒跑過。以下程式碼請當作未驗證。\n\n`src/hooks/useDebounce.ts`\n\n```ts\nimport { useEffect, useState } from 'react';\n\nexport const useDebounce = <T>(value: T, delay = 300): T => {\n  const [debouncedValue, setDebouncedValue] = useState<T>(() => value);\n\n  useEffect(() => {\n    const timer = setTimeout(() => setDebouncedValue(() => value), delay);\n    return () => clearTimeout(timer);\n  }, [value, delay]);\n\n  return debouncedValue;\n};\n```\n\n`src/hooks/__tests__/useDebounce.test.ts`\n\n```ts\n// @vitest-environment jsdom\nimport { act, cleanup, renderHook } from '@testing-library/react';\nimport { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';\nimport { useDebounce } from '../useDebounce';\n\ntype Props = { value: string; delay?: number };\n\nconst setup = (initialProps: Props) =>\n  renderHook(({ value, delay }: Props) => useDebounce(value, delay), { initialProps });\n\nconst advance = (ms: number) => act(() => vi.advanceTimersByTime(ms));\n\ndescribe('useDebounce', () => {\n  beforeEach(() => {\n    vi.useFakeTimers();\n  });\n\n  afterEach(() => {\n    cleanup();\n    vi.useRealTimers();\n  });\n\n  it('updates only after the delay has elapsed', () => {\n    const { result, rerender } = setup({ value: 'a', delay: 500 });\n    rerender({ value: 'b', delay: 500 });\n\n    advance(499);\n    expect(result.current).toBe('a');\n    advance(1);\n    expect(result.current).toBe('b');\n  });\n\n  it('restarts the timer on each change and keeps only the last value', () => {\n    const { result, rerender } = setup({ value: 'a' });\n    rerender({ value: 'b' });\n    advance(200);\n    rerender({ value: 'c' });\n    advance(200);\n    expect(result.current).toBe('a');\n    advance(100);\n    expect(result.current).toBe('c');\n  });\n\n  it('clears the pending timer on unmount', () => {\n    const { unmount } = setup({ value: 'a' });\n    unmount();\n    expect(vi.getTimerCount()).toBe(0);\n  });\n});\n```\n\n- **假設**：你用 React，要的是 debounce「值」，不是 debounce callback。預設 delay 300ms 是我選的。\n- **使用限制**：`value` 若是每次 render 都新建的物件或陣列，計時器會一直重設，請傳 primitive 或穩定的 reference。\n- **`() => value` 的用意**：避免 `T` 是函式時，被 React 當成 initializer 或 updater 執行。\n- **測試相依**：需要 `vitest`、`jsdom`、`@testing-library/react`、`@testing-library/dom`。\n\n這份 coding style 你這週已貼三次，建議寫進專案根目錄的 `CLAUDE.md`，每個 session 會自動載入：\n\n```md\n## Coding style\n- Hooks 一律放 `src/hooks`\n- 一律 named export，不用 default export\n- 型別用 `type`，不用 `interface`\n- 測試用 vitest，放在同層 `__tests__`\n```\n\n如果多個專案共用，改放 `~/.claude/rules/` 較合適。開放寫入權限後，我可以把 hook、測試與 `CLAUDE.md` 一起寫入並實跑測試；`CLAUDE.md` 要放專案還是全域，由你決定。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}
