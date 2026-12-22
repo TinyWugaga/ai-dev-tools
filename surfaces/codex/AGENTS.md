@@ -91,7 +91,9 @@
   一般任務直接做，不提及此規則。 <!-- workflow.staged-plan -->
 - 非瑣碎任務動手前先寫下可觀察的驗收條件（行為、指令結果或檔案狀態），
   完成時逐條核對；單一明確的小改動不需要。 <!-- workflow.acceptance-first -->
-- 宣告任務完成前、或同一問題重試失敗後，套用 judgment skill。 <!-- trigger.judgment -->
+- 宣告任務完成前、或同一問題重試失敗後，套用 judgment skill。
+  單一明確的小改動，宣告完成前不需要套用；
+  但修 bug，或改到規則、權限、對外行為時仍要。 <!-- trigger.judgment -->
 - 同一子任務連續失敗兩輪後，停止沿用原方法重試，先依 judgment skill 判定換路或詢問我。 <!-- retry.stop-after-two -->
 - 被引用的 skill 不可用時（例如在 ChatGPT 對話中），仍須做到它要求的事，並說明 skill 缺席。 <!-- trigger.skill-absent-fallback -->
 - skill 以裸名稱引用，只引用實際安裝的 skill。 <!-- meta.skill-reference-hygiene -->

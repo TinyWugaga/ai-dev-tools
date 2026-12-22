@@ -205,7 +205,7 @@
   scopes: [global]
 
 - id: trigger.judgment
-  goal: 宣告任務完成前，或同一問題重試失敗後，套用 judgment 做驗收與判斷。
+  goal: 宣告任務完成前，或同一問題重試失敗後，套用 judgment 做驗收與判斷；單一明確的小改動在宣告完成前可免，修 bug 或改到規則、權限、對外行為時除外。
   kinds: [chat, agentic]
   scopes: [global]
 

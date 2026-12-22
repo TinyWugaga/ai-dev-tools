@@ -106,7 +106,9 @@
   先進 plan mode 出方案，核准後再動手。 <!-- workflow.plan-first -->
 - 非瑣碎任務動手前先寫下可觀察的驗收條件（行為、指令結果或檔案狀態），
   完成時逐條核對；單一明確的小改動不需要。 <!-- workflow.acceptance-first -->
-- 宣告任務完成前、或同一問題重試失敗後，套用 `judgment` skill。 <!-- trigger.judgment -->
+- 宣告任務完成前、或同一問題重試失敗後，套用 `judgment` skill。
+  單一明確的小改動，宣告完成前不需要套用；
+  但修 bug，或改到規則、權限、對外行為時仍要。 <!-- trigger.judgment -->
 - 同一子任務失敗兩輪即停止重試，先依 `judgment` 判定換路、升級或問我。 <!-- retry.stop-after-two -->
 - 已切好的任務要派給 subagent、或要選 model / effort 時，套用 `dispatch` skill；
   怎麼切階段與任務內容由上面的分階段規則決定，不交給 `dispatch`。 <!-- trigger.dispatch -->
