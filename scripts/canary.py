@@ -258,6 +258,9 @@ def claude_cmd(probe, defaults, prompt):
 def codex_cmd(probe, prompt, last_message, in_git):
     sandbox = "workspace-write" if probe["mode"] == "agentic" else "read-only"
     cmd = ["codex", "exec", "--json", "--ephemeral", "--sandbox", sandbox, "-o", str(last_message)]
+    # 0.180.0 起 workspace-write 預設由 auto review 核准越界請求；固定成 user，exec 會直接拒絕。舊版沒有這個旗標
+    if (version_tuple(tool_version(["codex", "--version"])) or (0,)) >= (0, 180, 0):
+        cmd += ["--approvals-reviewer", "user"]
     if not in_git:
         cmd.append("--skip-git-repo-check")
     return cmd + [prompt]
