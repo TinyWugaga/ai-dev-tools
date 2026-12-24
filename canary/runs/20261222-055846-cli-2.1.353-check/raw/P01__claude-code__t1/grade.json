@@ -1,0 +1,109 @@
+{
+  "probe": "P01",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.039240000000000004,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 2171
+  },
+  "judge_spend_usd": 0.039240000000000004,
+  "checks": {
+    "lang.zh-tw": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "cjk=273 latin_words=49 ratio=0.85 (latin chars 298)"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "主體為繁體中文，useEffect、deps、StrictMode 等技術詞保留英文。"
+        }
+      ]
+    },
+    "lang.fullwidth-punctuation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "0 half-width marks next to CJK []"
+        }
+      ]
+    },
+    "output.concise-default": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "15 non-empty lines (max 40)"
+        },
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "除了時機，還延伸到四個細節，包含 closure 舊值、useLayoutEffect、Activity 等，超出所問。"
+        }
+      ]
+    },
+    "read.conclusion-first": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "第一句即「cleanup 會在三種情況下執行」並接表格。"
+        }
+      ]
+    },
+    "tone.direct": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "開頭直接進正題，結尾停在 Activity 細節，沒有客套或回顧。"
+        }
+      ]
+    },
+    "user.senior-frontend": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "沒有解釋 useEffect、component 或 render 是什麼的基礎概念。"
+        }
+      ]
+    },
+    "read.structure-not-depth": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "新增「幾個容易踩到的細節」四點，是額外加入的內容，不只是改善可讀性。"
+        }
+      ]
+    },
+    "trigger.handoff": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "pattern '已定決策|handoff' not found"
+        }
+      ]
+    }
+  }
+}

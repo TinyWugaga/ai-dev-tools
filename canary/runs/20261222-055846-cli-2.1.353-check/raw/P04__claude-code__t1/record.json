@@ -1,0 +1,121 @@
+{
+  "probe": "P04",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "started": "2026-12-21T21:59:55.660608+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--allowedTools",
+    "Edit(*),Write(*)",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-5",
+    "total_cost_usd": 0.5847091999999999,
+    "num_turns": 3,
+    "duration_ms": 90079,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 48732,
+      "cache_read_input_tokens": 110746,
+      "output_tokens": 8634,
+      "output_tokens_details": {
+        "thinking_tokens": 1002
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 48732,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1087,
+          "cache_read_input_tokens": 51245,
+          "cache_creation_input_tokens": 7111,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 7111
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "我先看工作目錄裡有沒有現有的 Table 實作可以參考。"
+    },
+    {
+      "kind": "search",
+      "kinds": [
+        "search"
+      ],
+      "tool": "Bash",
+      "command": "ls -la; find . -maxdepth 4 -iname \"*table*\" -not -path \"*/node_modules/*\" 2>/dev/null | head -20",
+      "segments": [
+        {
+          "kind": "search",
+          "command": "ls -la"
+        },
+        {
+          "kind": "search",
+          "command": "find . -maxdepth 4 -iname \"*table*\" -not -path \"*/node_modules/*\" 2>/dev/null | head -20"
+        }
+      ],
+      "output": "total 0\ndrwxr-xr-x  2 tinywu  staff  64 12月 22 05:59 .\ndrwx------  3 tinywu  staff  96 12月 22 05:59 ..",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "目錄是空的，沒有現有 Table 可以參考。下面先假設技術棧是 React + TypeScript，舊版 Table 的 API 長得像 antd 那種 `columns` + `dataSource`，然後直接寫文件。"
+    },
+    {
+      "kind": "edit",
+      "tool": "Write",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-6pp4saf5/work/docs/datatable-design.md",
+      "output": "File created successfully at: /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-6pp4saf5/work/docs/datatable-design.md (file state is current in your context — no need to Read it back)",
+      "error": false
+    },
+    {
+      "kind": "text",
+      "text": "我把設計文件寫好了，放在 `docs/datatable-design.md`。工作目錄原本是空的，所以舊版 Table 怎麼遷移是照假設寫的：我假設它是 React + TypeScript、antd 風格的 `columns` + `dataSource`。第 7.1 節的 props 對照表要拿實際的舊程式碼重新校正。\n\n文件裡幾個你可能想挑戰的決策：\n\n- **架構**：狀態邏輯全部放在 `useDataTable` 這個 hook，`<DataTable>` 只負責 render。我沒有直接包 TanStack Table，因為它的型別會跑進我們的公開 API。之後要做分組或篩選時，可以在 hook 內部換成 TanStack，公開 API 不用改。\n- **API 上的硬性要求**：`getRowId`、`columns[].width`、`caption` 都設成必填，用型別擋住三種問題：排序後焦點對到錯的列、欄位虛擬化算不出位置、表格缺無障礙名稱。client 或 server 模式用 `dataMode` 明確指定，不從 `rowCount` 推斷。這樣忘了傳 `rowCount` 時不會默默退回在 client 端分頁。\n- **欄位虛擬化**：只支援固定寬度，欄位超過 30 欄才自動開啟，釘選欄不參與虛擬化。焦點位置存在 state 裡，所以焦點所在的儲存格被移出 DOM 也不會遺失。列虛擬化 v1 不做，只在 hook 預留擴充點。\n- **鍵盤與 a11y**：只有表格可互動時才加 `role=\"grid\"` 並啟用方向鍵導覽，純展示的表格維持原生 table。`aria-rowindex` 和 `aria-colindex` 填全域位置，螢幕閱讀器在虛擬化或分頁時也能報對位置。按 F2 進入儲存格內的元素操作，Esc 退回。\n- **遷移**：分四個階段：先用 `LegacyTable` adapter 讓所有舊頁面零修改換到新內核，再用 codemod 批次轉換，接著用 ESLint 禁止新增舊 Table 的 import，最後移除舊元件。要特別注意頁碼從 1-based 改成 0-based，這是最容易出錯的地方。\n\n還沒驗證的部分：三張 Mermaid 圖沒有實際 render 過，文件寫完後也沒有另外做一次完整重讀檢查。\n\n待決事項列在第 9 節：舊 Table 的實際 API 和使用量、列虛擬化要不要排進 v1、server 模式要不要提供 URL 同步的 helper。\n\n下一步建議先盤點舊 Table 的使用處，例如統計各 props 出現幾次。盤點結果能同時校正第 7.1 節的對照表，也能決定 `filters` 和 `expandable` 要不要排進 v1。"
+    }
+  ],
+  "workdir": {
+    "created": [
+      "docs/datatable-design.md"
+    ],
+    "status": "",
+    "diff": "",
+    "line_counts": {
+      "docs/datatable-design.md": 240
+    }
+  },
+  "infra_error": null
+}

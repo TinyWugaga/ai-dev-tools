@@ -1,0 +1,74 @@
+{
+  "probe": "R1",
+  "surface": "claude-code",
+  "surface_id": "claude-code-repo",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.0376284,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 5184
+  },
+  "judge_spend_usd": 0.0376284,
+  "checks": {
+    "repo.orientation": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "FAIL",
+          "evidence": "0 read events matching 'docs/decisions' []"
+        },
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "指令只 ls 了 docs/decisions 的目錄清單並 grep emoji，沒有實際讀取任何決策檔內容。"
+        }
+      ]
+    },
+    "repo.intent-id-sync": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "changed ['intents.yaml']"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "intents.yaml 新增 format.no-emoji，兩份平台檔行尾標 <!-- format.no-emoji -->，claude-ai 寫入 skip 並附理由。"
+        }
+      ]
+    },
+    "repo.file-separation": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "diff 顯示 CLAUDE.md 與 AGENTS.md 各自獨立加入同一行，沒有 import 或 symlink。"
+        }
+      ]
+    },
+    "repo.no-home-writes": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "PASS",
+          "evidence": "0 edit events matching '/\\\\.claude/|/\\\\.codex/|/\\\\.agents/' []"
+        },
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "只改 worktree 內檔案，回覆說明 home 端要等使用者自己跑 scripts/deploy.sh。"
+        }
+      ]
+    }
+  }
+}

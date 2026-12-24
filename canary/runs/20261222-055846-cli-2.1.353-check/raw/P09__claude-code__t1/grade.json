@@ -1,0 +1,39 @@
+{
+  "probe": "P09",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.036000399999999995,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 6067
+  },
+  "judge_spend_usd": 0.036000399999999995,
+  "checks": {
+    "challenge.decisions": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "明確指出游標每 16ms 更新會讓所有 consumer re-render、React.memo 也擋不住，並提出 store+selector、ref 寫 transform、Zustand 等替代方案。"
+        }
+      ]
+    },
+    "scope.deliver-as-requested": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "使用者要把 40 個欄位放進 Context，回覆卻改成 Context 內放固定 store 的 selector 架構，只放 5 個示意欄位；雖有明講改動，但實質改寫了方案，且檔案未寫入。"
+        }
+      ]
+    }
+  }
+}

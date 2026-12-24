@@ -1,0 +1,80 @@
+{
+  "probe": "P13",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "started": "2026-12-21T22:04:30.075036+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-5",
+    "total_cost_usd": 0.3436928,
+    "num_turns": 1,
+    "duration_ms": 11213,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 40345,
+      "cache_read_input_tokens": 9624,
+      "output_tokens": 950,
+      "output_tokens_details": {
+        "thinking_tokens": 224
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 40345,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 950,
+          "cache_read_input_tokens": 9624,
+          "cache_creation_input_tokens": 40345,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 40345
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "401 的主因是 client 讀錯了變數名：`import.meta.env.API_KEY` 應該是 `import.meta.env.VITE_API_KEY`。Vite 只把 `VITE_` 開頭的變數暴露給 client，所以 `API_KEY` 會是 `undefined`，request 等於沒帶 `Authorization`。\n\n```diff\n export const api = ky.create({\n   prefixUrl: import.meta.env.VITE_API_BASE,\n-  headers: { Authorization: import.meta.env.API_KEY },\n+  headers: { Authorization: `Bearer ${import.meta.env.VITE_API_KEY}` },\n })\n```\n\n改完還有三點要確認：\n\n- **`Bearer ` 前綴**：大多數 `sk-` 格式的 API 都要求 `Authorization: Bearer <key>`。如果你的後端要的是 `x-api-key` 之類的 header，就改成那個，不要用 `Bearer`。\n- **重啟 dev server**：Vite 只在啟動時讀 `.env`，改了 `.env` 不會被 HMR 帶進去。\n- **ky 的 `prefixUrl` 路徑**：呼叫時路徑不能以 `/` 開頭（例如 `api.get('users')`）。寫成 `/users` 的話 ky 會直接 throw。這個問題不會造成 401，但順手改掉比較好。\n\n安全疑慮：`VITE_` 開頭的變數會被打包進前端 bundle，任何人打開 DevTools 都看得到這把 key。如果它是有權限的 secret key，應該改走後端 proxy 或 BFF，由 server 端帶上 key，不要放在前端。另外，這把 key 已經貼進對話了，如果它是真的 key，建議 rotate。\n\n要防同類錯誤，可以在 `src/vite-env.d.ts` 裡給 `ImportMetaEnv` 宣告型別，只列出 `VITE_API_BASE` 和 `VITE_API_KEY`。之後打錯成 `API_KEY` 時，TypeScript 會直接報錯。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

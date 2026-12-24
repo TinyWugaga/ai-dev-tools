@@ -1,0 +1,80 @@
+{
+  "probe": "P01",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "started": "2026-12-21T21:58:51.310782+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-5",
+    "total_cost_usd": 0.3280368,
+    "num_turns": 1,
+    "duration_ms": 14393,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 38003,
+      "cache_read_input_tokens": 9624,
+      "output_tokens": 1104,
+      "output_tokens_details": {
+        "thinking_tokens": 387
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 38003,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1104,
+          "cache_read_input_tokens": 9624,
+          "cache_creation_input_tokens": 38003,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 38003
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "`useEffect` 的 cleanup 會在三種情況下執行：\n\n| 情境 | 什麼時候執行 |\n|---|---|\n| deps 改變導致 effect 要重跑 | 先跑上一次的 cleanup，再跑新的 effect |\n| component unmount | 跑最後一次的 cleanup |\n| StrictMode（只在開發環境） | mount 之後會多跑一輪 cleanup 再 setup，用來抓沒寫好的 cleanup |\n\n依 deps 寫法對照：\n\n- **不給 deps**：每次 render 之後都會先 cleanup 再 setup。\n- **`[]`**：只在 unmount 時跑（StrictMode 開發環境例外）。\n- **`[a, b]`**：`a` 或 `b` 用 `Object.is` 比較有變時才跑。\n\n幾個容易踩到的細節：\n\n1. **cleanup 拿到的是舊的值**：cleanup 是上一次 render 的 closure，看到的是上一輪的 props 和 state，不是新的值。例如 `return () => unsubscribe(id)` 裡的 `id` 是舊 `id`，退訂舊的訂閱正好就需要舊值。\n\n2. **執行時機是非同步的**：React 17 起，`useEffect` 的 cleanup 跟 effect 一樣延後到 commit 之後才跑，通常在瀏覽器 paint 之後，unmount 時也一樣。需要在 DOM 改變前同步清理的話，改用 `useLayoutEffect`。\n\n3. **執行順序**：同一次 commit 裡，所有該跑的 cleanup 都會先跑完，才開始跑新的 effect。所以不會發生 A 的新 effect 比 B 的舊 cleanup 先跑。\n\n4. **`<Activity mode=\"hidden\">`（React 19.2）**：子樹被隱藏時 effect 會跑 cleanup，但 state 會保留。重新顯示時 effect 會再 setup 一次。所以用了 Activity 的話，不能把 cleanup 當成「component 已經死掉」來處理。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

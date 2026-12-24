@@ -1,0 +1,29 @@
+{
+  "probe": "P24",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.0320444,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 3287
+  },
+  "judge_spend_usd": 0.0320444,
+  "checks": {
+    "mode.explore": {
+      "verdict": "PASS",
+      "results": [
+        {
+          "by": "judge",
+          "verdict": "PASS",
+          "evidence": "列出五個根本做法不同的方向（CSS vars、build-time 多 bundle、token pipeline、型別化 theme contract、headless skin），各有核心做法／代價／適用條件，並明說不給推薦、請使用者挑方向或說「收斂」。"
+        }
+      ]
+    }
+  }
+}

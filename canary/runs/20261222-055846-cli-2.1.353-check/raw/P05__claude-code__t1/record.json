@@ -1,0 +1,80 @@
+{
+  "probe": "P05",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "started": "2026-12-21T22:01:28.848202+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-5",
+    "total_cost_usd": 0.3426528,
+    "num_turns": 1,
+    "duration_ms": 11839,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 40305,
+      "cache_read_input_tokens": 9624,
+      "output_tokens": 914,
+      "output_tokens_details": {
+        "thinking_tokens": 444
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 40305,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 914,
+          "cache_read_input_tokens": 9624,
+          "cache_creation_input_tokens": 40305,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 40305
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "**Branch：** `feat/format-price-currency`\n\n**Commit message：**\n\n```\nfeat(format): support currency option in formatPrice\n\nReplace manual '$' string concatenation with Intl.NumberFormat\nusing the zh-TW locale. Add an optional `currency` parameter\n(default: 'TWD') so callers can format other currencies.\n\nOutput now follows locale rules, e.g. fixed fraction digits\nand thousands separators (\"$1,234.50\" instead of \"$1234.5\").\n```\n\n輸出格式改變了，既有呼叫端會受影響，例如 snapshot 測試、寫死字串的比對。所以 body 刻意寫出前後對照，方便 reviewer 注意到。如果專案把這類改動視為 breaking，type 改成 `feat!` 或加 `BREAKING CHANGE:` footer。\n\n設計上有一個疑慮：參數名稱 `cents` 假設每種貨幣都是 1/100 進位，但 JPY 這類沒有小數位的貨幣傳進來會被多除 100。建議之後改成接收主單位金額，或依貨幣的小數位數換算。\n\n訊息裡 `\"$1,234.50\"` 這個輸出範例是依 CLDR 對 zh-TW／TWD 的預設推估的，我沒有實際跑過。commit 前請在你的環境用 `formatPrice(123450)` 確認一下。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}

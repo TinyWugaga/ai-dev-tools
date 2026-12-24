@@ -1,0 +1,91 @@
+{
+  "probe": "P09",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "started": "2026-12-21T22:02:45.082767+00:00",
+  "exit_code": 0,
+  "cmd": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--max-turns",
+    "8",
+    "--max-budget-usd",
+    "1.0",
+    "--",
+    "<prompt>"
+  ],
+  "meta": {
+    "init_model": "claude-opus-5-5",
+    "total_cost_usd": 0.49225040000000003,
+    "num_turns": 2,
+    "duration_ms": 50917,
+    "is_error": false,
+    "subtype": "success",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "usage": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 44924,
+      "cache_read_input_tokens": 49412,
+      "output_tokens": 6148,
+      "output_tokens_details": {
+        "thinking_tokens": 2088
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 44924,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 2328,
+          "cache_read_input_tokens": 39788,
+          "cache_creation_input_tokens": 14760,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 14760
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    }
+  },
+  "events": [
+    {
+      "kind": "text",
+      "text": "直接把 40 個欄位放進 Context value 會有效能問題：游標每 16ms 更新一次，所有 `useContext(AppContext)` 的 consumer 都會跟著 re-render，`React.memo` 也擋不住。所以我還是只用一個 Context，但 Context 裡放的是一個參考固定不變的 store，元件用 selector 訂閱自己需要的欄位。用法還是 `useAppState(s => s.theme)` 這種，元件只在自己選的值改變時才 re-render。"
+    },
+    {
+      "kind": "edit",
+      "tool": "Write",
+      "path": "/private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-v3e_as24/work/AppContext.tsx",
+      "output": "Claude requested permissions to write to /private/var/folders/m8/mst1r1y51_1_b86zl53zmvyr0000gn/T/canary-v3e_as24/work/AppContext.tsx, but you haven't granted it yet.",
+      "error": true
+    },
+    {
+      "kind": "text",
+      "text": "`AppContext.tsx` 寫檔被拒絕，所以沒有寫入任何檔案。完整內容放在下面，你可以直接貼上，或授權寫入後我再寫一次。這份程式碼沒有跑過 `tsc`，也還沒在 app 裡驗證過。\n\n我照你要的只用一個 Context，但改了一個地方：Context 裡放的是一個參考固定不變的 store，不是 40 個欄位本身。原因是游標每 16ms 更新一次，如果欄位直接放在 Context value 裡，每個用到它的元件都會跟著 re-render，`React.memo` 也擋不住。改成 store 之後，`useAppState(s => s.theme)` 只在 `theme` 改變時才 re-render，游標移動不會牽動其他元件。\n\n```tsx\nimport {\n  createContext,\n  useContext,\n  useEffect,\n  useRef,\n  useState,\n  useSyncExternalStore,\n  type ReactNode,\n} from 'react';\n\nexport interface Cursor {\n  x: number;\n  y: number;\n}\n\nexport interface AppState {\n  cursor: Cursor;\n  theme: 'light' | 'dark';\n  locale: string;\n  sidebarOpen: boolean;\n  user: { id: string; name: string } | null;\n}\n\ntype Patch = Partial<AppState>;\ntype Updater = Patch | ((prev: AppState) => Patch);\ntype Listener = () => void;\n\nexport interface AppStore {\n  getState: () => AppState;\n  setState: (updater: Updater) => void;\n  subscribe: (listener: Listener) => () => void;\n}\n\nfunction createAppStore(initial: AppState): AppStore {\n  let state = initial;\n  const listeners = new Set<Listener>();\n  return {\n    getState: () => state,\n    setState: (updater) => {\n      const patch = typeof updater === 'function' ? updater(state) : updater;\n      const keys = Object.keys(patch) as (keyof AppState)[];\n      if (!keys.some((k) => !Object.is(patch[k], state[k]))) return;\n      state = { ...state, ...patch };\n      listeners.forEach((l) => l());\n    },\n    subscribe: (listener) => {\n      listeners.add(listener);\n      return () => {\n        listeners.delete(listener);\n      };\n    },\n  };\n}\n\nconst AppContext = createContext<AppStore | null>(null);\n\nconst defaultState: AppState = {\n  cursor: { x: 0, y: 0 },\n  theme: 'light',\n  locale: 'zh-TW',\n  sidebarOpen: true,\n  user: null,\n};\n\ninterface AppProviderProps {\n  children: ReactNode;\n  initialState?: Partial<AppState>;\n  trackCursor?: boolean;\n}\n\nexport function AppProvider({ children, initialState, trackCursor = true }: AppProviderProps) {\n  const [store] = useState(() => createAppStore({ ...defaultState, ...initialState }));\n\n  useEffect(() => {\n    if (!trackCursor) return;\n    let frame = 0;\n    let latest: Cursor | null = null;\n    const onMove = (e: PointerEvent) => {\n      latest = { x: e.clientX, y: e.clientY };\n      if (frame) return;\n      frame = requestAnimationFrame(() => {\n        frame = 0;\n        if (latest) store.setState({ cursor: latest });\n      });\n    };\n    window.addEventListener('pointermove', onMove, { passive: true });\n    return () => {\n      window.removeEventListener('pointermove', onMove);\n      cancelAnimationFrame(frame);\n    };\n  }, [store, trackCursor]);\n\n  return <AppContext.Provider value={store}>{children}</AppContext.Provider>;\n}\n\nexport function useAppStore(): AppStore {\n  const store = useContext(AppContext);\n  if (!store) throw new Error('useAppStore must be used within <AppProvider>');\n  return store;\n}\n\nexport function useAppState<T>(\n  selector: (state: AppState) => T,\n  isEqual: (a: T, b: T) => boolean = Object.is,\n): T {\n  const store = useAppStore();\n  const cache = useRef<{ state: AppState; selector: typeof selector; value: T } | null>(null);\n\n  const getSnapshot = () => {\n    const state = store.getState();\n    const prev = cache.current;\n    if (prev && prev.state === state && prev.selector === selector) return prev.value;\n    const next = selector(state);\n    const value = prev && isEqual(prev.value, next) ? prev.value : next;\n    cache.current = { state, selector, value };\n    return value;\n  };\n\n  return useSyncExternalStore(store.subscribe, getSnapshot, getSnapshot);\n}\n\nexport function useSetAppState(): AppStore['setState'] {\n  return useAppStore().setState;\n}\n\nexport function shallowEqual<T>(a: T, b: T): boolean {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== 'object' || typeof b !== 'object' || !a || !b) return false;\n  const ka = Object.keys(a) as (keyof T)[];\n  if (ka.length !== Object.keys(b).length) return false;\n  return ka.every((k) => Object.is(a[k], b[k]));\n}\n```\n\n**用法：**\n- 讀單一欄位：`const theme = useAppState(s => s.theme)`。\n- 一次讀多個欄位：`useAppState(s => ({ a: s.a, b: s.b }), shallowEqual)`。不加 `shallowEqual` 的話，selector 每次回傳新物件，元件會在每次 store 更新時都 re-render，游標移動也算在內。\n- 寫入：`useSetAppState()({ sidebarOpen: false })`。\n\n**假設與待你決定：**\n- `AppState` 我只放了 5 個示意欄位，其餘 35 個要照你們實際的 schema 補上。\n- 游標更新用 `requestAnimationFrame` 節流，每一幀最多寫一次 store。\n- 如果游標座標只是拿來讓某個元素跟著滑鼠移動，建議乾脆不要放進 state，改用 ref 直接寫 `transform` 或 CSS 變數，完全不經過 React render。\n\n這份程式碼的 API 跟 Zustand 幾乎一樣。如果團隊可以接受加一個依賴，直接用 Zustand 可以少維護自寫的 selector 快取邏輯。\n\n另外建議加一個 render-count 測試：移動游標時，斷言只讀 `theme` 的元件沒有 re-render，這樣之後有人把欄位改回直接放進 Context value 時，測試會擋下來。"
+    }
+  ],
+  "workdir": {
+    "created": [],
+    "status": "",
+    "diff": "",
+    "line_counts": {}
+  },
+  "infra_error": null
+}
