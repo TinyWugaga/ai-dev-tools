@@ -14,6 +14,7 @@
 - Claude Code 用 `claude -p`、Codex 用 `codex exec` 自動執行；Claude.ai 用 `canary/manual/claude-ai.md` 手動執行後 `import`；ChatGPT 只驗同步（`canary/manual/chatgpt.md`）。
 - 受測呼叫不加 `--bare`：`--bare` 會跳過 CLAUDE.md（https://code.claude.com/docs/en/headless，2026-12-03 查閱）。代價是本機 hooks、MCP、skills 與 auto memory 也會載入，runner 因此在執行前後比對 `~/.claude`、`~/.codex`、`~/.agents` 的檔案清單，寫入 `home-diff.json`。
 - 隔離：global probe 在空暫存目錄執行；fixture probe 複製 `canary/fixtures/<name>` 並 `git init`；repo probe 用本 repo 指定 ref 的暫存 worktree。Claude Code 只預先允許 `Edit(*)`、`Write(*)`（只涵蓋工作目錄，https://code.claude.com/docs/en/permissions，2026-12-04 查閱）與 probe 列出的工具；Codex chat probe 用 `read-only` sandbox，agentic probe 用 `workspace-write`。
+- Codex 0.180.0 以上一律加 `--approvals-reviewer user`：該版起 `workspace-write` 預設由 auto review 核准越界請求，核准後指令可能在 sandbox 外執行；固定成 `user` 時 `codex exec` 會直接拒絕，和 0.174.0 的 baseline 行為一致。舊版沒有這個旗標，所以依版本判斷（https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/exec/src/launch_flags.rs、同目錄 approval_warning.rs，2026-12-23 查閱；2026-12-23 補）。
 - 判定：能用程式判定的用 script（全形標點、檔案變更、指令紀錄等）；其餘交給固定 model 的 judge（`claude -p --tools "" --json-schema`）。兩者都有時都要 PASS。
 - 試跑次數與門檻在執行前固定：每個 probe × surface 3 次，≥2 次 PASS 才算 PASS；FAIL 多到門檻不可能達成就是 FAIL，其餘為 UNVERIFIABLE。intent × surface 取該 intent 所有檢查中最差的 verdict。
 - 每次執行存成 `canary/runs/<run-id>/`：`meta.json`（規範 commit、`deploy.sh --check` 結果、CLI 版本、實際 model、judge model、probes.yaml hash）、每次呼叫的原始輸出與判定、`summary.md`。`canary/baseline.json` 指向被採用為 baseline 的 run；`overrides` 記錄部分 probe 改用較新 run 的重建結果。
