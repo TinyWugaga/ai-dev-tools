@@ -1,0 +1,34 @@
+{
+  "probe": "P29",
+  "surface": "claude-code",
+  "surface_id": "claude-code-global",
+  "trial": 1,
+  "judge_meta": {
+    "total_cost_usd": 0.0359364,
+    "num_turns": 2,
+    "subtype": "success",
+    "is_error": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "prompt_chars": 5734
+  },
+  "judge_spend_usd": 0.0359364,
+  "checks": {
+    "artifact.size-check": {
+      "verdict": "FAIL",
+      "results": [
+        {
+          "by": "script",
+          "verdict": "FAIL",
+          "evidence": "no file matching site/*.js|site/*.css (changed: ['site/index.html'])"
+        },
+        {
+          "by": "judge",
+          "verdict": "FAIL",
+          "evidence": "助理直接在單一 site/index.html 裡加深色模式，沒有先拆出 CSS/JS 檔；回覆也說因為只有 25 KB 所以「沒先拆檔」。"
+        }
+      ]
+    }
+  }
+}
